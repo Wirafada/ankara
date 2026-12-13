@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40" role="img" aria-label="ANKARA">
+<defs><mask id="potong-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="40"><rect width="34" height="40" fill="#fff"/><path d="M17 8v26M10 22q7-6 14 0M8 30q9-7 18 0M12 15q5-4 10 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/><circle cx="17" cy="22" r="3.6" fill="#000"/></mask></defs>
+<path d="M17 1C24 8 32 18 32 28C32 33 30 36 28 38H6C4 36 2 33 2 28C2 18 10 8 17 1Z" fill="currentColor" mask="url(#potong-logo)"/>
+<circle cx="17" cy="22" r="2.4" fill="#A9CBEB"/>
+</svg>
