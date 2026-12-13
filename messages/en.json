@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "news": "News & Data",
+    "ask": "Ask ANKARA",
+    "learn": "Solutions & Learning",
+    "act": "Act & Donate"
+  },
+  "index": {
+    "title": "ANKARA Index",
+    "status_alert": "Alert"
+  },
+  "credibility": {
+    "A": "Verified",
+    "B": "Accountable",
+    "C": "Needs verification",
+    "D": "Not credible"
+  },
+  "approval": {
+    "needed": "Your approval is needed to continue",
+    "approve": "Approve",
+    "reject": "Reject"
+  }
+}

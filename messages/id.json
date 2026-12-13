@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "news": "Berita & Data",
+    "ask": "Tanya ANKARA",
+    "learn": "Solusi & Edukasi",
+    "act": "Aksi & Donasi"
+  },
+  "index": {
+    "title": "ANKARA Index",
+    "status_alert": "Waspada"
+  },
+  "credibility": {
+    "A": "Terverifikasi",
+    "B": "Dapat dipertanggungjawabkan",
+    "C": "Perlu verifikasi",
+    "D": "Tidak kredibel"
+  },
+  "approval": {
+    "needed": "Butuh persetujuanmu sebelum lanjut",
+    "approve": "Setujui",
+    "reject": "Tolak"
+  }
+}
