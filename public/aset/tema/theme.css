@@ -1,0 +1,45 @@
+:root{
+  --bg:#F6F4EF;
+  --surface:#FFFFFF;
+  --surface2:#F1EEE7;
+  --ink:#1B1E24;
+  --muted:#5B6070;
+  --line:#DDD8CC;
+  --sea:#DCE9F0;
+  --land:#D3CDBF;
+  --aksen-laut:#A9CBEB;
+  --aksen-pandan:#A8D8B9;
+  --aksen-kunyit:#F3D27A;
+  --aksen-anggrek:#CDB8EB;
+  --aksen-jambu:#F4B6C2;
+  --aksen:var(--aksen-laut);
+  --status-baik:#5B96D1;
+  --status-cukup:#8CC0DE;
+  --status-waspada:#F1D27A;
+  --status-buruk:#EE9A4D;
+  --status-kritis:#C9473A;
+  --font-judul:'Cinzel',Georgia,serif;
+  --font-isi:'Montserrat',system-ui,sans-serif;
+}
+[data-mode="gelap"]{
+  --bg:#0F141C;
+  --surface:#161D28;
+  --surface2:#1E2633;
+  --ink:#ECEEF2;
+  --muted:#A3AAB8;
+  --line:#2A3344;
+  --sea:#0B1119;
+  --land:#253042;
+}
+@media (prefers-color-scheme: dark){
+  [data-mode="sistem"]{
+    --bg:#0F141C;
+    --surface:#161D28;
+    --surface2:#1E2633;
+    --ink:#ECEEF2;
+    --muted:#A3AAB8;
+    --line:#2A3344;
+    --sea:#0B1119;
+    --land:#253042;
+  }
+}
