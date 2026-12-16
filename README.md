@@ -59,7 +59,7 @@ Salin `.env.example` menjadi `.env.local`, lalu isi:
 | `NEXT_PUBLIC_SUPABASE_URL` | URL project Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | Hanya di server, jangan di-commit |
-| `LLM_API_KEY` | API key model (Gemini/OpenAI) |
+| `GEMINI_API_KEY` | API key model (Gemini/OpenAI) |
 | `FIRMS_MAP_KEY` | Data hotspot NASA FIRMS |
 | `NEWS_API_KEY` | `[opsional]` sumber berita |
 
