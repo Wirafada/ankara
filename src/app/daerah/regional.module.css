@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;700&display=swap");
+.page{min-height:100vh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 56px;font:16px/1.55 var(--font-isi)}
+.page header,.page nav,.page footer,.page dd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.page header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px}
+.page strong{font:700 22px 'Cinzel Decorative',Georgia,serif;letter-spacing:.11em}
+.page strong:before{content:'';display:inline-block;width:32px;height:36px;background:var(--ink);mask:url('/aset/logo/ankara-gunungan.svg') center/contain no-repeat;vertical-align:middle;margin-right:12px}
+.page h1,.page h2{font-family:var(--font-judul);font-weight:600;line-height:1.2;margin:10px 0}
+.page h1{font-size:clamp(32px,4vw,54px)}
+.page h2{font-size:clamp(20px,2vw,25px)}
+.page p,.page small,.page dt,.page figcaption{color:var(--muted)}
+.page small{text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.page nav{justify-content:start;margin:22px 0}
+.page button,.page select{font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:24px;cursor:pointer;min-height:44px;padding:9px 16px;color:var(--ink)}
+.page button[aria-pressed=true]{background:var(--aksen);color:#1b1e24;font-weight:700}
+.page :focus-visible{outline:3px solid var(--status-baik);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.page section,.page article,.page figure{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0;margin:0}
+.page figure{display:grid;align-content:center;background:var(--sea)}
+.map{position:relative;aspect-ratio:900/480;background:url('../../../docs/validasi/preview/map.svg') center/contain no-repeat;margin:22px 0 48px}
+.map button{position:absolute;font-size:14px;white-space:nowrap;padding:6px 10px;transform:translate(-50%,-100%)}
+.map button:nth-child(1){left:57%;top:43%}
+.map button:nth-child(2){left:31%;top:76%}
+.map button:nth-child(3){left:37%;top:82%;transform:translate(-30%,10%)}
+.page dl>div,.page th,.page td{border-bottom:1px solid var(--line);padding:10px 0}
+.page dd{font-weight:700;font-size:21px}
+.page a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.page section,.page p{margin-top:16px}
+.page table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.page th,.page td{text-align:right}
+.page th:first-child{text-align:left}
+.page footer{margin-top:18px}
+@media(max-width:930px){.grid{grid-template-columns:1fr}}
+@media(max-width:540px){
+ .page section,.page article,.page figure{padding:14px}
+ .map{margin-top:6px}
+ .map button{font-size:12px}
+ .map button:first-child{top:39%}
+ .page th{font-size:14px;padding:8px 3px}
+ .page nav{gap:6px}
+ .page nav button{padding:8px 12px}
+ .page dd{font-size:18px}
+}
