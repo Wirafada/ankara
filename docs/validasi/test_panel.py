@@ -29,6 +29,9 @@ class PanelTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(rows, self.series)
 
+    def test_nextjs_data(self):
+        self.assertEqual(json.loads((ROOT / "panel.json").read_text(encoding="utf-8")), self.obj)
+
     def test_published_data(self):
         html = (ROOT / "preview/index.html").read_text(encoding="utf-8")
         self.assertEqual(json.loads(html.split("const panel = ")[1].split(";\n")[0]), self.obj)
