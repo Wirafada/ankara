@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANKARA · Simulasi moderasi</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:5vw 4vw;background:#091522;color:#f3f6fa;font:16px/1.55 system-ui}
+header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #385369;padding-bottom:16px}
+strong,small{color:#76e7c5;letter-spacing:.08em}h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:32px 0 12px}
+main{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin:24px 0}article,aside,details{border:1px solid #385369;border-radius:18px;padding:22px;background:#102337}
+h2{font-size:21px;margin:8px 0}p,li{color:#c9d7e6}output{font-size:54px;font-weight:700;display:block}
+button,textarea{font:inherit;border-radius:9px;min-height:46px;padding:10px 14px;background:#142e44;color:inherit;border:1px solid #688298}
+button,summary{cursor:pointer;font-weight:600}button:first-child{background:#76e7c5;color:#09221f}button:disabled{opacity:.55;cursor:default}
+textarea{display:block;width:100%;margin:8px 0 16px;resize:vertical}summary{padding:10px 0}li{overflow-wrap:anywhere}footer{margin-top:18px}small{font-weight:700}
+@media(max-width:720px){main{grid-template-columns:1fr}article,aside,details{padding:16px}nav button{flex:1}}
+@media(prefers-color-scheme:light){body{background:#f2f6f8;color:#102337}article,aside,details,textarea,button{background:white}p,li{color:#334d60}strong,small{color:#046352}}
+</style><link rel="stylesheet" href="visual.css"><script defer src="visual.js"></script><div class="bar"><a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40" role="img" aria-label="ANKARA">
+<defs><mask id="potong-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="40"><rect width="34" height="40" fill="#fff"/><path d="M17 8v26M10 22q7-6 14 0M8 30q9-7 18 0M12 15q5-4 10 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/><circle cx="17" cy="22" r="3.6" fill="#000"/></mask></defs>
+<path d="M17 1C24 8 32 18 32 28C32 33 30 36 28 38H6C4 36 2 33 2 28C2 18 10 8 17 1Z" fill="currentColor" mask="url(#potong-logo)"/>
+<circle cx="17" cy="22" r="2.4" fill="#A9CBEB"/>
+</svg><span>ANKARA<em lang="jv">ꦲꦁꦏꦫ</em></span></a><select id="mode" aria-label="Mode tampilan"></select><select id="aksen" aria-label="Warna aksen"></select></div><div id="navlinks"><a href="index.html">Daerah</a><a aria-current="page" href="moderasi.html">Moderasi</a><a href="library.html">Material</a><a href="gerak.html">Animasi</a></div>
+<a href="index.html" style="color:inherit;display:inline-block;padding:12px 0">← Jelajah daerah</a><header><strong>ANKARA / KURATOR</strong><span>Simulasi lokal · Data fiktif</span></header>
+<h1>Tinjau perubahan indeks</h1>
+<p>Periksa bukti sebelum menerbitkan draf. Seluruh keputusan hanya berlaku di halaman ini.</p>
+<main><article><small>KALIMANTAN TENGAH · UDARA</small>
+<h2>Kenaikan konsentrasi partikulat</h2>
+<p>18 Des 2026 · Draf 01 · B — Dapat dipertanggungjawabkan</p>
+<ol><li>Ambil pengamatan stasiun contoh A. Nilai berubah dari 30 menjadi 40 µg/m³.</li>
+<li>Bandingkan dengan catatan contoh B. Tren searah, tetapi cakupan hanya satu lokasi.</li>
+<li>Usulkan skor udara 60. Label menilai bukti entri ini saja.</li></ol>
+<form><label for="why">Alasan keputusan (wajib)</label>
+<textarea id="why" rows="3" required maxlength="350"></textarea>
+<nav><button value="approve">Setujui</button><button value="revise">Minta revisi</button><button value="reject">Tolak</button></nav></form>
+<p role="status" id="state">Menunggu keputusan moderator.</p></article>
+<aside><small>INDEKS SIMULASI · EKSPERIMENTAL</small><output id="score">75,0</output>
+<p>Usulan setelah persetujuan <b>73,3</b><br>Cakupan simulasi 6 dari 6 bidang</p>
+<details open><summary>Cara menghitung</summary>
+<p>Udara 70 → 60, gambut 80, air 70, satwa 80, sosial 75, ekonomi 75. Tiap bidang berbobot 1/6.</p>
+<p>Skor udara = 100 × (1 − min(x/100, 1)). Angka 100 µg/m³ hanya contoh hitung. Ambang riil memerlukan rujukan.</p>
+<p>Jika data kurang, tampilkan cakupan dan tahan skor gabungan. Jangan isi dengan nol.</p></details></aside></main>
+<details open><summary>Log keputusan</summary><ol id="log"></ol></details>
+<footer><button id="reset">Ulangi simulasi</button><span>Log dihapus saat halaman dimuat ulang.</span></footer>
+<script>
+const get = id => document.getElementById(id);
+const form = document.querySelector('form');
+const actions = {approve:'Disetujui',revise:'Dikembalikan untuk revisi',reject:'Ditolak'};
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const key = event.submitter?.value;
+  if (!Object.hasOwn(actions,key) || get('log').children.length) return;
+  const reason = get('why').value.trim();
+  if (!reason) {
+    get('state').textContent = 'Tulis alasan terlebih dahulu.';
+    get('why').focus();
+    return;
+  }
+  if (key === 'approve') get('score').textContent = '73,3';
+  const entry = document.createElement('li');
+  entry.textContent = [new Date().toLocaleTimeString('id-ID'),actions[key],reason,'75,0 → '+get('score').textContent].join(' · ');
+  get('log').append(entry);
+  get('state').textContent = actions[key]+'.';
+  for (const field of form.elements) field.disabled = true;
+});
+get('reset').onclick = () => location.reload();
+</script></html>

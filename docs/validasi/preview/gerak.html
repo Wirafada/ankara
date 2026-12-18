@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANKARA · Studi gerak</title>
+<style>
+*{box-sizing:border-box}body{background:#081924;color:#eef7fa;font:16px/1.6 system-ui;max-width:880px;margin:auto;padding:5vw}button,label{display:inline-flex;align-items:center;gap:8px;padding:12px;font:inherit;cursor:pointer;min-height:46px}button{border-radius:24px;border:0;background:#88efca;color:#081924}input{width:20px;height:20px}main{margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}article{border-radius:18px;background:#12313e;padding:22px;overflow:hidden}figure{height:140px;margin:0;display:grid;place-items:center}figure svg{height:88px;color:var(--ink)}b{color:#8ff4ce}p{color:#c1d6df}a{color:#8ff4ce}.track{border-radius:40px;background:#254a59;padding:6px;width:100px}.track div{background:#8ff4ce;border-radius:50%;width:40px;height:40px;transform:translateX(48px)}.rail{display:grid;gap:8px;width:84%;border-left:3px solid #ffba72;padding:14px;background:#081924}.rail i{background:#8ff4ce;height:6px;border-radius:6px}.rail i:nth-child(2){width:65%}
+@media(prefers-reduced-motion:no-preference){
+body:not(:has(input:checked)) .run svg{animation:press 180ms cubic-bezier(.3,1.6,.5,1)}
+body:not(:has(input:checked)) .run .track div{animation:toggle 450ms cubic-bezier(.34,1.56,.64,1)}
+body:not(:has(input:checked)) .run .rail{animation:enter 320ms cubic-bezier(.2,.8,.2,1)}}
+@keyframes press{from{transform:scale(.9)}}@keyframes toggle{from{transform:translateX(0)}}@keyframes enter{from{transform:translateX(-130%);opacity:0}}
+</style><link rel="stylesheet" href="visual.css"><script defer src="visual.js"></script><div class="bar"><a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40" role="img" aria-label="ANKARA">
+<defs><mask id="potong-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="40"><rect width="34" height="40" fill="#fff"/><path d="M17 8v26M10 22q7-6 14 0M8 30q9-7 18 0M12 15q5-4 10 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/><circle cx="17" cy="22" r="3.6" fill="#000"/></mask></defs>
+<path d="M17 1C24 8 32 18 32 28C32 33 30 36 28 38H6C4 36 2 33 2 28C2 18 10 8 17 1Z" fill="currentColor" mask="url(#potong-logo)"/>
+<circle cx="17" cy="22" r="2.4" fill="#A9CBEB"/>
+</svg><span>ANKARA<em lang="jv">ꦲꦁꦏꦫ</em></span></a><select id="mode" aria-label="Mode tampilan"></select><select id="aksen" aria-label="Warna aksen"></select></div><div id="navlinks"><a href="index.html">Daerah</a><a href="moderasi.html">Moderasi</a><a href="library.html">Material</a><a aria-current="page" href="gerak.html">Animasi</a></div>
+<a href="library.html">← Library Material</a><br><small>ANKARA / MATERIAL</small><h1>Studi gerak</h1>
+<p>Putar satu kali untuk membandingkan respons tiga elemen. Pengaturan gerak sistem tetap diutamakan.</p>
+<button>Putar contoh</button> <label><input type="checkbox">Kurangi animasi</label>
+<main><article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40" role="img" aria-label="ANKARA">
+<defs><mask id="motion-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="40"><rect width="34" height="40" fill="#fff"/><path d="M17 8v26M10 22q7-6 14 0M8 30q9-7 18 0M12 15q5-4 10 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/><circle cx="17" cy="22" r="3.6" fill="#000"/></mask></defs>
+<path d="M17 1C24 8 32 18 32 28C32 33 30 36 28 38H6C4 36 2 33 2 28C2 18 10 8 17 1Z" fill="currentColor" mask="url(#motion-logo)"/>
+<circle cx="17" cy="22" r="2.4" fill="#A9CBEB"/>
+</svg></figure><b>Tekan · 180 ms</b><p>Ikon kembali ke ukuran semula setelah ditekan.</p></article>
+<article><figure><div class="track"><div></div></div></figure><b>Sakelar · 450 ms</b><p>Kenop bergeser menuju posisi aktif.</p></article>
+<article><figure><div class="rail"><i></i><i></i><i></i></div></figure><b>Menu · 320 ms</b><p>Panel muncul dari sisi kiri.</p></article></main>
+<p role="status"></p><script>
+const play=document.querySelector('button'),box=document.querySelector('input'),main=document.querySelector('main'),sys=matchMedia('(prefers-reduced-motion: reduce)');
+function update(){
+ main.classList.remove('run');
+ play.disabled=box.checked||sys.matches;
+ document.querySelector('[role=status]').textContent=play.disabled?'Animasi dinonaktifkan. Tampilan akhir ditampilkan.':'';
+}
+box.onchange=update;sys.addEventListener('change',update);update();
+play.onclick=()=>{update();void main.offsetWidth;if(!play.disabled)main.classList.add('run')};
+</script></html>

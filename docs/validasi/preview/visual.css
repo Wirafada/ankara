@@ -1,0 +1,27 @@
+@import url("../../../public/aset/tema/theme.css");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Javanese&display=swap");
+body{font:16px/1.55 Montserrat,"Noto Sans Javanese",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:var(--font-judul);font-weight:600;line-height:1.2}
+h1{font-size:clamp(1.8rem,4vw,3rem)}
+header,dl div{border-color:var(--line)}
+article,aside,details,textarea,select,button{color:var(--ink);background:var(--surface);border-color:var(--line)}
+section{background:var(--sea);border-color:var(--line)}
+p,dt,footer,section p,small,strong,b,dd[style]{color:var(--muted)!important}
+a,dd a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--status-baik);text-underline-offset:4px}
+button:first-child:not(figure button),nav button[aria-pressed=true]{background:var(--aksen);color:#1b1e24}
+nav button[aria-pressed=false]{background:var(--surface);color:var(--ink)}
+figure button,figure button[aria-pressed=true]{background:transparent}
+figure span{background:#161d28;color:#eceef2;padding:2px 5px;border-radius:5px;pointer-events:none}
+figure button:before{background:var(--status-waspada);box-shadow:none}
+figure button[aria-pressed=true]:before{background:var(--aksen);box-shadow:0 0 0 5px var(--aksen)}
+:focus-visible,article:target{outline:3px solid var(--status-baik);outline-offset:2px}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.bar a{font:700 20px "Cinzel Decorative",Georgia,serif;text-decoration:none;display:flex;gap:8px;margin-right:auto;align-items:center}
+.bar svg{height:40px;width:34px;color:var(--ink)}
+.bar em{display:block;text-align:center;font:16px "Noto Sans Javanese",serif}
+.bar select{padding:8px;border-radius:10px;min-height:44px;font:inherit;max-width:100%}
+#navlinks{display:flex;gap:20px;flex-wrap:wrap}
+#navlinks a{min-height:44px;display:flex;align-items:center}
+#navlinks a[aria-current]{font-weight:bold;text-decoration-color:var(--status-buruk)}
+@media(max-width:640px){.bar a{width:100%}.bar select{font-size:16px}#navlinks{gap:10px}body{padding:14px}h2{font-size:20px}figure{margin:18px -12px 34px}nav{flex-wrap:wrap}article,aside{min-width:0}figure span{font-size:11px}figure button:nth-child(2) span{right:14px}figure button:last-child span{left:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
