@@ -50,8 +50,11 @@ def check(path, header):
                         raise ValueError("wilayah atau indikator di luar templat")
                     if not math.isfinite(float(r["nilai"])):
                         raise ValueError("nilai harus angka terbatas")
-                    if date.fromisoformat(r["tanggal"]).isoformat() != r["tanggal"]:
-                        raise ValueError("format tanggal YYYY-MM-DD")
+                    period = r["tanggal"]
+                    if len(period) == 4 and period.isascii() and period.isdigit():
+                        date(int(period), 1, 1)  # cek tahun tanpa mengarang tanggal observasi
+                    elif date.fromisoformat(period).isoformat() != period:
+                        raise ValueError("format tahun YYYY atau tanggal YYYY-MM-DD")
                 if key in seen:
                     raise ValueError("duplikat")
                 seen.add(key)
@@ -60,6 +63,8 @@ def check(path, header):
     expected = 100 if header == BERITA else len(PAIRS)
     if len(seen) != expected:
         errors.append(f"{len(seen)}/{expected} baris unik lolos struktur")
+        if header == DATA:
+            errors.extend(f"Belum lengkap — {w} / {i}" for w, i in sorted(PAIRS - seen))
     return errors
 
 
