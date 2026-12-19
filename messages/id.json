@@ -74,5 +74,29 @@
     "credit": "BIG dan Miky Setiawan",
     "mapTitle": "Peta Indonesia dengan provinsi terpilih",
     "license": "CC BY 4.0"
+  },
+  "ask": {
+    "back": "Kembali ke panel",
+    "tag": "Arsip lingkungan",
+    "intro": "Cari satu indikator, satu provinsi dan satu tahun. Setiap hasil mencantumkan sumber aslinya.",
+    "label": "Pertanyaan atau kata kunci",
+    "placeholder": "Contoh, IKU Jakarta 2024",
+    "submit": "Cari bukti",
+    "examples": "Contoh pencarian",
+    "first": "Berapa IKU Jakarta tahun 2024?",
+    "second": "Karhutla Kalteng 2023",
+    "third": "Pelepasliaran owa jawa",
+    "unsupported": "Gunakan satu indikator dan satu wilayah. Coba IKU, IKA, karhutla, penduduk atau pelepasliaran. Arsip ini tidak memuat kondisi hari ini atau perkiraan populasi satwa.",
+    "missing": "Tidak ada catatan yang cocok. Data yang belum tersedia tidak dihitung sebagai nol.",
+    "found": "{count} catatan ditemukan",
+    "scope": "Pencarian lokal dari {count} catatan bersumber. Berita yang belum diperiksa tidak ikut ditampilkan. Gemini belum terhubung.",
+    "source": "Buka sumber",
+    "event": "Angka ini hanya mencakup satu kegiatan pelepasliaran. Populasi liar tidak dapat disimpulkan dari angka tersebut.",
+    "air": "IKU tahunan tidak menunjukkan kualitas udara saat ini.",
+    "water": "IKA provinsi tidak menunjukkan kondisi setiap sungai.",
+    "forest": "Luas terbakar dalam hektare belum memperhitungkan luas lahan tiap wilayah.",
+    "population": "Angka penduduk berasal dari sensus 2020.",
+    "archive": "Periode dan wilayah",
+    "clear": "Bersihkan"
   }
 }

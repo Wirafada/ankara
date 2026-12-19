@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
@@ -38,6 +39,7 @@ export default function Regions() {
     <main data-mode={mode} className={css.page}>
       <header>
         <strong>{t("brand")}</strong>
+        <Link href="/chat">{messages.nav.ask} →</Link>
         <label>{t("theme")} <select value={mode} onChange={e=>setMode(e.target.value)}>
           {(["sistem","terang","gelap"] as const).map(m=>
             <option key={m} value={m}>{t(`modes.${m}`)}</option>)}

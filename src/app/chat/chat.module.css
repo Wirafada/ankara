@@ -1,0 +1,8 @@
+.content{max-width:850px;margin:auto}
+.line{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.line input{flex:1 1 270px;width:100%;min-width:0;font:inherit;border:1px solid var(--muted);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink)}
+.line .submit{background:var(--aksen);color:#1b1e24;font-weight:700;flex-grow:1}
+.line .submit:disabled{background:var(--surface2);color:var(--muted);cursor:default}
+.content nav button{text-align:left;font-size:15px}
+.content nav button:hover{border-color:var(--muted)}
+.content dl{margin-top:12px}
