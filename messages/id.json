@@ -135,7 +135,8 @@
       "discard": "Menghapus draf",
       "download": "Meminta unduhan",
       "source": "Membuka rujukan",
-      "partner": "Membuka kampanye mitra"
+      "partner": "Membuka kampanye mitra",
+      "campaign": "Membuka kampanye"
     },
     "save": "Simpan bacaan",
     "unsave": "Lepas penanda",
@@ -295,5 +296,64 @@
     "downloaded": "Berkas telah diunduh untuk pemeriksaan.",
     "authNotice": "Gunakan akun petugas yang sudah terdaftar. Keluar setelah selesai.",
     "invalid": "Periksa nominal simulasi."
+  },
+  "campaign": {
+    "title": "Kampanye lingkungan",
+    "saved": "Tersimpan di sesi ini",
+    "save": "Simpan",
+    "remove": "Lepas",
+    "share": "Bagikan",
+    "copied": "Tautan disalin",
+    "preview": "Pratinjau ANKARA",
+    "story": "Cerita kampanye",
+    "news": "Kabar terbaru",
+    "usage": "Penggunaan dana",
+    "organizer": "Penggalang dana",
+    "none": "Penggalang dan tujuan pembayaran belum dikonfirmasi.",
+    "visit": "Lihat kampanye di mitra",
+    "mine": "Donasi saya",
+    "personal": "Riwayat donasi pribadi dan rekor donasi menunggu konfirmasi transaksi dari mitra. Aktivitas di bawah hanya mencatat kunjungan kampanye.",
+    "week": "Kunjungan minggu ini · WIB",
+    "days": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab",
+      "Min"
+    ],
+    "enable": "Aktifkan riwayat di profil untuk melihat kunjungan.",
+    "empty": "Belum ada kampanye tersimpan.",
+    "intro": "Pilih wilayah untuk membaca rencana kegiatan dan memeriksa laporan dana wilayah tersebut.",
+    "note": "Ilustrasi · Rencana kegiatan, belum menjadi bukti pelaksanaan.",
+    "reports": "Laporan wilayah",
+    "storyLink": "Bacaan terkait",
+    "detail": "Rincian transaksi wilayah",
+    "count": "Hari aktif",
+    "error": "Penyimpanan sesi tidak tersedia.",
+    "items": [
+      {
+        "title": "Menjaga gambut dari api",
+        "lead": "Bagaimana warga bisa mengenali tanda awal kebakaran sebelum asap menyebar?",
+        "body": "Usulan ini berfokus pada pemetaan titik rawan bersama warga dan pelatihan pelaporan dini. Catatan lapangan perlu menyebut tanggal, lokasi umum dan kegiatan yang dilakukan. Luas lahan yang terlindungi baru bisa dinilai setelah pemantauan.",
+        "slug": "gambut",
+        "article": "karhutla"
+      },
+      {
+        "title": "Membaca udara kota",
+        "lead": "Di jam berapa udara di sekitar sekolah perlu lebih diperhatikan?",
+        "body": "Usulan ini mengajak komunitas sekolah mencatat waktu pengamatan dan membandingkan hasil dengan stasiun pemantau. Laporan alat, metode dan periode pengukuran diperlukan sebelum menarik kesimpulan tentang kualitas udara.",
+        "slug": "udara",
+        "article": "udara"
+      },
+      {
+        "title": "Menelusuri air dari hulu",
+        "lead": "Apa yang berubah ketika air melewati permukiman dan kebun?",
+        "body": "Usulan ini memasangkan titik pengamatan di hulu dan hilir. Warga dapat mendokumentasikan kondisi tepi sungai, sementara pengujian sampel diperlukan untuk menilai kualitas air. Foto saja belum membuktikan air aman.",
+        "slug": "sungai",
+        "article": "air"
+      }
+    ]
   }
 }

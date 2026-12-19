@@ -16,7 +16,9 @@ export async function GET(){
   const target=process.env.ANKARA_PARTNER_URL;
   if(target && z.url().safeParse(target).success){
     const url=new URL(target);
-    if(url.protocol==="https:"&&!url.username&&!url.password&&url.host===process.env.ANKARA_PARTNER_HOST) partner=url.href;
+    const region=regions.find(r=>r===process.env.ANKARA_PARTNER_REGION);
+    const name=process.env.ANKARA_PARTNER_NAME?.trim();
+    if(region&&name&&name.length<=90&&/^\/[a-z\d_-]+\/[a-z\d_-]+\/?$/i.test(url.pathname)&&url.protocol==="https:"&&!url.username&&!url.password&&url.host===process.env.ANKARA_PARTNER_HOST) partner={href:url.href,region,name,host:url.host};
   }
   try {
     const db=getServiceRoleSupabaseClient();

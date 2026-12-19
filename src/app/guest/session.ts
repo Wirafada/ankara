@@ -26,7 +26,7 @@ export type Draft = z.infer<typeof draft>;
 const schema = z.object({
   alias:z.string().max(36), theme:z.enum(["sistem","terang","gelap"]),
   recording:z.boolean(), events:z.array(item).max(100),
-  saved:z.array(slug).max(slugs.length), draft:draft.optional()
+  campaigns:z.array(z.string().max(32)).max(3).optional(), saved:z.array(slug).max(slugs.length), draft:draft.optional()
 });
 type Session = z.infer<typeof schema>;
 const empty:Session = {alias:"",theme:"sistem",recording:false,events:[],saved:[]};

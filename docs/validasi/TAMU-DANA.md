@@ -19,3 +19,11 @@ Jalankan npm run typecheck, npm run lint, npm run build, python -m unittest disc
 ## Sebelum data nyata
 
 Verifikasi akun, MFA, pembatasan laju, kontrol akses dan sesi di lingkungan staging. Pindahkan bukti base64 dari tabel uji ke penyimpanan privat dengan karantina, pemindaian, validasi isi penuh, penghapusan metadata, kebijakan retensi dan audit akses. Pemeriksaan penanda format awal belum menjamin keamanan file. Jangan memublikasikan bukti mentah. Uji rekonsiliasi mitra, pemulihan, koreksi catatan dan persetujuan bersamaan sebelum peluncuran.
+
+## Kampanye wilayah
+
+Tiga ilustrasi dan cerita usulan di /donasi#gambut, /donasi#udara dan /donasi#sungai adalah contoh. Jangan gunakan judul contoh untuk kampanye berbeda. Cocokkan cerita, izin publikasi, nama penggalang, tujuan dan wilayah sebelum aktivasi. Saat ini satu kampanye per wilayah dan hanya satu mitra aktif per instalasi. Seluruh nominal dan kabar bersumber dari laporan wilayah yang disetujui, tanpa klaim jumlah donatur atau pencairan oleh platform.
+
+Selain URL dan host, isi ANKARA_PARTNER_REGION persis sesuai wilayah serta ANKARA_PARTNER_NAME sesuai nama penggalang yang diperiksa. Format URL yang didukung memakai dua segmen seperti https://example.org/campaign/slug. Beranda tidak diterima. Uji tujuan akhir dan pengalihan secara manual sebelum aktivasi. Respons partner di /api/dana berupa null atau objek dengan href, host, name, region.
+
+Donasi saya menampilkan kampanye tersimpan di sesi dan hari kunjungan pada minggu berjalan WIB dari maksimum 100 aktivitas jika riwayat diaktifkan. Tanpa konfirmasi transaksi dari mitra, statistik donasi pribadi tidak tersedia.
