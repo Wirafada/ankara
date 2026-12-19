@@ -1,3 +1,4 @@
+import { record } from "../guest/session";
 import { useState } from "react";
 import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
@@ -25,7 +26,7 @@ export default function AirHistory({ initial }: { initial: Region }) {
       <h2 id="iku-title">{t("iku.title")}</h2>
       <label>{t("iku.province")}{" "}
         <select value={selected} style={{ maxWidth: "100%" }}
-          onChange={event => select(event.target.value as Region)}>
+          onChange={event => {select(event.target.value as Region); record("air",{region:event.target.value});}}>
           {provinces.map(name => <option key={name} value={name}>{name}</option>)}
         </select>
       </label>
@@ -52,8 +53,8 @@ export default function AirHistory({ initial }: { initial: Region }) {
       <p>{t("iku.caption")}</p>
       <p>{t("iku.note")}</p>
       <footer>
-        <a href={air.source} target="_blank" rel="noopener noreferrer">{t("iku.source")} ↗</a>
-        <a download="iku-2020-2024.csv" href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}>
+        <a onClick={()=>record("source")} href={air.source} target="_blank" rel="noopener noreferrer">{t("iku.source")} ↗</a>
+        <a onClick={()=>record("download")} download="iku-2020-2024.csv" href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}>
           {t("iku.download")} ↓
         </a>
       </footer>

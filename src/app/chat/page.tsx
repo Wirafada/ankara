@@ -1,7 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import Menu from "../guest/Menu";
+import { record, useGuest } from "../guest/session";
+import {money, regions, totals, type Entry} from "../donasi/ledger";
+import { useEffect, useState } from "react";
 import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
 import "../../../public/aset/tema/theme.css";
@@ -12,28 +14,49 @@ import { count, lookup } from "./search";
 const t = createTranslator({ locale: "id", messages, namespace: "ask" });
 const format = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2});
 
+function Funds({query}:{query:string}) {
+  const area = regions.find(r => new RegExp("^(dana|donasi|saldo) ("+
+    (r==="DKI Jakarta"?"(dki )?jakarta":r==="Jawa Barat"?"jabar|jawa barat":"kalteng|kalimantan tengah")+
+    ")\\??$","i").test(query));
+  const [rows,setRows]=useState<Entry[]|null>();
+  const f=messages.fund;
+  const tr=createTranslator({locale:"id",messages,namespace:"fund"});
+  useEffect(()=>{
+    if(!area)return;
+    const ctrl=new AbortController();
+    fetch("/api/dana",{signal:ctrl.signal,cache:"no-store"})
+      .then(async res=>{
+        if(!res.ok)throw Error();
+        const data:Entry[]=(await res.json()).rows;
+        const selected=data.filter(r=>r.region===area);
+        totals(selected);
+        if(!ctrl.signal.aborted)setRows(selected);
+      }).catch(()=>{if(!ctrl.signal.aborted)setRows(null);});
+    return ()=>ctrl.abort();
+  },[area]);
+  if(!area)return <p>{t("fundHelp")}</p>;
+  if(!rows?.length)return <p>{area} · {rows===undefined?f.loading:rows===null?f.unavailable:f.empty}</p>;
+  const [income,cost,balance]=totals(rows).map(n=>money.format(n));
+  return <section><h2>{f.status}</h2>
+    <p>{tr("summary",{area,income,cost,balance})}</p>
+    <a href={"/donasi#d-"+rows[0].id}>{f.history} ↗</a>
+  </section>;
+}
+
 export default function Ask() {
-  const [mode, setMode] = useState("sistem");
+  const {state:{theme:mode}} = useGuest();
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const result = query ? lookup(query) : null;
-  const { regional, nav } = messages;
+  const { nav } = messages;
   function run(value: string) {
     setInput(value);
     setQuery(value.trim());
+    if (value.trim()) record("ask");
   }
   return (
     <main className={base.page} data-mode={mode}>
-      <header>
-        <strong>{regional.brand}</strong>
-        <Link href="/">← {t("back")}</Link>
-        <label>{regional.theme}{" "}
-          <select value={mode} onChange={e => setMode(e.target.value)}>
-            {Object.entries(regional.modes).map(([key, value]) =>
-              <option key={key} value={key}>{value}</option>)}
-          </select>
-        </label>
-      </header>
+      <Menu/>
       <div className={styles.content}>
         <small>{t("tag")}</small>
         <h1>{nav.ask}</h1>
@@ -51,13 +74,13 @@ export default function Ask() {
             </div>
           </form>
           <nav aria-label={t("examples")}>
-            {(["first", "second", "third"] as const).map(key =>
+            {(["first", "second", "third", "fourth"] as const).map(key =>
               <button key={key} type="button" onClick={() => run(t(key))}>{t(key)}</button>)}
           </nav>
           <p>{t("scope", {count})}</p>
         </section>
         <div aria-live="polite" aria-atomic="true">
-          {query && (!result ? <p>{t("unsupported")}</p> :
+          {query && (/\b(dana|donasi|saldo)\b/i.test(query) ? <Funds key={query} query={query}/> : !result ? <p>{t("unsupported")}</p> :
             !result.records.length ? <p>{t("missing")}</p> :
             <section>
               <h2>{t("found", {count:result.records.length})}</h2>
@@ -65,7 +88,7 @@ export default function Ask() {
               <dl>{result.records.map(row => <div key={row.id}>
                 <dt>{row.region} · {row.period} · {row.indicator}</dt>
                 <dd>{format.format(row.value)} {row.unit}
-                  <a href={row.url} rel="noopener noreferrer" target="_blank"
+                  <a onClick={()=>record("source")} href={row.url} rel="noopener noreferrer" target="_blank"
                     aria-label={[t("source"),row.region,row.period].join(" · ")}>{t("source")} ↗</a>
                 </dd>
               </div>)}</dl>
