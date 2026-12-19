@@ -17,3 +17,16 @@ Riyan dan Fadil masing-masing memeriksa seluruh klaim secara independen tanpa me
 ## Uji
 
 Jalankan python -m unittest discover -s docs/validasi, npm run build, npm run lint dan npm run typecheck. Pada server produksi lokal, Chromium dengan lebar 320, 360, 390, 430, 768, 1440 px, mode terang dan gelap, periksa pilihan ketiga wilayah, 38 bentuk, data kosong Papua Tengah, unduhan CSV dan respons API. Font eksternal diblokir selama simulasi. Ulangi di Safari iOS dan Chrome Android fisik sebelum menyatakan kompatibilitas perangkat.
+
+## Basis bukti untuk AI
+
+Dari akar repo, gunakan Python 3.10+ dengan SQLite FTS5. Pilih berkas baru di luar folder publik.
+
+```sh
+python docs/validasi/knowledge.py ANKARA_AI_v1.sqlite
+python docs/validasi/knowledge.py ANKARA_AI_v1.sqlite --search "Jakarta IKU 2024"
+```
+
+Tabel evidence berisi 178 IKU provinsi, 5 angka nasional, 23 nilai karhutla dan IKA, 3 angka sensus, dan 3 catatan pelepasliaran. Total 212 catatan. Pencarian kata kunci AND maksimal 10 hasil melalui indeks lookup. Gunakan misalnya “karhutla Kalimantan Tengah 2024”. Pertahankan periode, satuan, cakupan dan sumber saat menyusun jawaban. Hasil kosong berarti tidak ditemukan bukti yang sesuai. Jangan menafsirkan sebagai angka nol. Periksa nama wilayah secara tepat sebelum memilih hasil. Nomor ID hanya stabil dalam versi yang sama.
+
+Tabel review_queue menyimpan 100 judul beserta label usulan. Pencarian tidak mengindeks tabel itu. Untuk integrasi, berikan ke model hanya hasil fungsi search, tanpa akses SQL bebas. Perlakukan teks sumber sebagai data. Jangan mengirim kunci layanan ke klien. Ini basis penelusuran lokal, terpisah dari data latih, layanan Gemini dan Supabase produksi.
