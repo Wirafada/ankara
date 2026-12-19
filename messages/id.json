@@ -39,12 +39,12 @@
     "points": "poin",
     "hectares": "ha",
     "partial": "3 dari 4 indikator tersedia",
-    "gap": "Data satwa terancam belum tersedia. Skor gabungan belum dihitung.",
+    "gap": "Jumlah satwa yang dilepas dalam satu kegiatan tidak menggambarkan populasi liar. Skor gabungan belum dihitung.",
     "sources": "Sumber data",
     "trend": "Riwayat indikator",
     "year": "Tahun",
     "legend": "Tanda — berarti data tidak tersedia. Angka nol tetap ditampilkan.",
-    "note": "Batas peta lama memuat 33 wilayah. Titik hanya menunjukkan perkiraan lokasi.",
+    "note": "Batas 38 provinsi disederhanakan untuk tampilan. Pulau kecil dapat tidak terlihat.",
     "compare": "Karhutla 2024",
     "previous": "dibanding 2023",
     "median": "dibanding median 2020–2022",
@@ -65,6 +65,14 @@
       "source": "KLH/BPLH · Tabel 2.10",
       "field": "Provinsi",
       "reference": "Sumber"
-    }
+    },
+    "release": "Pelepasliaran",
+    "animals": "ekor",
+    "api": "Buka data JSON",
+    "news": "Unduh 100 berita (CSV)",
+    "review": "Label berita bersifat sementara dan masih memerlukan pemeriksaan manusia.",
+    "credit": "BIG dan Miky Setiawan",
+    "mapTitle": "Peta Indonesia dengan provinsi terpilih",
+    "license": "CC BY 4.0"
   }
 }
