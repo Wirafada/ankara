@@ -209,7 +209,7 @@
     "tag": "Aksi lingkungan",
     "partner": "Buka pembayaran di mitra",
     "waiting": "Kampanye belum terhubung. Pembayaran belum tersedia.",
-    "notice": "Pembayaran berlangsung di halaman mitra. Klik tautan tidak menambah saldo. Angka di sini hanya mencakup catatan mitra yang sudah ditinjau.",
+    "notice": "Sketsa awal, belum dirilis resmi. Pembayaran tidak aktif. Klik tautan tidak menambah saldo. Angka di sini hanya mencakup catatan mitra yang sudah ditinjau.",
     "total": [
       "Penerimaan",
       "Penggunaan",
@@ -298,6 +298,7 @@
     "invalid": "Periksa nominal simulasi."
   },
   "campaign": {
+    "sketch": "Coba demo Karhutla",
     "title": "Kampanye lingkungan",
     "saved": "Tersimpan di sesi ini",
     "save": "Simpan",

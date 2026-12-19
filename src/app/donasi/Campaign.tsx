@@ -1,7 +1,7 @@
 import {useState} from "react";
 import Link from "next/link";
 import messages from "../../../messages/id.json";
-import {update,useGuest,record} from "../guest/session";
+import {update,useGuest} from "../guest/session";
 import {regions,money,type Entry} from "./ledger";
 import s from "./campaign.module.css";
 
@@ -80,7 +80,7 @@ export default function Campaign({index,choose,rows,partner,loading}:{
   <div className={s.bar}>
     <button aria-pressed={active} onClick={()=>update({campaigns:active?saved.filter(v=>v!==item.slug):[...saved,item.slug]})}>{active?c.remove:c.save}</button>
     <button onClick={send}>{c.share}</button>
-    {partner?<a href={partner.href} target="_blank" rel="noopener noreferrer" onClick={()=>record("partner",{region})}>{c.visit} · {partner.host} ↗</a>:<button disabled>{loading?f.loading:f.noPay}</button>}
+    <Link href="/donasi/karhutla">{c.sketch} →</Link>
     <output>{error?c.error:share}</output>
   </div>
  </>;

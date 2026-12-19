@@ -50,7 +50,7 @@ with sync_playwright() as p:
   btn('Pratinjau')
   check()
   go('/donasi')
-  assert page.get_by_text('Pembayaran belum aktif').is_disabled()
+  assert l('a[href="/donasi/karhutla"]').is_visible()
   assert page.get_by_role("button",name="Bagikan",exact=True).bounding_box()["height"] < 60
   btn('DKI Jakarta')
   btn('Simpan')
@@ -91,7 +91,7 @@ with sync_playwright() as p:
   page.route('**/api/dana',lambda r:r.fulfill(json={'partner':{'name':'Uji','region':'DKI Jakarta','host':'example.org','href':'https://example.org/campaign/test'},'rows':[
    {'id':'z','region':'DKI Jakarta','category':0,'amount':70000,'occurred':'2026-12-10','description':'Contoh penerimaan','decided_at':'2026-12-11','media':'image/jpeg'}]}))
   go('/donasi#udara')
-  assert l('a[href="https://example.org/campaign/test"]').is_visible()
+  assert not l('a[href="https://example.org/campaign/test"]').count()
   page.get_by_text('Kabar terbaru · 1').click()
   l('a[href="#d-z"]').first.click()
   assert l('#d-z').is_visible()
