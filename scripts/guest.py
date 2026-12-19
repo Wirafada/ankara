@@ -50,9 +50,22 @@ with sync_playwright() as p:
   btn('Pratinjau')
   check()
   go('/donasi')
-  assert page.get_by_text('Pembayaran belum aktif').is_disabled()
+  assert l('a[href="/donasi/karhutla"]').is_visible()
+  assert page.get_by_role("button",name="Bagikan",exact=True).bounding_box()["height"] < 60
+  btn('DKI Jakarta')
+  btn('Simpan')
+  assert state()['campaigns']==['udara']
+  page.get_by_text('Donasi saya',exact=True).click()
+  assert page.get_by_role('button',name='Membaca udara kota').is_visible()
+  btn('Jawa Barat')
+  page.get_by_text('Cerita kampanye',exact=True).click()
+  assert l('a[href="/entries/air"]').is_visible()
+  check()
+  page.evaluate("Object.defineProperty(navigator,'share',{value:async o=>window.shared=o.url})")
+  btn('Bagikan')
+  assert page.evaluate('window.shared')==url+'/donasi#sungai'
   l('input').last.fill('150000')
-  assert 'melebihi' in l('output').inner_text()
+  assert 'melebihi' in l('section output').inner_text()
   go('/donasi/admin')
   assert page.request.post(url+'/api/dana',data={}).status==401
   assert page.request.get(url+'/api/dana').status==503
@@ -74,6 +87,17 @@ with sync_playwright() as p:
   l('input').press('Enter')
   page.get_by_text('55.000',exact=False).wait_for()
   assert l('a[href="/donasi#d-a"]').count()==1
+  assert not errors,errors
+  page.route('**/api/dana',lambda r:r.fulfill(json={'partner':{'name':'Uji','region':'DKI Jakarta','host':'example.org','href':'https://example.org/campaign/test'},'rows':[
+   {'id':'z','region':'DKI Jakarta','category':0,'amount':70000,'occurred':'2026-12-10','description':'Contoh penerimaan','decided_at':'2026-12-11','media':'image/jpeg'}]}))
+  go('/donasi#udara')
+  assert not l('a[href="https://example.org/campaign/test"]').count()
+  page.get_by_text('Kabar terbaru · 1').click()
+  l('a[href="#d-z"]').first.click()
+  assert l('#d-z').is_visible()
+  btn('Kalimantan Tengah')
+  assert not l('a[href="https://example.org/campaign/test"]').count()
+  check()
   assert not errors,errors
   print(width,'pass')
   page.close()
