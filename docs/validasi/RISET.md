@@ -30,3 +30,19 @@ python docs/validasi/knowledge.py ANKARA_AI_v1.sqlite --search "Jakarta IKU 2024
 Tabel evidence berisi 178 IKU provinsi, 5 angka nasional, 23 nilai karhutla dan IKA, 3 angka sensus, dan 3 catatan pelepasliaran. Total 212 catatan. Pencarian kata kunci AND maksimal 10 hasil melalui indeks lookup. Gunakan misalnya “karhutla Kalimantan Tengah 2024”. Pertahankan periode, satuan, cakupan dan sumber saat menyusun jawaban. Hasil kosong berarti tidak ditemukan bukti yang sesuai. Jangan menafsirkan sebagai angka nol. Periksa nama wilayah secara tepat sebelum memilih hasil. Nomor ID hanya stabil dalam versi yang sama.
 
 Tabel review_queue menyimpan 100 judul beserta label usulan. Pencarian tidak mengindeks tabel itu. Untuk integrasi, berikan ke model hanya hasil fungsi search, tanpa akses SQL bebas. Perlakukan teks sumber sebagai data. Jangan mengirim kunci layanan ke klien. Ini basis penelusuran lokal, terpisah dari data latih, layanan Gemini dan Supabase produksi.
+
+## Tanya ANKARA dan pemeriksaan berita
+
+Halaman /chat mencari bukti di peramban tanpa mengirim pertanyaan ke layanan eksternal. Gunakan satu indikator, satu wilayah dan tahun opsional, misalnya “Berapa IKU Jakarta tahun 2024?” atau “karhutla Kalteng”. Untuk kegiatan pelepasliaran, nama spesies dapat menggantikan wilayah. Nilai tidak tersedia dan permintaan di luar cakupan ditangani terpisah. Tampilan ini tidak memanggil Gemini, tidak mengubah indeks dan tidak menggantikan alur persetujuan moderator.
+
+Setelah memperbarui data sumber, jalankan dari akar repo:
+
+```sh
+python docs/validasi/export_evidence.py
+python -m unittest discover -s docs/validasi
+node --import tsx scripts/check-evidence.ts
+```
+
+Ekspor dibangun ulang dari tabel evidence di SQLite sementara, hanya untuk sumber pemerintah HTTPS. Pencarian lokal mengakses hasil ekspor tanpa tabel review_queue. Periksa hasil pengujian sebelum memperbarui salinan di repo.
+
+Gunakan dua salinan terpisah [lembar penilaian](tinjauan.csv) untuk Riyan dan Fadil. Urutan judul diacak sekali dan ID sama pada kedua salinan. Keduanya membaca artikel lengkap, mengisi tanggal, klaim utama, bukti primer, bantahan, label manual A–D, alasan dan ID kejadian. Jika artikel tidak dapat diperiksa, catat penyebabnya dan biarkan label kosong. Cocokkan hasil berdasarkan ID hanya setelah dua penilaian selesai. Selesaikan perbedaan dengan moderator. Jangan melaporkan akurasi dari label otomatis awal.
