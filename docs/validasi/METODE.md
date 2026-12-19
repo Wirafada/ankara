@@ -19,3 +19,11 @@ Jalankan `python audit.py` dari folder ini dengan Python 3.10+. File seri.csv be
 Perubahan relatif = 100 × (nilai akhir / pembanding − 1). Perubahan IKA memakai selisih poin. Median tiga tahun sebelum lonjakan 2023 dipilih untuk menguji sensitivitas, belum mewakili kondisi normal jangka panjang.
 
 Uji eksploratif dua sisi memakai statistik tanda pasangan Mann–Kendall. Hitung proporsi seluruh permutasi dengan nilai absolut statistik setidaknya sebesar yang diamati. Asumsi urutan waktu dapat dipertukarkan di bawah hipotesis nol bisa gagal akibat autokorelasi. Untuk empat nilai unik, p dua sisi terkecil 2/24 = 0,0833. Seri IKA terlalu pendek untuk mendeteksi tren pada taraf 5% dengan uji ini. Lima pengujian bersifat deskriptif, tanpa klaim konfirmatori atau kausal. Belum ada dasar menyimpulkan pemulihan permanen, ketiadaan perubahan, atau dampak kebijakan. Periksa perubahan metode pengukuran dan perluas seri sebelum mengambil keputusan.
+
+## Indeks Kualitas Udara (IKU) 2020–2024
+
+[Statistik Lingkungan Hidup Volume I Tahun 2025, tabel 2.10](https://statistik.kemenlh.go.id/admin-office/storage/publikasi/statistik-lingkungan-hidup-volume-i-tahun-2025.pdf#page=145) memuat data Direktorat Perlindungan dan Pengelolaan Mutu Udara. Transkripsi [iku.json](iku.json) mengikuti urutan tahun di tabel. Dari 190 sel provinsi dan tahun, 178 berisi angka. Papua Barat Daya, Papua Selatan, Papua Tengah dan Papua Pegunungan tidak memiliki angka 2020–2022. Tanda pisah disimpan sebagai null dan kolom kosong pada ekspor CSV. Cakupan tahunan berturut-turut 34, 34, 34, 38 dan 38 provinsi. Peta lama hanya memuat 33 wilayah.
+
+Selisih dalam poin = IKU provinsi − IKU nasional pada tahun yang sama. Gunakan lima angka nasional terbitan KLH, tanpa menghitung ulang rata-rata provinsi. Untuk 2024, DKI Jakarta 72,59 − 90,10 = −17,51 poin. Dua desimal pada panel menyeragamkan tampilan. Perhatikan perubahan batas provinsi ketika membandingkan tahun. IKU tahunan tidak mengukur paparan harian individu dan tidak dapat menggantikan AQI harian atau kadar PM2.5.
+
+Jalankan `python -m unittest discover -s docs/validasi` untuk memeriksa cakupan, nilai hilang, rentang indeks dan angka pembanding. Pengujian ini memeriksa transkripsi dan perhitungan, tanpa memvalidasi metode pengukuran lapangan.

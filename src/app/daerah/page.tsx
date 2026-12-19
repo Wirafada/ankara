@@ -5,6 +5,9 @@ import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
 import panel from "../../../docs/validasi/panel.json";
 import "../../../public/aset/tema/theme.css";
+import wildlife from "../../../docs/validasi/satwa.json";
+import shapes from "./provinces.json";
+import AirHistory from "./AirHistory";
 import css from "./regional.module.css";
 
 const t = createTranslator({ locale: "id", messages, namespace: "regional" });
@@ -18,6 +21,7 @@ export default function Regions() {
   const [selected, choose] = useState(0);
   const [mode, setMode] = useState("sistem");
   const name = regions[selected];
+  const event = wildlife[name];
   const row = panel.regions[name];
   const fire = row.karhutla;
   const water = row["kualitas air"];
@@ -48,11 +52,17 @@ export default function Regions() {
       </nav>
       <div className={css.grid}>
         <figure>
-          <div className={css.map}>
-            {regions.map((region,i)=><button type="button" key={region}
-              aria-pressed={i===selected} onClick={()=>choose(i)}>{region}</button>)}
-          </div>
-          <figcaption>{t("note")}</figcaption>
+          <svg className={css.map} viewBox="0 0 960 370" role="img"
+            aria-label={t("mapTitle")+" · "+name}>
+            {Object.entries(shapes).map(([key,path])=>
+              <path key={key} d={path} fill={key===name ? "var(--aksen)" : "var(--muted)"}
+                stroke="var(--sea)" strokeWidth="0.8"><title>{key}</title></path>)}
+            {name==="DKI Jakarta" && <circle cx="257" cy="264" r="9" stroke="var(--aksen)" fill="none" strokeWidth="3"/>}
+          </svg>
+          <figcaption>{t("note")}{" "}
+            <a href="https://github.com/mikysetiawan/indonesia-geojson-maps-38-province-514-cities">{t("credit")}</a>{" · "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">{t("license")}</a>
+          </figcaption>
         </figure>
         <article aria-live="polite">
           <small>{t("partial")}</small>
@@ -63,9 +73,13 @@ export default function Regions() {
               <dd>{value} {unit}<a href={url} target="_blank" rel="noopener noreferrer"
                 aria-label={t("sources")+" · "+label}>{t("sources")} ↗</a></dd>
             </div>)}</dl>
+          <p>{t("release")} · {event.date} · {event.place}</p>
+          <b>{event.species} · {event.count} {t("animals")}</b>{" "}
+          <a href={event.url} target="_blank" rel="noopener noreferrer">{t("sources")} ↗</a>
           <p>{t("gap")}</p>
         </article>
       </div>
+      <AirHistory key={name} initial={name} />
       <section>
         <h2>{t("trend")} · {name}</h2>
         <table>
@@ -86,6 +100,11 @@ export default function Regions() {
               .map(cells=>cells.join(",")).join("\r\n")
           )}>{t("csv")} ↓</a></footer>
       </section>
+      <footer>
+        <a href="/api/observasi">{t("api")}</a>
+        <a href="/berita.csv" download>{t("news")}</a>
+      </footer>
+      <p>{t("review")}</p>
     </main>
   );
 }

@@ -1,0 +1,23 @@
+{
+  "Kalimantan Tengah": {
+    "species": "Orangutan",
+    "count": 2,
+    "place": "Tanjung Puting",
+    "date": "2025-12-27",
+    "url": "https://www.kehutanan.go.id/news/menhut-raja-juli-antoni-lepasliarkan-dua-orangutan-tegaskan-komitmen-perlindungan-satwa-endemik-1"
+  },
+  "DKI Jakarta": {
+    "species": "Penyu sisik",
+    "count": 810,
+    "place": "Kepulauan Seribu",
+    "date": "2016-11-23",
+    "url": "https://pulauseribu.jakarta.go.id/post/2016-11-23/ratusan-penyu-sisik-dilepas-liarkan-di-pulau-kelapa-dua"
+  },
+  "Jawa Barat": {
+    "species": "Owa jawa",
+    "count": 5,
+    "place": "Bandung",
+    "date": "2017-10-24",
+    "url": "https://ksdae.kehutanan.go.id/publikasi/berita/bbksda-jabar-pulangkan-lima-owa-jawa-ke-habitat-aslinya-j0arvfFk/"
+  }
+}
