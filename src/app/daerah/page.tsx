@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Menu from "../guest/Menu";
+import { record, useGuest } from "../guest/session";
 import { useState } from "react";
 import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
@@ -20,7 +21,7 @@ const repo = "https://github.com/Wirafada/ankara/blob/main/docs/validasi/";
 
 export default function Regions() {
   const [selected, choose] = useState(0);
-  const [mode, setMode] = useState("sistem");
+  const {state:{theme:mode}} = useGuest();
   const name = regions[selected];
   const event = wildlife[name];
   const row = panel.regions[name];
@@ -37,20 +38,13 @@ export default function Regions() {
   ];
   return (
     <main data-mode={mode} className={css.page}>
-      <header>
-        <strong>{t("brand")}</strong>
-        <Link href="/chat">{messages.nav.ask} →</Link>
-        <label>{t("theme")} <select value={mode} onChange={e=>setMode(e.target.value)}>
-          {(["sistem","terang","gelap"] as const).map(m=>
-            <option key={m} value={m}>{t(`modes.${m}`)}</option>)}
-        </select></label>
-      </header>
+      <Menu/>
       <small>{t("tag")}</small>
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
       <nav aria-label={t("select")}>
         {regions.map((region,i)=><button key={region} type="button" aria-pressed={i===selected}
-          onClick={()=>choose(i)}>{region}</button>)}
+          onClick={()=>{ choose(i); record("region",{region}); }}>{region}</button>)}
       </nav>
       <div className={css.grid}>
         <figure>
@@ -72,12 +66,12 @@ export default function Regions() {
           <dl>{indicators.map(([label,value,unit,year,url])=>
             <div key={label}>
               <dt>{label} · {year}</dt>
-              <dd>{value} {unit}<a href={url} target="_blank" rel="noopener noreferrer"
+              <dd>{value} {unit}<a onClick={()=>record("source")} href={url} target="_blank" rel="noopener noreferrer"
                 aria-label={t("sources")+" · "+label}>{t("sources")} ↗</a></dd>
             </div>)}</dl>
           <p>{t("release")} · {event.date} · {event.place}</p>
           <b>{event.species} · {event.count} {t("animals")}</b>{" "}
-          <a href={event.url} target="_blank" rel="noopener noreferrer">{t("sources")} ↗</a>
+          <a onClick={()=>record("source")} href={event.url} target="_blank" rel="noopener noreferrer">{t("sources")} ↗</a>
           <p>{t("gap")}</p>
         </article>
       </div>
@@ -96,15 +90,15 @@ export default function Regions() {
           ? <p><b>{delta(prior)}</b> {t("previous")} · <b>{delta(baseline[1])}</b> {t("median")}</p>
           : <p>{t("insufficient")}</p>}
         <p>{t("disclaimer")}</p>
-        <footer><a href={repo+"METODE.md"}>{t("method")} ↗</a>
-          <a download="seri.csv" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(
+        <footer><a onClick={()=>record("source")} href={repo+"METODE.md"}>{t("method")} ↗</a>
+          <a onClick={()=>record("download")} download="seri.csv" href={'data:text/csv;charset=utf-8,'+encodeURIComponent(
             [[t("title"),t("year"),t("area")+" ("+t("hectares")+")",t("water")], ...years.map((y,i)=>[name,y,fire[i],water[i]])]
               .map(cells=>cells.join(",")).join("\r\n")
           )}>{t("csv")} ↓</a></footer>
       </section>
       <footer>
         <a href="/api/observasi">{t("api")}</a>
-        <a href="/berita.csv" download>{t("news")}</a>
+        <a onClick={()=>record("download")} href="/berita.csv" download>{t("news")}</a>
       </footer>
       <p>{t("review")}</p>
     </main>

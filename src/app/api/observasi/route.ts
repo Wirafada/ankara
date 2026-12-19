@@ -6,6 +6,7 @@ import panel from "../../../../docs/validasi/panel.json";
 export function GET() {
   return Response.json({
     version: 1,
+    transparency: { href: "/api/dana", join: "region", affectsIndex: false },
     iku: air,
     panel,
     pelepasliaran: wildlife,

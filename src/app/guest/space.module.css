@@ -1,0 +1,22 @@
+.menu{overflow-wrap:anywhere}
+.menu label{max-width:100%}
+.menu select{max-width:100%}
+.space{max-width:860px;margin:auto;overflow-wrap:anywhere}
+.space :is(input:not([type=checkbox]),textarea,select){width:100%;min-width:0;min-height:46px;background:var(--bg);color:var(--ink);border:1px solid var(--muted);border-radius:12px;padding:10px 12px;font:inherit}
+.space label{display:block;margin:12px 0;min-height:44px}
+.space input[type=checkbox]{accent-color:var(--ink);height:20px;width:20px;vertical-align:middle}
+.space textarea{min-height:200px}
+.space :is(video,img){max-height:360px;max-width:100%;object-fit:contain}
+.space :is(button,a){overflow-wrap:anywhere;max-width:100%}
+.space button:hover{border-color:var(--muted)}
+.space button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:14px 0}
+.row>div{min-width:0;flex:1 1 210px}
+.space .primary{background:var(--aksen);color:#1b1e24;font-weight:700}
+.space article{margin-top:18px;line-height:1.75}
+.prose{white-space:pre-wrap}
+.space progress{width:100%;accent-color:var(--ink)}
+.space li{border-top:1px solid var(--line);padding:10px 0}
+.space time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.space :is(p,small){line-height:1.65}
+@media(max-width:580px){.menu.menu{gap:6px 12px}.menu strong{width:100%}.space .row{gap:8px}}
