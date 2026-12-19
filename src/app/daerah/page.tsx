@@ -5,6 +5,7 @@ import { createTranslator } from "next-intl";
 import messages from "../../../messages/id.json";
 import panel from "../../../docs/validasi/panel.json";
 import "../../../public/aset/tema/theme.css";
+import AirHistory from "./AirHistory";
 import css from "./regional.module.css";
 
 const t = createTranslator({ locale: "id", messages, namespace: "regional" });
@@ -66,6 +67,7 @@ export default function Regions() {
           <p>{t("gap")}</p>
         </article>
       </div>
+      <AirHistory key={name} initial={name} />
       <section>
         <h2>{t("trend")} · {name}</h2>
         <table>
