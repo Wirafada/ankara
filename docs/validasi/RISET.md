@@ -45,4 +45,15 @@ node --import tsx scripts/check-evidence.ts
 
 Ekspor dibangun ulang dari tabel evidence di SQLite sementara, hanya untuk sumber pemerintah HTTPS. Pencarian lokal mengakses hasil ekspor tanpa tabel review_queue. Periksa hasil pengujian sebelum memperbarui salinan di repo.
 
-Gunakan dua salinan terpisah [lembar penilaian](tinjauan.csv) untuk Riyan dan Fadil. Urutan judul diacak sekali dan ID sama pada kedua salinan. Keduanya membaca artikel lengkap, mengisi tanggal, klaim utama, bukti primer, bantahan, label manual A–D, alasan dan ID kejadian. Jika artikel tidak dapat diperiksa, catat penyebabnya dan biarkan label kosong. Cocokkan hasil berdasarkan ID hanya setelah dua penilaian selesai. Selesaikan perbedaan dengan moderator. Jangan melaporkan akurasi dari label otomatis awal.
+## Penilaian 24 Desember dan uji 28–30 Desember
+
+[Riyan, ANK-001–050](riyan.csv) dan [Fadil, ANK-051–100](fadil.csv) masing-masing mengunduh lembar sendiri. [Daftar induk](tinjauan.csv) menyimpan urutan ID. Jangan buka label awal sampai semua penilaian manusia dikunci. Baca artikel lengkap, isi tanggal terbit YYYY-MM-DD, satu klaim utama, URL bukti, hasil penelusuran bantahan, label A–D, alasan dan ID kejadian. Pakai ID kejadian yang sama untuk sindikasi tentang kejadian yang sama. Bila sumber tidak dapat diperiksa, catat hambatan dan biarkan label kosong. Tinjau silang kasus ambigu bersama moderator.
+
+Simpan salinan kerja di luar repo. Periksa kelengkapan dari akar repo dengan Python 3.10+.
+
+```sh
+python docs/validasi/evaluasi.py ../riyan-isi.csv ../fadil-isi.csv
+python docs/validasi/evaluasi.py ../riyan-isi.csv ../fadil-isi.csv --prediksi ../prediksi.csv
+```
+
+Berkas prediksi hanya memiliki kolom id,prediksi dengan satu baris per ID yang sama. Baris matriks menunjukkan penilaian manusia, kolom menunjukkan prediksi. Akurasi, pembanding mayoritas, F1 tiap kelas dan macro-F1 berskala 0–1. Pemeriksa menolak duplikat ID kejadian dan set uji tanpa semua kelas. Ini belum menjamin ketepatan bukti. Jika kelas kurang, perluas sumber dan susun versi baru sampel, tanpa mengubah label untuk mengejar kuota. Jangan melaporkan skor sebelum penilaian manusia, deduplikasi dan penguncian sampel selesai.
