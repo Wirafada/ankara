@@ -53,3 +53,5 @@ if __name__ == "__main__":
     start = html.index("const panel = ") + len("const panel = ")
     end = html.index(";\n", start)
     path.write_text(html[:start] + payload.replace("<", "\\u003c") + html[end:], encoding="utf-8")
+
+    (ROOT / "panel.json").write_text(payload + "\n", encoding="utf-8")

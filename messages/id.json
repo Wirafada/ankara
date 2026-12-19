@@ -20,5 +20,38 @@
     "needed": "Butuh persetujuanmu sebelum lanjut",
     "approve": "Setujui",
     "reject": "Tolak"
+  },
+  "regional": {
+    "title": "Jelajah daerah",
+    "tag": "Data historis · 2020–2024",
+    "intro": "Bandingkan luas karhutla, kualitas air, dan jumlah penduduk di tiga provinsi.",
+    "select": "Pilih wilayah",
+    "theme": "Tema",
+    "modes": {
+      "sistem": "Sistem",
+      "terang": "Terang",
+      "gelap": "Gelap"
+    },
+    "area": "Luas karhutla",
+    "water": "Indeks kualitas air",
+    "population": "Penduduk sensus",
+    "people": "jiwa",
+    "points": "poin",
+    "hectares": "ha",
+    "partial": "3 dari 4 indikator tersedia",
+    "gap": "Data satwa terancam belum tersedia. Skor gabungan belum dihitung.",
+    "sources": "Sumber data",
+    "trend": "Riwayat indikator",
+    "year": "Tahun",
+    "legend": "Tanda — berarti data tidak tersedia. Angka nol tetap ditampilkan.",
+    "note": "Batas peta lama memuat 33 wilayah. Titik hanya menunjukkan perkiraan lokasi.",
+    "compare": "Karhutla 2024",
+    "previous": "dibanding 2023",
+    "median": "dibanding median 2020–2022",
+    "insufficient": "Data karhutla belum cukup untuk membandingkan kedua periode.",
+    "method": "Metode dan batas interpretasi",
+    "disclaimer": "Tahun pembanding dapat mengubah kesimpulan. Rentang data ini belum cukup untuk menyimpulkan dampak kebijakan atau pemulihan jangka panjang.",
+    "csv": "Unduh seri CSV",
+    "brand": "ANKARA"
   }
 }
