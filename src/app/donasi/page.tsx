@@ -3,6 +3,7 @@ import {useEffect,useState} from "react";
 import {createTranslator} from "next-intl";
 import Link from "next/link";
 import messages from "../../../messages/id.json";
+import Campaign,{type Partner} from "./Campaign";
 import Space from "../guest/Space";
 import {record} from "../guest/session";
 import css from "../guest/space.module.css";
@@ -10,39 +11,50 @@ import {type Entry,money,regions,totals} from "./ledger";
 
 const f=messages.fund;
 const t=createTranslator({locale:"id",messages,namespace:"fund"});
-type Report={rows:Entry[]|null;partner:string|null};
+type Report={rows:Entry[]|null;partner:Partner|null};
 export default function Funds(){
   const [report,set]=useState<Report>();
-  const [region,choose]=useState<string>(regions[0]);
+  const [region,setRegion]=useState<string>(regions[0]);
   const [income,setIncome]=useState("100000");
   const [cost,setCost]=useState("25000");
+  function choose(i:number){
+    location.hash=messages.campaign.items[i].slug;
+    setRegion(regions[i]);
+  }
   useEffect(()=>{
     const ctrl=new AbortController();
     fetch("/api/dana",{signal:ctrl.signal,cache:"no-store"}).then(r=>r.json()).then((v:Report)=>{
       set(v);
-      const target=v.rows?.find(r=>"#d-"+r.id===window.location.hash);
-      if(target)choose(target.region);
     }).catch(()=>{if(!ctrl.signal.aborted)set({rows:null,partner:null});});
     return ()=>ctrl.abort();
   },[]);
   useEffect(()=>{
+    function sync(){
+      const hash=location.hash.slice(1);
+      const i=messages.campaign.items.findIndex(a=>a.slug===hash);
+      const area=report?.rows?.find(r=>"d-"+r.id===hash)?.region;
+      const selected=area??regions[i]??regions[0];
+      setRegion(selected);
+      if(!area)record("campaign",{region:selected});
+    }
+    if(report)sync();
+    window.addEventListener("hashchange",sync);
+    return ()=>window.removeEventListener("hashchange",sync);
+  },[report]);
+  useEffect(()=>{
     const id=window.location.hash.slice(1);
     if(id.startsWith("d-"))document.getElementById(id)?.scrollIntoView();
   },[report,region]);
+  const index=regions.findIndex(r=>r===region);
   const rows=report?.rows?.filter(r=>r.region===region);
   const amounts=rows ? totals(rows).map(n=>money.format(n)) : [];
   const valid=[income,cost].every(s=>/^\d{1,10}$/.test(s));
   return <Space>
-    <small>{f.tag}</small><h1>{f.title}</h1><p>{f.notice}</p>
-    <section>
-      <h2>{f.camp}</h2>
-      {!report?<p>{f.loading}</p>:report.partner?
-        <a href={report.partner} onClick={()=>record("partner")} target="_blank" rel="noopener noreferrer">{f.partner} ↗</a>:
-        <><p>{f.waiting}</p><button disabled>{f.noPay}</button></>}
-    </section>
+    <small>{f.tag}</small><h1>{messages.campaign.title}</h1><p>{messages.campaign.intro}</p>
+    <Campaign key={region} index={index} choose={choose} rows={rows} loading={!report} partner={report?.partner?.region===region?report.partner:null}/>
     <section>
       <h2>{f.status}</h2>
-      <label>{f.area}<select value={region} onChange={e=>{choose(e.target.value);record("region",{region:e.target.value});}}>
+      <label>{f.area}<select value={region} onChange={e=>{choose(e.target.selectedIndex);record("region",{region:e.target.value});}}>
         {regions.map(r=><option key={r}>{r}</option>)}</select></label>
       {!report?<p>{f.loading}</p>:!rows?<p>{f.unavailable}</p>:!rows.length?<p>{f.empty}</p>:<>
         <p>{t("summary",{area:region,income:amounts[0],cost:amounts[1],balance:amounts[2]})}</p>
@@ -56,7 +68,7 @@ export default function Funds(){
         </article>)}
         <a href="/api/dana">{f.publicLink}</a>
       </>}
-      <p>{f.staffOnly} {f.unlinked}</p>
+      <p>{f.notice}</p><p>{f.staffOnly} {f.unlinked}</p>
       <Link href="/">{f.more} →</Link>
     </section>
     <section><h2>{f.test}</h2><p>{f.simulation}</p>

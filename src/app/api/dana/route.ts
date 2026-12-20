@@ -12,12 +12,7 @@ const fail=(status:number)=>reply({ok:false},status);
 
 export async function GET(){
   await connection();
-  let partner=null;
-  const target=process.env.ANKARA_PARTNER_URL;
-  if(target && z.url().safeParse(target).success){
-    const url=new URL(target);
-    if(url.protocol==="https:"&&!url.username&&!url.password&&url.host===process.env.ANKARA_PARTNER_HOST) partner=url.href;
-  }
+  const partner=null; // Demo only, even when provider credentials exist.
   try {
     const db=getServiceRoleSupabaseClient();
     const {data,error,count}=await db.from(table).select(visible,{count:"exact"})
