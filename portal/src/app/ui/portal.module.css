@@ -47,8 +47,9 @@
 .list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
 .list small{color:var(--mute)}
 .stat{flex-direction:row!important;gap:14px;align-items:flex-start}
-.stat>span{white-space:nowrap;font-weight:600;min-width:120px}
-.stat div{display:flex;flex-direction:column}
+.stat>span{white-space:nowrap;font-weight:600;min-width:118px;flex:none}
+.stat div{display:flex;flex-direction:column;min-width:0}
+.stat small{overflow-wrap:anywhere;font-family:'JetBrains Mono',monospace;font-size:12px}
 .meter{margin-top:12px}
 .meter p{display:flex;justify-content:space-between;margin:0 0 6px}
 .track{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden}
