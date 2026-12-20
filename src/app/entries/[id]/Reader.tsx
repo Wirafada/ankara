@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
 import {useEffect} from "react";
-import {g,slugs,record,update,useGuest,type Slug} from "../../guest/session";
+import {slugs,record,update,useGuest,type Slug} from "../../guest/session";
+import {useMessages} from "../../ui/locale";
 import Space from "../../guest/Space";
 import air from "../../../../docs/validasi/iku.json";
 import panel from "../../../../docs/validasi/panel.json";
 
 const urls=["https://www.bps.go.id/id/publication/2025/11/28/5533ef5bf73b9dd7bc5475ee/statistik-lingkungan-hidup-indonesia-2025.html",air.source,panel.sources["kualitas air"]];
 export default function Reader({slug}:{slug:Slug}) {
+  const g = useMessages().guest;
   const {state,ready}=useGuest();
   const index=slugs.indexOf(slug), n=g.notes[index];
   const saved=state.saved.includes(slug);

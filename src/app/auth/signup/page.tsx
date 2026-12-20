@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
+import AuthForm from "../AuthForm";
 
-export default function PendingPage() {
-  notFound();
+export default function Signup() {
+  return <AuthForm mode="signup"/>;
 }

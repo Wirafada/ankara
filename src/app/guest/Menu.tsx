@@ -1,26 +1,76 @@
 "use client";
 import Link from "next/link";
-import { g, messagesForMenu, update, useGuest } from "./session";
+import { usePathname } from "next/navigation";
+import { Languages, BookOpen, HandHeart, House, Map, MessageCircleQuestion, PenLine, UserRound } from "lucide-react";
+import { useGuest } from "./session";
+import ThemeToggle from "../ui/ThemeToggle";
+import { localeNames, locales, shortNames, setLocale, useLocale, useMessages, type Locale } from "../ui/locale";
+import { displayName, useAccount } from "../ui/account";
 import styles from "./space.module.css";
+import nav from "../ui/nav.module.css";
+
+const links = [
+  { href: "/", key: "home", Icon: House },
+  { href: "/peta", key: "data", Icon: Map },
+  { href: "/entries", key: "library", Icon: BookOpen },
+  { href: "/chat", key: "ask", Icon: MessageCircleQuestion },
+  { href: "/tulis", key: "write", Icon: PenLine },
+  { href: "/donasi", key: "fund", Icon: HandHeart },
+] as const;
+const mobile = ["home", "data", "ask", "library", "fund"] as const;
+
+function active(path: string, href: string) {
+  if (href === "/") return path === "/";
+  if (href === "/peta") return ["/peta", "/dashboard", "/daerah"].some(p => path.startsWith(p));
+  return path.startsWith(href);
+}
 
 export default function Menu() {
-  const {state,error} = useGuest();
+  const { state, error } = useGuest();
+  const m = useMessages();
+  const s = m.shell;
+  const locale = useLocale();
+  const path = usePathname() ?? "/";
+  const { user } = useAccount();
+  const who = user ? displayName(user) : state.alias.trim() || s.guest;
   return <>
-    <header className={styles.menu}>
-      <strong> {messagesForMenu.brand}</strong>
-      <Link prefetch={false} href="/">{g.home}</Link>
-      <Link prefetch={false} href="/entries">{g.library}</Link>
-      <Link prefetch={false} href="/chat">{messagesForMenu.ask}</Link>
-      <Link prefetch={false} href="/tulis">{g.write}</Link>
-      <Link prefetch={false} href="/donasi">{g.fund}</Link>
-      <Link prefetch={false} href="/profil">{g.name} · {g.history}</Link>
-      <label>{messagesForMenu.theme}{" "}
-        <select value={state.theme} onChange={e=>update({theme:e.target.value as typeof state.theme})}>
-          {Object.entries(messagesForMenu.modes).map(([id,label])=>
-            <option key={id} value={id}>{label}</option>)}
-        </select>
-      </label>
+    <a className={nav.skip} href="#isi">{s.skip}</a>
+    <header className={`${styles.menu} ${nav.bar}`}>
+      <Link prefetch={false} href="/" className={nav.brand} aria-label="ANKARA">
+        <span className={nav.mark} aria-hidden="true"/>
+        <span className={nav.word}>ANKARA</span>
+      </Link>
+      <nav aria-label={s.main} className={nav.links}>
+        {links.map(({ href, key, Icon }) =>
+          <Link prefetch={false} key={href} href={href} aria-current={active(path, href) ? "page" : undefined}>
+            <Icon aria-hidden="true" size={17}/>{s[key]}
+          </Link>)}
+      </nav>
+      <div className={nav.tools}>
+        <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
+          <select aria-label={s.language} value={locale} onChange={e => setLocale(e.target.value as Locale)}>
+            {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
+          </select>
+        </label>
+        <ThemeToggle/>
+        <Link prefetch={false} href={user ? "/profil" : "/auth/login"} className={nav.account}
+          aria-current={path.startsWith("/profil") || path.startsWith("/auth") ? "page" : undefined}>
+          <UserRound aria-hidden="true" size={18}/>
+          <span className={nav.who}>{user || state.alias.trim() ? who : s.signIn}</span>
+        </Link>
+      </div>
     </header>
-    {error && <p role="alert">{g.blocked}</p>}
+    <nav aria-label={s.mobile} className={nav.dock}>
+      {mobile.map(key => {
+        const { href, Icon } = links.find(l => l.key === key)!;
+        return <Link prefetch={false} key={key} href={href} data-center={key === "ask" || undefined}
+          aria-current={active(path, href) ? "page" : undefined}>
+          <span className={nav.icon}><Icon aria-hidden="true" size={key === "ask" ? 24 : 20}/></span>
+          <span>{s[key]}</span>
+        </Link>;
+      })}
+    </nav>
+    {error && <p role="alert">{m.guest.blocked}</p>}
+    <span id="isi" className={nav.anchor}/>
   </>;
 }

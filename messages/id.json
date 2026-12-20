@@ -357,5 +357,124 @@
         "article": "air"
       }
     ]
+  },
+  "shell": {
+    "home": "Beranda",
+    "data": "Panel data",
+    "library": "Bacaan",
+    "ask": "Tanya",
+    "askFull": "Tanya ANKARA",
+    "write": "Ruang tulis",
+    "fund": "Donasi",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "account": "Akun",
+    "signIn": "Masuk",
+    "profile": "Profil",
+    "main": "Navigasi utama",
+    "mobile": "Navigasi bawah",
+    "skip": "Lewati ke konten",
+    "guest": "Tamu"
+  },
+  "landing": {
+    "tag": "Angka Kesehatan Nusantara",
+    "title": "Periksa angka lingkungan sebelum bertindak.",
+    "lead": "ANKARA mengumpulkan data resmi dan berita lingkungan, memeriksa kredibilitasnya bersama manusia, lalu mengubahnya menjadi aksi yang bisa dipertanggungjawabkan.",
+    "explore": "Jelajah data",
+    "ask": "Tanya ANKARA",
+    "art": "Ilustrasi gunungan ANKARA dikelilingi satwa Nusantara bergaya wayang",
+    "stats": [
+      {
+        "value": 212,
+        "label": "catatan bersumber di arsip bukti"
+      },
+      {
+        "value": 38,
+        "label": "provinsi dalam data kualitas udara"
+      },
+      {
+        "value": 124,
+        "label": "berita dalam set uji kredibilitas"
+      },
+      {
+        "value": 4,
+        "label": "label kredibilitas, A sampai D"
+      }
+    ],
+    "flowTag": "Cara kerja",
+    "flowTitle": "Dari klaim menjadi aksi yang tercatat",
+    "flow": [
+      {
+        "title": "Periksa",
+        "body": "Agen mencari bukti di arsip dan mencocokkan sumber. Setiap angka disertai tautan aslinya.",
+        "cta": "Coba Tanya ANKARA",
+        "href": "/chat"
+      },
+      {
+        "title": "Putuskan",
+        "body": "Manusia meninjau saran agen dan memberi label A–D. Tidak ada yang masuk indeks publik tanpa persetujuan.",
+        "cta": "Lihat meja kurasi",
+        "href": "/kurasi"
+      },
+      {
+        "title": "Bertindak",
+        "body": "Klaim yang terverifikasi bisa menjadi kampanye, donasi lewat mitra dan laporan dana yang terbuka.",
+        "cta": "Buka kampanye",
+        "href": "/donasi"
+      }
+    ],
+    "readTag": "Sorotan",
+    "readTitle": "Bacaan pilihan",
+    "readAll": "Semua bacaan",
+    "nearTag": "Di sekitarmu",
+    "nearTitle": "Pilih wilayah untuk mulai",
+    "nearLead": "Lihat luas karhutla, kualitas air dan udara, serta sumber datanya.",
+    "labelsTag": "Label kredibilitas",
+    "labelsTitle": "Empat label, selalu dengan alasan",
+    "labels": {
+      "A": "Didukung data resmi atau pengukuran yang bisa diperiksa.",
+      "B": "Sumber jelas dan konsisten, tetapi belum ada data primer.",
+      "C": "Ada klaim yang belum bisa dicocokkan dengan sumber lain.",
+      "D": "Bertentangan dengan data atau sudah dibantah pemeriksa fakta."
+    },
+    "joinTitle": "Ikut memeriksa bersama ANKARA",
+    "joinLead": "Masuk untuk menyimpan bacaan dan riwayat di akunmu, atau lanjut sebagai tamu tanpa mendaftar.",
+    "join": "Masuk atau daftar",
+    "guest": "Lanjut sebagai tamu",
+    "footer": "Tech League 2026 · Tim Money Lovers",
+    "code": "Kode sumber",
+    "method": "Metode data"
+  },
+  "account": {
+    "tag": "Akun",
+    "login": "Masuk ke ANKARA",
+    "signup": "Buat akun",
+    "name": "Nama tampilan",
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHint": "Minimal 8 karakter.",
+    "submitLogin": "Masuk",
+    "submitSignup": "Daftar",
+    "toSignup": "Belum punya akun? Daftar",
+    "toLogin": "Sudah punya akun? Masuk",
+    "guest": "Lanjut sebagai tamu",
+    "busy": "Memproses…",
+    "failed": "Email atau kata sandi tidak cocok.",
+    "signupFailed": "Pendaftaran gagal. Periksa email dan kata sandi, lalu coba lagi.",
+    "check": "Akun dibuat. Buka email konfirmasi dari ANKARA, lalu masuk.",
+    "off": "Akun belum aktif di server ini. Kamu tetap bisa memakai semua fitur baca sebagai tamu.",
+    "consent": "Saya setuju data akun (nama tampilan dan email) disimpan untuk masuk ke ANKARA.",
+    "signedIn": "Masuk sebagai",
+    "signOut": "Keluar",
+    "card": "Akun",
+    "guestCard": "Kamu sedang memakai mode tamu. Data hanya tersimpan di tab ini.",
+    "callback": "Menyelesaikan proses masuk…",
+    "callbackFail": "Tautan masuk tidak valid atau sudah kedaluwarsa.",
+    "role": "Peran",
+    "reader": "Pembaca",
+    "prefs": "Preferensi",
+    "language": "Bahasa tampilan",
+    "theme": "Tema",
+    "since": "Bergabung"
   }
 }

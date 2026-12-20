@@ -8,14 +8,12 @@ import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
 import {money, regions, totals, type Entry} from "../donasi/ledger";
 import { useEffect, useState } from "react";
-import { createTranslator } from "next-intl";
-import messages from "../../../messages/id.json";
+import { useMessages, useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import base from "../daerah/regional.module.css";
 import styles from "./chat.module.css";
 import { count, lookup } from "./search";
 
-const t = createTranslator({ locale: "id", messages, namespace: "ask" });
 const format = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2});
 
 function Funds({query}:{query:string}) {
@@ -23,8 +21,8 @@ function Funds({query}:{query:string}) {
     (r==="DKI Jakarta"?"(dki )?jakarta":r==="Jawa Barat"?"jabar|jawa barat":"kalteng|kalimantan tengah")+
     ")\\??$","i").test(query));
   const [rows,setRows]=useState<Entry[]|null>();
-  const f=messages.fund;
-  const tr=createTranslator({locale:"id",messages,namespace:"fund"});
+  const t=useT("ask"), tr=useT("fund");
+  const f=useMessages().fund;
   useEffect(()=>{
     if(!area)return;
     const ctrl=new AbortController();
@@ -52,7 +50,8 @@ export default function Ask() {
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const result = query ? lookup(query) : null;
-  const { nav } = messages;
+  const t = useT("ask");
+  const { nav } = useMessages();
   function run(value: string) {
     setInput(value);
     setQuery(value.trim());

@@ -42,3 +42,5 @@
  .page nav{margin:14px 0}
  .page p{margin-top:10px}
 }
+
+@media(max-width:860px){.page{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}

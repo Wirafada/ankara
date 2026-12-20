@@ -1,1 +1,1 @@
-export { default } from "./daerah/page";
+export { default } from "./ui/Landing";

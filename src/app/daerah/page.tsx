@@ -2,9 +2,8 @@
 
 import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
-import { useState } from "react";
-import { createTranslator } from "next-intl";
-import messages from "../../../messages/id.json";
+import { useEffect, useState } from "react";
+import { useT } from "../ui/locale";
 import panel from "../../../docs/validasi/panel.json";
 import "../../../public/aset/tema/theme.css";
 import wildlife from "../../../docs/validasi/satwa.json";
@@ -12,7 +11,6 @@ import shapes from "./provinces.json";
 import AirHistory from "./AirHistory";
 import css from "./regional.module.css";
 
-const t = createTranslator({ locale: "id", messages, namespace: "regional" });
 const regions = ["Kalimantan Tengah", "DKI Jakarta", "Jawa Barat"] as const;
 const fmt = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2});
 const show = (v: number | null | undefined) => v == null ? "—" : fmt.format(v);
@@ -20,7 +18,13 @@ const years = panel.years;
 const repo = "https://github.com/Wirafada/ankara/blob/main/docs/validasi/";
 
 export default function Regions() {
+  const t = useT("regional");
   const [selected, choose] = useState(0);
+  useEffect(() => {
+    const wanted = new URLSearchParams(location.search).get("wilayah");
+    const i = regions.findIndex(r => r === wanted);
+    if (i > 0) queueMicrotask(() => choose(i));
+  }, []);
   const {state:{theme:mode}} = useGuest();
   const name = regions[selected];
   const event = wildlife[name];
