@@ -34,3 +34,11 @@
  .page nav button{padding:8px 12px}
  .page dd{font-size:18px}
 }
+
+@media(max-width:600px){
+ .grid>article{grid-row:1}
+ .page header{margin-bottom:14px;padding-bottom:8px}
+ .page h1{font-size:28px}
+ .page nav{margin:14px 0}
+ .page p{margin-top:10px}
+}

@@ -8,12 +8,12 @@ export default function Menu() {
   return <>
     <header className={styles.menu}>
       <strong> {messagesForMenu.brand}</strong>
-      <Link href="/">{g.home}</Link>
-      <Link href="/entries">{g.library}</Link>
-      <Link href="/chat">{messagesForMenu.ask}</Link>
-      <Link href="/tulis">{g.write}</Link>
-      <Link href="/donasi">{g.fund}</Link>
-      <Link href="/profil">{g.name} · {g.history}</Link>
+      <Link prefetch={false} href="/">{g.home}</Link>
+      <Link prefetch={false} href="/entries">{g.library}</Link>
+      <Link prefetch={false} href="/chat">{messagesForMenu.ask}</Link>
+      <Link prefetch={false} href="/tulis">{g.write}</Link>
+      <Link prefetch={false} href="/donasi">{g.fund}</Link>
+      <Link prefetch={false} href="/profil">{g.name} · {g.history}</Link>
       <label>{messagesForMenu.theme}{" "}
         <select value={state.theme} onChange={e=>update({theme:e.target.value as typeof state.theme})}>
           {Object.entries(messagesForMenu.modes).map(([id,label])=>

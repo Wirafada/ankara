@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import Monitor from "./Monitor";
+import {parseTask} from "@/lib/curation";
+import k from "../../../messages/kurasi.json";
 import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
 import {money, regions, totals, type Entry} from "../donasi/ledger";
@@ -74,13 +78,15 @@ export default function Ask() {
             </div>
           </form>
           <nav aria-label={t("examples")}>
+            {[k.example,k.history].map(q=><button type="button" key={q} onClick={()=>run(q)}>{q}</button>)}
             {(["first", "second", "third", "fourth"] as const).map(key =>
               <button key={key} type="button" onClick={() => run(t(key))}>{t(key)}</button>)}
           </nav>
           <p>{t("scope", {count})}</p>
+          <Link prefetch={false} href="/kurasi">{k.desk} →</Link>
         </section>
         <div aria-live="polite" aria-atomic="true">
-          {query && (/\b(dana|donasi|saldo)\b/i.test(query) ? <Funds key={query} query={query}/> : !result ? <p>{t("unsupported")}</p> :
+          {query && (parseTask(query)?<Monitor query={query} run={run} key={query}/>: /^(pantau|periksa)\b/i.test(query)?<p>{k.explain}</p>:/\b(dana|donasi|saldo)\b/i.test(query) ? <Funds key={query} query={query}/> : !result ? <p>{t("unsupported")}</p> :
             !result.records.length ? <p>{t("missing")}</p> :
             <section>
               <h2>{t("found", {count:result.records.length})}</h2>
