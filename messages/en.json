@@ -457,5 +457,19 @@
     "language": "Display language",
     "theme": "Theme",
     "since": "Joined"
+  },
+  "bot": {
+    "open": "Open Ask ANKARA",
+    "title": "Ask ANKARA",
+    "sub": "Answers from 212 sourced records",
+    "close": "Close",
+    "hello": "Hi! Ask about one indicator, one province and one year. Every answer links to its original source.",
+    "placeholder": "Type a question…",
+    "send": "Send",
+    "full": "Open full page",
+    "drag": "Drag to move",
+    "thinking": "Searching evidence…",
+    "error": "Could not reach ANKARA. Please try again shortly.",
+    "you": "You"
   }
 }
