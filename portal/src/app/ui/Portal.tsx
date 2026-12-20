@@ -261,7 +261,12 @@ function Input() {
 }
 
 type DriveMember = { anggota: string; folder: string; total: number; perType: { jenis: string; jumlah: number; folder: string }[] };
-const targets: Record<string, number> = { "01 Jurnal & Laporan": 10, "02 Data Tabel": 5, "03 Berita": 15, "04 Media Sosial": 10 };
+// Target sprint totalitas 21–23 Des (sama dengan Data Science Hub di Notion)
+const targets: Record<string, Record<string, number>> = {
+  Riyan: { "01 Jurnal & Laporan": 25, "02 Data Tabel": 5, "03 Berita": 55, "04 Media Sosial": 33, "05 Citra & Peta": 5 },
+  Fadil: { "01 Jurnal & Laporan": 22, "02 Data Tabel": 15, "03 Berita": 43, "04 Media Sosial": 23, "05 Citra & Peta": 5 },
+};
+const sum = (o?: Record<string, number>) => o ? Object.values(o).reduce((a, b) => a + b, 0) : 0;
 
 function Drive() {
   const [data, setData] = useState<DriveMember[] | null>(null);
@@ -270,14 +275,14 @@ function Drive() {
   return <article className={css.article}>
     <p className="eyebrow">Alat tim · tersambung ke Google Drive (baca saja)</p>
     <h1>Pelacak folder Drive</h1>
-    <p className={css.lead}>Jumlah file di folder 03 Database per anggota dan jenis data, dibandingkan dengan target sprint 21–23 Des. Angka dihitung langsung dari Drive setiap kali halaman dibuka.</p>
+    <p className={css.lead}>Jumlah file di folder 03 Database per anggota dan jenis data, dibandingkan dengan target sprint totalitas 21–23 Des (±231 bahan, 38 provinsi). Berita dan media sosial yang hanya disimpan sebagai link tidak terhitung di sini; cek juga Katalog Data. Angka dihitung langsung dari Drive setiap kali halaman dibuka.</p>
     {err && <p className={css.bad}>{err}</p>}
     {!data && !err && <p className={css.muted}>Memuat…</p>}
     <div className={css.grid}>
       {data?.map(m => <section key={m.anggota} className="card">
-        <h2><a href={m.folder} target="_blank" rel="noopener noreferrer">{m.anggota} ↗</a> <span className={css.muted}>· {m.total} file</span></h2>
+        <h2><a href={m.folder} target="_blank" rel="noopener noreferrer">{m.anggota} ↗</a> <span className={css.muted}>· {m.total}{targets[m.anggota] ? ` / ${sum(targets[m.anggota])}` : ""} file</span></h2>
         {m.perType.length === 0 && <p className={css.muted}>Belum ada subfolder.</p>}
-        {m.perType.map(t => { const goal = targets[t.jenis]; const pct = goal ? Math.min(100, Math.round(t.jumlah / goal * 100)) : null;
+        {m.perType.map(t => { const goal = targets[m.anggota]?.[t.jenis]; const pct = goal ? Math.min(100, Math.round(t.jumlah / goal * 100)) : null;
           return <div key={t.jenis} className={css.meter}>
             <p><a href={t.folder} target="_blank" rel="noopener noreferrer">{t.jenis}</a><span className="mono">{t.jumlah}{goal ? ` / ${goal}` : ""}</span></p>
             {pct !== null && <div className={css.track} role="img" aria-label={`${pct}% dari target`}><div style={{ width: `${pct}%` }}/></div>}
