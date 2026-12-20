@@ -61,7 +61,7 @@ export const katalog = {
   jenis: ["Jurnal & laporan", "Data tabel", "Berita", "Media sosial", "Citra & peta"],
   provinsi: ["Papua", "Papua Barat", "Papua Selatan", "Papua Tengah", "Papua Pegunungan", "Papua Barat Daya", "Aceh",
     "Sumatera Utara", "Sumatera Barat", "Riau", "Sumatera Selatan", "Kalimantan Tengah", "DKI Jakarta", "Jawa Barat", "Nasional", "Lainnya"],
-  aspek: ["Udara", "Hutan & gambut", "Air & laut", "Satwa", "Sosial", "Bencana"],
+  aspek: ["Udara", "Hutan & gambut", "Air & laut", "Satwa", "Sosial", "Bencana", "Konflik & HAM"],
   label: ["A · Terverifikasi", "B · Dapat dipertanggungjawabkan", "C · Perlu verifikasi", "D · Tidak kredibel"],
 };
 

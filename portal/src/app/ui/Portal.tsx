@@ -209,7 +209,7 @@ function Input() {
       judul: f.get("judul"), kontributor: f.get("kontributor"), jenis: f.get("jenis"), provinsi: f.get("provinsi"),
       wilayah: f.get("wilayah") ?? "", aspek: f.getAll("aspek"), tanggal: f.get("tanggal"), sumber: f.get("sumber"),
       arsip: f.get("arsip") ?? "", file: f.get("file") ?? "", label: f.get("label"), alasan: f.get("alasan"),
-      rawan: f.get("rawan") === "on", catatan: f.get("catatan") ?? "",
+      rawan: f.get("rawan") === "on", sensitif: f.get("sensitif") === "on", catatan: f.get("catatan") ?? "",
     };
     const res = await fetch("/api/katalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const d = await res.json().catch(() => ({}));
@@ -242,6 +242,7 @@ function Input() {
         <label className="field">Label sementara *<select name="label" required defaultValue={katalog.label[2]}>{katalog.label.map(j => <option key={j}>{j}</option>)}</select></label>
         <label className="field">Alasan label *<textarea name="alasan" required minLength={5} maxLength={500} rows={2}/></label>
         <label className={css.inline}><input type="checkbox" name="rawan"/> Rawan dihapus (takedown)</label>
+        <label className={css.inline}><input type="checkbox" name="sensitif"/> Konten sensitif (kekerasan grafis, korban, anak)</label>
         <label className="field">Catatan<textarea name="catatan" maxLength={1000} rows={2}/></label>
         <p role="status" aria-live="polite" className={note ? (note.ok ? css.ok : css.bad) : ""}>{note?.text}</p>
         <button className="btn primary" disabled={busy}><Send size={18} aria-hidden="true"/>{busy ? "Menyimpan…" : "Simpan ke Katalog"}</button>

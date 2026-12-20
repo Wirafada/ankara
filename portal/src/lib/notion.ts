@@ -25,7 +25,7 @@ export const entry = z.object({
   jenis: z.enum(katalog.jenis as [string, ...string[]]),
   provinsi: z.enum(katalog.provinsi as [string, ...string[]]),
   wilayah: z.string().trim().max(200).optional().default(""),
-  aspek: z.array(z.enum(katalog.aspek as [string, ...string[]])).min(1).max(6),
+  aspek: z.array(z.enum(katalog.aspek as [string, ...string[]])).min(1).max(7),
   tanggal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   sumber: url,
   arsip: url.optional().or(z.literal("")).default(""),
@@ -33,6 +33,7 @@ export const entry = z.object({
   label: z.enum(katalog.label as [string, ...string[]]),
   alasan: z.string().trim().min(5).max(500),
   rawan: z.boolean().default(false),
+  sensitif: z.boolean().default(false),
   catatan: z.string().trim().max(1000).optional().default(""),
 }).strict();
 export type Entry = z.infer<typeof entry>;
@@ -58,6 +59,7 @@ export async function addEntry(e: Entry) {
       "Label sementara": { select: { name: e.label } },
       "Alasan label": text(e.alasan),
       "Rawan dihapus": { checkbox: e.rawan },
+      "Konten sensitif": { checkbox: e.sensitif },
       Status: { status: { name: "Baru" } },
       Catatan: text(e.catatan ? `${e.catatan} · via Portal` : "Dikirim lewat Portal developer"),
     },
