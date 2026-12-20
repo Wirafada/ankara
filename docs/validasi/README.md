@@ -40,6 +40,25 @@ Perintah pertama melewati berkas yang sudah ada. Gunakan CSV UTF-8, pemisah koma
 
 Riyan menyiapkan karhutla dan kualitas air, Fadil menyiapkan satwa dan penduduk. Untuk berita, usulan pembagian 50 per orang. Gabungkan tanpa mengulang header. Label manual A–D mengikuti [rubrik tim](https://app.notion.com/p/437f6a6df475814a93b7cdd16981b037). Tinjau silang kasus ambigu sebelum membuka prediksi model. Pemeriksa hanya menguji struktur dan duplikasi sederhana. Periksa isi, keaktifan URL, tanggal, satuan dan artikel sindikasi secara manual. Jangan unggah data pribadi.
 
+## Set uji: 100 berita + 24 berita penilaian ganda
+
+Seratus judul di `tinjauan.csv` semuanya dari ANTARA, jadi kemungkinan besar didominasi label B dan C. Dengan sebaran seperti itu, model yang selalu menjawab B sudah terlihat "akurat". Karena itu set uji ditambah 24 berita dari sumber lain di `tambahan.csv` (ANK-101 sampai ANK-124):
+
+- klaim yang sudah diperiksa situs cek fakta resmi (InfoPublik/Komdigi, turnbackhoax, Tempo, Tirto) atau dibantah otoritas, sebagai kandidat kuat label D;
+- berita yang memuat data terukur dari BMKG, BNPB, SiPongi, DLH, atau dinas daerah, sebagai kandidat kuat label A;
+- beberapa berita yang hasil ujinya masih ditunggu, sebagai pembanding C.
+
+Urutan ID diacak dan label tidak diisi, supaya penilaian tetap buta. Label akhir ditentukan dari isi berita dan rubrik, bukan dari asal situsnya.
+
+Cara kerja 24 berita tambahan:
+
+1. Riyan mengisi `riyan-tambahan.csv`, Fadil mengisi `fadil-tambahan.csv`. **Keduanya menilai semua 24 berita** secara terpisah, tanpa saling melihat.
+2. Jalankan `python evaluasi.py riyan.csv fadil.csv`. Skrip mencetak Cohen's kappa (kesepakatan dua penilai) dan menolak jika ada label yang berbeda tanpa putusan.
+3. Untuk setiap perbedaan, diskusikan lalu tulis `id,label_final,catatan` di `putusan-tambahan.csv`. Lembar asli jangan diubah, karena kappa dihitung dari lembar itu.
+4. Kunci label sebelum membuka prediksi agen. Laporkan di proposal: kappa, sebaran label per kelas, akurasi dibandingkan tebakan kelas mayoritas, macro-F1, dan matriks kebingungan.
+
+Kappa ≥ 0,6 biasanya dianggap kesepakatan substansial. Kalau kappa rendah, rubrik perlu diperjelas sebelum agen diuji. Gunakan `--tanpa-tambahan` hanya untuk pemeriksaan sementara.
+
 ## Usulan revisi Bab I–II
 
 Kontributor mengirim tautan unggahan publik atau laporan warga untuk ditinjau. Kurator dirancang untuk membandingkan klaim dengan sumber pendukung dan menyusun draf beralasan. Moderator memeriksa bukti sebelum publikasi. Label kredibilitas berlaku pada klaim dalam satu entri. Pembaca dapat mengajukan koreksi melalui mekanisme yang direncanakan. Pemeriksaan pernyataan pejabat merupakan pengembangan lanjutan. Ilustrasi fitur tersebut harus ditandai sebagai simulasi.
