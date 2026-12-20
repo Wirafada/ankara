@@ -24,6 +24,7 @@ export default function AirHistory({ initial }: { initial: Region }) {
     <section aria-labelledby="iku-title">
       <small>{t("iku.scope")}</small>
       <h2 id="iku-title">{t("iku.title")}</h2>
+      {initial!==selected&&<p role="status">{t("iku.comparing",{initial,selected})}</p>}
       <label>{t("iku.province")}{" "}
         <select value={selected} style={{ maxWidth: "100%" }}
           onChange={event => {select(event.target.value as Region); record("air",{region:event.target.value});}}>

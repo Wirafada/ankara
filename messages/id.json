@@ -57,6 +57,7 @@
       "title": "Indeks Kualitas Udara",
       "scope": "38 provinsi · IKU tahunan",
       "province": "Provinsi pembanding",
+      "comparing": "Panel utama tetap menampilkan {initial}. Tabel IKU di bawah membandingkan {selected} dengan angka nasional.",
       "national": "Nasional",
       "gap": "Selisih (poin)",
       "caption": "Selisih dihitung dari IKU provinsi dikurangi IKU nasional pada tahun yang sama. Angka nasional mengikuti publikasi resmi.",
