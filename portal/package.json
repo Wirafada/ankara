@@ -1,0 +1,25 @@
+{
+  "name": "ankara-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Developer Portal ANKARA: dokumentasi API, input data tim, status integrasi. Bisa dipakai ulang untuk proyek lain lewat portal.config.ts.",
+  "scripts": {
+    "dev": "next dev -p 3200",
+    "build": "next build",
+    "start": "next start -p 3200",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
