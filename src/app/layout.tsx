@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Motion from "./ui/Motion";
+import AskBubble from "./ui/AskBubble";
 import "../../public/aset/tema/theme.css";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body>
         {children}
         <Motion/>
+        <AskBubble/>
       </body>
     </html>
   );

@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Maximize2, X } from "lucide-react";
+import { numberLocale, useLocale, useMessages, useT } from "./locale";
+import css from "./bubble.module.css";
+
+type Row = { id: number; region: string; indicator: string; period: string; value: number; unit: string; url: string };
+type Result = { kind: string; records: Row[] } | null;
+type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; failed?: boolean };
+
+const SIZE = 60, EDGE = 16, key = "ankara.bubble";
+
+/**
+ * Tanya ANKARA mengapung: tombol yang bisa digeser dan menempel ke sisi layar, panel obrolan ringan.
+ * Bukti dicari di server (/api/agent/ask), jadi arsip tidak ikut dimuat di setiap halaman.
+ */
+export default function AskBubble() {
+  const path = usePathname() ?? "/";
+  const b = useMessages().bot;
+  const t = useT("ask");
+  const locale = useLocale();
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ side: "left" | "right"; y: number } | null>(null);
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [busy, setBusy] = useState(false);
+  const start = useRef<{ px: number; py: number; moved: boolean } | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let saved: { side: "left" | "right"; y: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(key) ?? "null"); } catch { /* bawaan */ }
+    const y = saved && typeof saved.y === "number" ? saved.y : 1;
+    queueMicrotask(() => setPos({ side: saved?.side === "left" ? "left" : "right", y: Math.min(1, Math.max(0, y)) }));
+  }, []);
+  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight }); }, [msgs, busy]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
+
+  if (path.startsWith("/chat") || !pos) return null;
+
+  const fmt = new Intl.NumberFormat(numberLocale(locale), { maximumFractionDigits: 2 });
+  const examples = b.examples;
+
+  async function ask(q: string) {
+    const query = q.trim().slice(0, 160);
+    if (!query || busy) return;
+    setMsgs(m => [...m, { from: "me", text: query }]);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/agent/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
+      if (!res.ok && res.status !== 400) throw Error();
+      const data = res.ok ? await res.json() : { result: null };
+      setMsgs(m => [...m, { from: "bot", result: data.result as Result }]);
+    } catch {
+      setMsgs(m => [...m, { from: "bot", failed: true }]);
+    } finally { setBusy(false); }
+  }
+
+  function down(e: React.PointerEvent<HTMLButtonElement>) {
+    start.current = { px: e.clientX, py: e.clientY, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function move(e: React.PointerEvent) {
+    const s = start.current;
+    if (!s) return;
+    if (!s.moved && Math.hypot(e.clientX - s.px, e.clientY - s.py) < 6) return;
+    s.moved = true;
+    setDrag({ x: e.clientX - SIZE / 2, y: e.clientY - SIZE / 2 });
+  }
+  function up(e: React.PointerEvent) {
+    const s = start.current;
+    start.current = null;
+    if (!s) return;
+    if (!s.moved) { setOpen(o => !o); return; }
+    const top = 80, bottom = innerHeight - SIZE - (innerWidth <= 860 ? 104 : EDGE);
+    const y = Math.min(1, Math.max(0, (e.clientY - SIZE / 2 - top) / Math.max(1, bottom - top)));
+    const next = { side: e.clientX < innerWidth / 2 ? "left" as const : "right" as const, y };
+    setPos(next); setDrag(null);
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* sesi saja */ }
+  }
+
+  const style: React.CSSProperties = drag
+    ? { left: drag.x, top: drag.y, transition: "none" }
+    : { [pos.side]: EDGE, top: `calc(80px + ${pos.y} * (100dvh - 80px - ${SIZE}px - var(--bubble-bottom)))` };
+
+  return <>
+    <button type="button" className={css.fab} style={style} data-open={open || undefined}
+      aria-expanded={open} aria-controls="tanya-ankara" aria-label={open ? b.close : b.open} title={b.drag}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { start.current = null; setDrag(null); }}
+      onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(o => !o); } }}>
+      <span className={css.mark} aria-hidden="true"/>
+      <span className={css.spark} aria-hidden="true"/>
+    </button>
+    {open && <section id="tanya-ankara" role="dialog" aria-label={b.title} className={css.panel} data-side={pos.side}>
+      <header className={css.head}>
+        <span className={css.avatar} aria-hidden="true"/>
+        <div><h2>{b.title}</h2><p>{b.sub}</p></div>
+        <Link prefetch={false} href="/chat" className={css.icon} aria-label={b.full} title={b.full}><Maximize2 size={18} aria-hidden="true"/></Link>
+        <button type="button" className={css.icon} onClick={() => setOpen(false)} aria-label={b.close}><X size={20} aria-hidden="true"/></button>
+      </header>
+      <div className={css.list} ref={list} aria-live="polite">
+        <p className={css.bot}>{b.hello}</p>
+        {msgs.length === 0 && <div className={css.chips}>{examples.map(x =>
+          <button key={x} type="button" onClick={() => void ask(x)}>{x}</button>)}</div>}
+        {msgs.map((m, i) => m.from === "me"
+          ? <p key={i} className={css.me}><span className={css.hide}>{b.you}: </span>{m.text}</p>
+          : <div key={i} className={css.bot}>
+            {m.failed ? b.error : !m.result ? t("unsupported") : !m.result.records.length ? t("missing") : <>
+              <p className={css.found}>{t("found", { count: m.result.records.length })}</p>
+              <ul className={css.records}>{m.result.records.slice(0, 6).map(r => <li key={r.id}>
+                <small>{r.region} · {r.period}</small>
+                <b>{fmt.format(r.value)} <span>{r.unit}</span></b>
+                <small>{r.indicator} · <a href={r.url} target="_blank" rel="noopener noreferrer">{t("source")} ↗</a></small>
+              </li>)}</ul>
+              <p className={css.note}>{t(m.result.kind)}</p>
+            </>}
+          </div>)}
+        {busy && <p className={`${css.bot} ${css.typing}`}><span/><span/><span/><span className={css.hide}>{b.thinking}</span></p>}
+      </div>
+      <form className={css.form} onSubmit={e => { e.preventDefault(); const f = e.currentTarget; void ask(String(new FormData(f).get("q") ?? "")); f.reset(); }}>
+        <label className={css.hide} htmlFor="tanya-input">{b.placeholder}</label>
+        <input ref={input} id="tanya-input" name="q" maxLength={160} placeholder={b.placeholder} autoComplete="off"/>
+        <button type="submit" aria-label={b.send} disabled={busy}><ArrowUp size={20} aria-hidden="true"/></button>
+      </form>
+    </section>}
+  </>;
+}

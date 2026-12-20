@@ -476,5 +476,24 @@
     "language": "Bahasa tampilan",
     "theme": "Tema",
     "since": "Bergabung"
+  },
+  "bot": {
+    "open": "Buka Tanya ANKARA",
+    "title": "Tanya ANKARA",
+    "sub": "Menjawab dari 212 catatan bersumber",
+    "close": "Tutup",
+    "hello": "Halo! Tanyakan satu indikator, satu provinsi dan satu tahun. Setiap jawaban menyertakan sumber aslinya.",
+    "placeholder": "Tulis pertanyaan…",
+    "send": "Kirim",
+    "full": "Buka halaman penuh",
+    "drag": "Geser untuk memindahkan",
+    "thinking": "Mencari bukti…",
+    "error": "Tidak bisa menghubungi ANKARA. Coba lagi sebentar.",
+    "you": "Kamu",
+    "examples": [
+      "Berapa IKU Jakarta tahun 2024?",
+      "Karhutla Kalteng 2023",
+      "Pelepasliaran owa jawa"
+    ]
   }
 }
