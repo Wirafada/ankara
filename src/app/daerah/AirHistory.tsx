@@ -1,10 +1,8 @@
 import { record } from "../guest/session";
 import { useState } from "react";
-import { createTranslator } from "next-intl";
-import messages from "../../../messages/id.json";
+import { useT } from "../ui/locale";
 import air from "../../../docs/validasi/iku.json";
 
-const t = createTranslator({ locale: "id", messages, namespace: "regional" });
 const provinces = Object.keys(air.values).filter(name => name !== "Nasional");
 type Region = Exclude<keyof typeof air.values, "Nasional">;
 const number = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -12,12 +10,14 @@ const signed = new Intl.NumberFormat("id-ID", {
   minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero"
 });
 
-const csv = [
+const table = (t: ReturnType<typeof useT>) => [
   [t("iku.field"), ...air.years, t("iku.reference")],
   ...Object.entries(air.values).map(([name, values]) => [name, ...values, air.source])
 ].map(row => row.join(",")).join("\r\n");
 
 export default function AirHistory({ initial }: { initial: Region }) {
+  const t = useT("regional");
+  const csv = table(t);
   const [selected, select] = useState<Region>(initial);
   const series = air.values[selected];
   return (

@@ -1,0 +1,55 @@
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg)!important;padding:10px 16px;border-radius:12px;transition:top .2s}
+.skip:focus{top:12px}
+.anchor{display:block;height:0}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.bar.bar{position:sticky;top:0;z-index:40;margin:-22px calc(-1 * max(4vw,(100vw - 1140px)/2)) 32px;
+  padding:12px max(4vw,(100vw - 1140px)/2);display:flex;flex-wrap:nowrap;gap:14px;align-items:center;justify-content:space-between;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.brand.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.mark{width:34px;height:34px;background:var(--ink);mask:url('/aset/logo/ar/ankara-ikon-garis.svg') center/contain no-repeat;
+  -webkit-mask:url('/aset/logo/ar/ankara-ikon-garis.svg') center/contain no-repeat;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.08)}
+.word{font:700 21px 'Cinzel Decorative',Georgia,serif;letter-spacing:.11em}
+.links{display:flex;gap:2px;align-items:center;margin:0!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+.links a.links a,.links a{position:relative;gap:7px;padding:8px 11px;border-radius:999px;text-decoration:none!important;white-space:nowrap;
+  font-size:14px!important;color:var(--muted)!important;transition:color .2s,background-color .2s}
+.links a:hover{color:var(--ink)!important;background:var(--surface2)}
+.links a[aria-current=page]{color:var(--ink)!important;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.links a[aria-current=page]::after{content:'';position:absolute;left:50%;bottom:3px;width:16px;height:3px;border-radius:3px;
+  background:var(--aksen);transform:translateX(-50%);animation:grow .35s ease-out}
+@keyframes grow{from{width:0}}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+.pick.pick{position:relative;display:inline-flex;align-items:center;margin:0}
+.pick svg{position:absolute;left:11px;pointer-events:none;color:var(--muted)}
+.pick select{min-height:44px!important;padding:6px 10px 6px 33px!important;font-size:14px!important;font-weight:700}
+.account.account{gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--aksen);color:#1b1e24!important;
+  text-decoration:none!important;font-weight:700!important;font-size:14px!important;transition:transform .2s,box-shadow .2s}
+.account:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--aksen) 55%,transparent);transform:translateY(-1px)}
+.who{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.dock.dock{display:none}
+
+@media(max-width:1440px){.links a{padding:8px 9px}.links a svg{display:none}}
+@media(min-width:861px) and (max-width:1080px){.word{display:none}}
+@media(max-width:400px){.word{display:none}}
+@media(max-width:860px){
+  .links{display:none!important}
+  .bar.bar{margin-bottom:18px;padding-top:10px;padding-bottom:10px}
+  .dock.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:45;left:10px;right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));margin:0!important;padding:6px;border-radius:24px;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,20,28,.18)}
+  .dock a{flex-direction:column;gap:2px;justify-content:center;min-height:54px!important;font-size:11px!important;
+    text-decoration:none!important;color:var(--muted)!important;border-radius:18px;transition:color .2s}
+  .dock a[aria-current=page]{color:var(--ink)!important;font-weight:700!important}
+  .icon{display:grid;place-items:center;width:40px;height:28px;border-radius:14px;transition:background-color .25s,transform .25s}
+  .dock a[aria-current=page] .icon{background:var(--aksen)}
+  .dock a[data-center] .icon{width:54px;height:54px;border-radius:50%;margin-top:-26px;background:var(--ink);color:var(--bg);
+    box-shadow:0 0 0 6px var(--bg),0 8px 20px rgba(15,20,28,.25)}
+  .dock a[data-center][aria-current=page] .icon{background:var(--aksen);color:#1b1e24}
+  .dock a:active .icon{transform:scale(.9)}
+}
+@media(max-width:520px){.word{font-size:17px}.mark{width:28px;height:28px}.who{display:none}.account.account{padding:9px}}
+

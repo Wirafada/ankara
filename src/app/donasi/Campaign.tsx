@@ -1,11 +1,10 @@
 import {useState} from "react";
 import Link from "next/link";
-import messages from "../../../messages/id.json";
+import {useMessages} from "../ui/locale";
 import {update,useGuest} from "../guest/session";
 import {regions,money,type Entry} from "./ledger";
 import s from "./campaign.module.css";
 
-const c=messages.campaign,f=messages.fund;
 export type Partner={name:string;host:string;href:string;region:string};
 function Landscape({index:i}:{index:number}){
   const sky=["#f8cf93","#a9cbeb","#a8d8b9"][i];
@@ -26,6 +25,7 @@ function Landscape({index:i}:{index:number}){
 }
 
 function Visits(){
+  const c=useMessages().campaign;
   const {state}=useGuest();
   const [now]=useState(()=>Date.now());
   const day=(at:number)=>Math.floor((at+7*3600000)/86400000);
@@ -41,6 +41,7 @@ function Visits(){
 export default function Campaign({index,choose,rows,partner,loading}:{
  index:number;choose:(i:number)=>void;rows?:Entry[];partner?:Partner|null;loading:boolean
 }){
+ const {campaign:c,fund:f}=useMessages();
  const item=c.items[index],region=regions[index];
  const {state,error}=useGuest();
  const saved=state.campaigns??[],active=saved.includes(item.slug);

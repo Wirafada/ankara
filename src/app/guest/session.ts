@@ -33,6 +33,10 @@ const empty:Session = {alias:"",theme:"sistem",recording:false,events:[],saved:[
 const key = "ankara.guest.v1";
 const listeners = new Set<()=>void>();
 let snapshot = {state:empty, error:false, ready:false};
+/** Mode tema juga dipasang di <html>, supaya latar, kursor dan menu bawah ikut berganti warna. */
+function paint(theme:Session["theme"]) {
+  if (typeof document !== "undefined") document.documentElement.dataset.mode = theme;
+}
 const initial = snapshot;
 function subscribe(fn:()=>void) {
   listeners.add(fn);
@@ -44,6 +48,7 @@ function subscribe(fn:()=>void) {
     } catch {
       snapshot = {state:empty,ready:true,error:true};
     }
+    paint(snapshot.state.theme);
   }
   return () => { listeners.delete(fn); };
 }
@@ -64,6 +69,7 @@ export function update(patch:Partial<Session>, event?:Omit<Item,"at">) {
     const state = schema.parse(next);
     sessionStorage.setItem(key,JSON.stringify(state));
     snapshot = {state,ready:true,error:false};
+    paint(state.theme);
   } catch {
     snapshot = {...snapshot,error:true};
   }

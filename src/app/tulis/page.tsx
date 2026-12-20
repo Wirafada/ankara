@@ -2,7 +2,8 @@
 import {useEffect,useState} from "react";
 import Image from "next/image";
 import Space from "../guest/Space";
-import {g,update,useGuest,record,type Draft} from "../guest/session";
+import {update,useGuest,record,type Draft} from "../guest/session";
+import {useMessages} from "../ui/locale";
 import css from "../guest/space.module.css";
 
 const blank:Draft={title:"",body:"",genre:0,image:"",credit:"",alt:""};
@@ -26,6 +27,7 @@ async function resize(file:File) {
 }
 
 function Editor() {
+  const g = useMessages().guest;
   const {state}=useGuest();
   const [d,set]=useState(state.draft??blank);
   const [preview,toggle]=useState(false);
@@ -89,6 +91,7 @@ function Editor() {
 }
 
 export default function Write(){
+  const g = useMessages().guest;
   const {ready}=useGuest();
   return <Space>{ready?<Editor/>:g.loading}</Space>;
 }

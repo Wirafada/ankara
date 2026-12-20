@@ -1,0 +1,15 @@
+.wrap{display:grid;place-items:center;min-height:min(70vh,640px)}
+.card{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px;
+  box-shadow:0 24px 60px rgba(15,20,28,.08)}
+.card h1{font-size:clamp(28px,3vw,36px)!important}
+.badge{display:grid;place-items:center;width:52px;height:52px;border-radius:18px;background:var(--aksen);color:#1b1e24;margin-bottom:12px}
+.submit.submit{width:100%;margin-top:8px;background:var(--ink);color:var(--bg);font-weight:700;border-color:var(--ink);min-height:50px}
+.submit:hover:not(:disabled){box-shadow:0 10px 24px rgba(15,20,28,.22)}
+.hint{margin:-6px 0 0!important;font-size:14px}
+.check.check{display:flex!important;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.check input{margin-top:2px;flex:none}
+.note{min-height:1.6em;color:var(--ink)!important}
+.note:not(:empty):not([data-ok]){border-left:4px solid var(--status-kritis);padding:10px 12px;background:color-mix(in srgb,var(--aksen-jambu) 30%,transparent);border-radius:10px}
+.note[data-ok]{color:var(--ink)!important;background:color-mix(in srgb,var(--aksen-pandan) 40%,transparent);padding:10px 12px;border-radius:12px}
+.note:empty{padding:0;background:none}
+.alt.alt{display:flex;margin-top:4px}

@@ -1,24 +1,23 @@
 "use client";
 import {useEffect,useState} from "react";
-import {createTranslator} from "next-intl";
 import Link from "next/link";
-import messages from "../../../messages/id.json";
+import {useMessages,useT} from "../ui/locale";
+import id from "../../../messages/id.json";
 import Campaign,{type Partner} from "./Campaign";
 import Space from "../guest/Space";
 import {record} from "../guest/session";
 import css from "../guest/space.module.css";
 import {type Entry,money,regions,totals} from "./ledger";
 
-const f=messages.fund;
-const t=createTranslator({locale:"id",messages,namespace:"fund"});
 type Report={rows:Entry[]|null;partner:Partner|null};
 export default function Funds(){
+  const messages=useMessages(),f=messages.fund,t=useT("fund");
   const [report,set]=useState<Report>();
   const [region,setRegion]=useState<string>(regions[0]);
   const [income,setIncome]=useState("100000");
   const [cost,setCost]=useState("25000");
   function choose(i:number){
-    location.hash=messages.campaign.items[i].slug;
+    location.hash=id.campaign.items[i].slug;
     setRegion(regions[i]);
   }
   useEffect(()=>{
@@ -31,7 +30,7 @@ export default function Funds(){
   useEffect(()=>{
     function sync(){
       const hash=location.hash.slice(1);
-      const i=messages.campaign.items.findIndex(a=>a.slug===hash);
+      const i=id.campaign.items.findIndex(a=>a.slug===hash);
       const area=report?.rows?.find(r=>"d-"+r.id===hash)?.region;
       const selected=area??regions[i]??regions[0];
       setRegion(selected);

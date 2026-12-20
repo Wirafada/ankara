@@ -20,7 +20,46 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg, var(--background));
+  color: var(--ink, var(--foreground));
+  font-family: var(--font-isi, Arial, Helvetica, sans-serif);
+  color-scheme: light;
+  transition: background-color .5s ease, color .5s ease;
 }
+html[data-mode="gelap"] body { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html[data-mode="sistem"] body { color-scheme: dark; } }
+main { transition: background-color .5s ease, color .5s ease; }
+
+/* ── Gerak bersama ANKARA ─────────────────────────────── */
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0}
+main{animation:ankara-enter .45s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes ankara-enter{from{opacity:0;transform:translateY(10px)}}
+
+:where(main) :where(button,select,a){transition:transform .18s cubic-bezier(.3,1.4,.5,1),background-color .2s,border-color .2s,box-shadow .2s,color .2s}
+:where(main) :where(button:not(:disabled)):hover{transform:translateY(-1px)}
+:where(main) :where(button:not(:disabled),[data-press]):active{transform:scale(.96)}
+:where(main) :where(section,article){transition:border-color .25s,box-shadow .25s}
+
+.ankara-ripple{position:fixed;z-index:100;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;
+  border:2px solid var(--aksen,#A9CBEB);background:color-mix(in srgb,var(--aksen,#A9CBEB) 35%,transparent);
+  animation:ankara-ripple .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ankara-ripple{to{transform:scale(5.5);opacity:0}}
+
+.ankara-cursor{position:fixed;left:0;top:0;z-index:99;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--ink,#1B1E24) 55%,transparent);opacity:0;
+  transition:opacity .2s,width .22s,height .22s,margin .22s,background-color .22s,border-color .22s}
+.ankara-cursor[data-on]{opacity:1}
+.ankara-cursor[data-hover]{width:50px;height:50px;margin:-25px 0 0 -25px;border-color:transparent;
+  background:color-mix(in srgb,var(--aksen,#A9CBEB) 32%,transparent)}
+.ankara-cursor[data-press]{width:22px;height:22px;margin:-11px 0 0 -11px;background:color-mix(in srgb,var(--aksen,#A9CBEB) 60%,transparent)}
+
+[data-reveal]{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+html.ankara-js [data-reveal]:not([data-shown]){opacity:0;transform:translateY(22px)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .ankara-cursor,.ankara-ripple{display:none}
+  html.ankara-js [data-reveal]:not([data-shown]){opacity:1;transform:none}
+}
+@media (hover:none),(pointer:coarse){.ankara-cursor{display:none}}
