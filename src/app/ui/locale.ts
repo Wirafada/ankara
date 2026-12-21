@@ -3,14 +3,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { createTranslator, type AbstractIntlMessages } from "next-intl";
 import id from "../../../messages/id.json";
-import en from "../../../messages/en.json";
-import nl from "../../../messages/nl.json";
-import ja from "../../../messages/ja.json";
-import de from "../../../messages/de.json";
-import ko from "../../../messages/ko.json";
-import ar from "../../../messages/ar.json";
-import zh from "../../../messages/zh.json";
-import jv from "../../../messages/jv.json";
 import { getPrefs, usePrefs } from "./prefs";
 import { toAksara } from "./aksara";
 
@@ -55,10 +47,38 @@ function mapText(node: unknown, fn: (s: string) => string): unknown {
   return node;
 }
 
-const catalog = {
-  id, en: merge(id, en), nl: merge(id, nl), ja: merge(id, ja), de: merge(id, de),
-  ko: merge(id, ko), ar: merge(id, ar), zh: merge(id, zh), jv: merge(id, jv),
-} as Record<Locale, Messages>;
+const loaders = {
+  en: () => import("../../../messages/en.json"),
+  nl: () => import("../../../messages/nl.json"),
+  ja: () => import("../../../messages/ja.json"),
+  de: () => import("../../../messages/de.json"),
+  ko: () => import("../../../messages/ko.json"),
+  ar: () => import("../../../messages/ar.json"),
+  zh: () => import("../../../messages/zh.json"),
+  jv: () => import("../../../messages/jv.json"),
+};
+const catalog: Partial<Record<Locale, Messages>> = { id };
+let revision = 0;
+
+// Keep the displayed language and its direction consistent until the chunk is ready.
+async function activate(target: Locale) {
+  const request = ++revision;
+  if (target !== "id" && !catalog[target]) {
+    try {
+      const { default: translation } = await loaders[target]();
+      if (revision !== request) return;
+      catalog[target] = merge(id, translation) as Messages;
+    } catch {
+      if (revision !== request) return;
+      target = "id";
+      choice = "auto";
+    }
+  }
+  current = target;
+  apply();
+  listeners.forEach(f => f());
+}
+
 let aksaraCatalog: Messages | null = null;
 function jvAksara(): Messages {
   aksaraCatalog ??= mapText(catalog.jv, toAksara) as Messages;
@@ -99,15 +119,13 @@ function load() {
   } catch {
     choice = "auto";
   }
-  current = choice === "auto" ? detect() : choice;
-  apply();
+  void activate(choice === "auto" ? detect() : choice);
 }
 
 function subscribe(fn: () => void) {
   listeners.add(fn);
   if (!ready) {
     load();
-    if (current !== "id") queueMicrotask(() => listeners.forEach(f => f()));
   }
   return () => {
     listeners.delete(fn);
@@ -116,16 +134,16 @@ function subscribe(fn: () => void) {
 
 export function setLocale(next: LocaleChoice) {
   choice = next;
-  current = next === "auto" ? detect() : next;
+  const target = next === "auto" ? detect() : next;
   try {
     if (next === "auto") localStorage.removeItem(storageKey);
     else localStorage.setItem(storageKey, next);
-    document.cookie = `ankara-locale=${current};path=/;max-age=31536000;samesite=lax`;
+    document.cookie = `ankara-locale=${target};path=/;max-age=31536000;samesite=lax`;
   } catch {
     /* tetap berganti untuk sesi ini */
   }
-  apply();
-  listeners.forEach(f => f());
+  void activate(target);
+  if (current !== target) listeners.forEach(f => f());
 }
 
 /** Dipanggil saat pilihan aksara Jawa berubah, supaya atribut <html> ikut diperbarui. */
@@ -145,7 +163,7 @@ export function useLocaleChoice(): LocaleChoice {
 export function useMessages(): Messages {
   const locale = useLocale();
   const { aksara } = usePrefs();
-  return locale === "jv" && aksara ? jvAksara() : catalog[locale];
+  return locale === "jv" && aksara ? jvAksara() : (catalog[locale] ?? id);
 }
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

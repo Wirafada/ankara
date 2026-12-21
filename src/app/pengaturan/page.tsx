@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Check, Languages, MonitorSmartphone, Moon, Sun } from "lucide-react";
 import Space from "../guest/Space";
 import { accentColors, follows, fonts, motifs, resetLook, setPrefs, themes, usePrefs, type Prefs } from "../ui/prefs";
-import { detect, localeNames, locales, refreshScript, setLocale, useLocaleChoice, useMessages, type Locale } from "../ui/locale";
+import { useLocale, localeNames, locales, refreshScript, setLocale, useLocaleChoice, useMessages, type Locale } from "../ui/locale";
 import { accounts, useAccount } from "../ui/account";
 import { ANKARA_AKSARA, toAksara } from "../ui/aksara";
 import css from "./settings.module.css";
@@ -32,6 +32,7 @@ export default function Settings() {
   const t = m.settings;
   const p = usePrefs();
   const choice = useLocaleChoice();
+  const activeLocale = useLocale();
   const { user } = useAccount();
   const [notice, setNotice] = useState("");
   const [trial, setTrial] = useState("");
@@ -132,7 +133,7 @@ export default function Settings() {
           {locales.map((l: Locale) => <button key={l} type="button" role="radio" aria-checked={choice === l} lang={l}
             className={css.pill} onClick={() => setLocale(l)}>{localeNames[l]}</button>)}
         </div>
-        {choice === "auto" && <p className={css.hint}>{t.autoHint.replace("{name}", localeNames[detect()])}</p>}
+        {choice === "auto" && <p className={css.hint}>{t.autoHint.replace("{name}", localeNames[activeLocale])}</p>}
       </section>
 
       <section className={`${css.card} ${css.jawa}`} aria-labelledby="st-aksara">
