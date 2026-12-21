@@ -1,0 +1,95 @@
+name: Cron Jobs
+
+on:
+  schedule:
+    # Ingest hotspots: Daily at 02:00 UTC
+    - cron: '0 2 * * *'
+    # Ingest air: Every 6 hours
+    - cron: '0 */6 * * *'
+    # Ingest news: Every 3 hours
+    - cron: '0 */3 * * *'
+    # Compute index: Daily at 03:00 UTC
+    - cron: '0 3 * * *'
+  
+  # Allow manual trigger for testing
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'Job to run'
+        required: true
+        type: choice
+        options:
+          - ingest-hotspots
+          - ingest-air
+          - ingest-news
+          - compute-index
+          - all
+
+jobs:
+  cron-runner:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Determine which jobs to run
+        id: jobs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # Manual trigger
+            echo "job=${{ github.event.inputs.job }}" >> $GITHUB_OUTPUT
+          else
+            # Scheduled trigger - determine job based on time
+            HOUR=$(date -u +%H)
+            MINUTE=$(date -u +%M)
+            
+            # 02:00 UTC - Ingest hotspots
+            if [ "$HOUR" = "02" ] && [ "$MINUTE" = "00" ]; then
+              echo "job=ingest-hotspots" >> $GITHUB_OUTPUT
+            
+            # 03:00 UTC - Compute index
+            elif [ "$HOUR" = "03" ] && [ "$MINUTE" = "00" ]; then
+              echo "job=compute-index" >> $GITHUB_OUTPUT
+            
+            # Every 6 hours (00, 06, 12, 18) - Ingest air
+            elif [ $(($HOUR % 6)) = "0" ] && [ "$MINUTE" = "00" ]; then
+              echo "job=ingest-air" >> $GITHUB_OUTPUT
+            
+            # Every 3 hours - Ingest news
+            elif [ $(($HOUR % 3)) = "0" ] && [ "$MINUTE" = "00" ]; then
+              echo "job=ingest-news" >> $GITHUB_OUTPUT
+            
+            else
+              echo "job=none" >> $GITHUB_OUTPUT
+            fi
+          fi
+      
+      - name: Run ingest-hotspots
+        if: steps.jobs.outputs.job == 'ingest-hotspots' || steps.jobs.outputs.job == 'all'
+        run: |
+          curl -X GET "${{ secrets.VERCEL_DEPLOY_URL }}/api/cron/ingest-hotspots" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail-with-body
+      
+      - name: Run ingest-air
+        if: steps.jobs.outputs.job == 'ingest-air' || steps.jobs.outputs.job == 'all'
+        run: |
+          curl -X GET "${{ secrets.VERCEL_DEPLOY_URL }}/api/cron/ingest-air" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail-with-body
+      
+      - name: Run ingest-news
+        if: steps.jobs.outputs.job == 'ingest-news' || steps.jobs.outputs.job == 'all'
+        run: |
+          curl -X GET "${{ secrets.VERCEL_DEPLOY_URL }}/api/cron/ingest-news" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail-with-body
+      
+      - name: Run compute-index
+        if: steps.jobs.outputs.job == 'compute-index' || steps.jobs.outputs.job == 'all'
+        run: |
+          curl -X GET "${{ secrets.VERCEL_DEPLOY_URL }}/api/cron/compute-index" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --fail-with-body

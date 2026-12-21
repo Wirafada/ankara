@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/ingest-hotspots",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/ingest-air",
+      "schedule": "0 */6 * * *"
+    },
+    {
+      "path": "/api/cron/ingest-news",
+      "schedule": "0 */3 * * *"
+    },
+    {
+      "path": "/api/cron/compute-index",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}
