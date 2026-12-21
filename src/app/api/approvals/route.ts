@@ -1,132 +1,85 @@
 import { NextRequest } from 'next/server';
 import { requireRole } from '@/lib/server/roles';
-import { requireFourEyesEntry, requireFourEyesCitizenReport } from '@/lib/server/four-eyes';
+import { executeApproval, type ApprovalAction } from '@/lib/server/moderation';
 import { supabaseServer } from '@/lib/server/supabase';
+import { z } from 'zod';
 
 export const runtime = 'nodejs';
 
-interface ApprovalRequest {
-  kind: 'entry' | 'citizen_report';
-  target_id: string;
-  decision: 'approve' | 'reject' | 'edit';
-  reason?: string;
-}
+const LegacyApprovalRequestSchema = z.object({
+  kind: z.enum(['entry', 'citizen_report']),
+  target_id: z.string().uuid(),
+  decision: z.enum(['approve', 'reject', 'edit']),
+  reason: z.string().optional(),
+  diff: z.record(z.string(), z.any()).optional(),
+});
 
 export async function POST(request: NextRequest) {
-
   const auth = await requireRole(request, 'moderator');
   if (auth instanceof Response) return auth;
 
   try {
-    const body: ApprovalRequest = await request.json();
+    const body = await request.json();
+    const validation = LegacyApprovalRequestSchema.safeParse(body);
 
-    if (!body.kind || !['entry', 'citizen_report'].includes(body.kind)) {
+    if (!validation.success) {
       return Response.json(
-        { error: 'Invalid kind (must be entry or citizen_report)', code: 'INVALID_KIND' },
+        {
+          error: 'Invalid request',
+          code: 'VALIDATION_ERROR',
+          details: validation.error.issues,
+        },
         { status: 400 }
       );
     }
 
-    if (!body.target_id || typeof body.target_id !== 'string') {
+    const { kind, target_id, decision, reason, diff } = validation.data;
+
+    if (kind !== 'entry') {
       return Response.json(
-        { error: 'Missing or invalid target_id', code: 'INVALID_TARGET_ID' },
+        {
+          error: 'Only entry kind is supported in this endpoint',
+          code: 'UNSUPPORTED_KIND',
+          hint: 'Use specific endpoints for other approval kinds',
+        },
         { status: 400 }
       );
     }
 
-    if (!body.decision || !['approve', 'reject', 'edit'].includes(body.decision)) {
+    const mappedDecision = decision === 'edit' ? 'edit_and_approve' : decision;
+
+    const action: ApprovalAction = {
+      entry_id: target_id,
+      decision: mappedDecision as 'approve' | 'edit_and_approve' | 'reject',
+      reason,
+      diff,
+    };
+
+    const result = await executeApproval(action, auth.user!.id);
+
+    if (!result.success) {
+      const statusCode = result.error?.includes('four-eyes') ? 403 : 400;
       return Response.json(
-        { error: 'Invalid decision (must be approve, reject, or edit)', code: 'INVALID_DECISION' },
-        { status: 400 }
+        {
+          error: result.error || 'Approval failed',
+          code: result.error?.includes('four-eyes')
+            ? 'FOUR_EYES_VIOLATION'
+            : 'APPROVAL_FAILED',
+        },
+        { status: statusCode }
       );
     }
-
-    if (body.kind === 'entry') {
-      const fourEyesError = await requireFourEyesEntry(auth.user!.id, body.target_id);
-      if (fourEyesError) return fourEyesError;
-    } else if (body.kind === 'citizen_report') {
-      const fourEyesError = await requireFourEyesCitizenReport(auth.user!.id, body.target_id);
-      if (fourEyesError) return fourEyesError;
-    }
-
-    const { data: approval, error: approvalError } = await supabaseServer
-      .from('approvals')
-      .insert({
-        kind: body.kind,
-        target_id: body.target_id,
-        decided_by: auth.user!.id,
-        decision: body.decision,
-        reason: body.reason || null,
-        decided_at: new Date().toISOString(),
-      })
-      .select()
-      .single();
-
-    if (approvalError) {
-      console.error('[APPROVALS] Error creating approval:', approvalError);
-      return Response.json(
-        { error: 'Failed to create approval', code: 'DATABASE_ERROR' },
-        { status: 500 }
-      );
-    }
-
-    if (body.kind === 'entry') {
-      const newStatus =
-        body.decision === 'approve' ? 'approved' : body.decision === 'reject' ? 'rejected' : 'needs_edit';
-
-      const { error: updateError } = await supabaseServer
-        .from('entries')
-        .update({
-          status: newStatus,
-          approved_by: body.decision === 'approve' ? auth.user!.id : null,
-          approved_at: body.decision === 'approve' ? new Date().toISOString() : null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', body.target_id);
-
-      if (updateError) {
-        console.error('[APPROVALS] Error updating entry:', updateError);
-        return Response.json(
-          { error: 'Failed to update entry status', code: 'DATABASE_ERROR' },
-          { status: 500 }
-        );
-      }
-    } else if (body.kind === 'citizen_report') {
-      const newStatus = body.decision === 'approve' ? 'approved' : 'rejected';
-
-      const { error: updateError } = await supabaseServer
-        .from('citizen_reports')
-        .update({
-          status: newStatus,
-          reviewed_by: auth.user!.id,
-          reviewed_at: new Date().toISOString(),
-        })
-        .eq('id', body.target_id);
-
-      if (updateError) {
-        console.error('[APPROVALS] Error updating citizen_report:', updateError);
-        return Response.json(
-          { error: 'Failed to update report status', code: 'DATABASE_ERROR' },
-          { status: 500 }
-        );
-      }
-    }
-
-    console.log(
-      `[APPROVALS] ✅ ${auth.profile?.display_name} ${body.decision}d ${body.kind} ${body.target_id}`
-    );
 
     return Response.json({
       success: true,
-      approval_id: approval.id,
-      target_id: body.target_id,
-      decision: body.decision,
+      approval_id: result.approval_id,
+      target_id,
+      decision: mappedDecision,
       decided_by: auth.user!.id,
-      decided_at: approval.decided_at,
+      decided_at: new Date().toISOString(),
     });
   } catch (error) {
     console.error('[APPROVALS] Error:', error);
-
     return Response.json(
       {
         error: 'Internal server error',
@@ -144,18 +97,21 @@ export async function GET(request: NextRequest) {
 
   try {
     const { searchParams } = new URL(request.url);
-    const status = searchParams.get('status') || 'pending';
-    const kind = searchParams.get('kind') || 'all';
     const limit = Math.min(parseInt(searchParams.get('limit') || '20', 10), 100);
 
-    let query = supabaseServer
+    const { data: entries, error } = await supabaseServer
       .from('entries')
-      .select('*, run_id, agent_runs!inner(started_by)')
+      .select(`
+        *,
+        agent_runs!entries_run_id_fkey (
+          id,
+          task,
+          started_by
+        )
+      `)
       .eq('status', 'pending')
       .order('created_at', { ascending: false })
       .limit(limit);
-
-    const { data: entries, error } = await query;
 
     if (error) {
       console.error('[APPROVALS] Error fetching entries:', error);
@@ -166,20 +122,21 @@ export async function GET(request: NextRequest) {
     }
 
     return Response.json({
-      approvals: entries?.map(entry => ({
-        id: entry.id,
-        kind: 'entry',
-        target_id: entry.id,
-        created_at: entry.created_at,
-        target: {
-          title: entry.title,
-          summary: entry.summary,
-          aspect: entry.aspect,
-          region_id: entry.region_id,
-          credibility: entry.credibility,
-          reasoning: entry.reasoning,
-        },
-      })) || [],
+      approvals:
+        entries?.map((entry) => ({
+          id: entry.id,
+          kind: 'entry',
+          target_id: entry.id,
+          created_at: entry.created_at,
+          target: {
+            title: entry.title,
+            summary: entry.summary,
+            aspect: entry.aspect,
+            region_id: entry.region_id,
+            credibility: entry.credibility,
+            reasoning: entry.reasoning,
+          },
+        })) || [],
       total: entries?.length || 0,
     });
   } catch (error) {
