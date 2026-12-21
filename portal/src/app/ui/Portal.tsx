@@ -199,48 +199,88 @@ function Input() {
   const [err, setErr] = useState("");
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [bad, setBad] = useState<Record<string, string>>({});
   const load = () => fetch("/api/katalog").then(async r => { const d = await r.json(); if (!r.ok) throw Error(d.error); setRows(d.rows); }).catch(e => setErr(e.message));
   useEffect(() => { void load(); }, []);
 
+  /** Link tanpa https:// dilengkapi otomatis supaya tidak gagal karena hal kecil. */
+  const fixUrl = (v: FormDataEntryValue | null) => {
+    const t = String(v ?? "").trim();
+    return t && !/^https?:\/\//i.test(t) ? "https://" + t : t;
+  };
+  const isUrl = (t: string) => { if (/\s/.test(t)) return false; try { const u = new URL(t); return /^https?:$/.test(u.protocol) && u.hostname.includes("."); } catch { return false; } };
+
+  function check(f: FormData) {
+    const e: Record<string, string> = {};
+    const judul = String(f.get("judul") ?? "").trim(), alasan = String(f.get("alasan") ?? "").trim();
+    if (judul.length < 3) e.judul = "Judul minimal 3 huruf.";
+    if (!f.get("tanggal")) e.tanggal = "Isi tanggal kejadian atau terbit.";
+    if (!f.getAll("aspek").length) e.aspek = "Centang minimal satu aspek.";
+    const sumber = fixUrl(f.get("sumber"));
+    if (!sumber) e.sumber = "Link sumber wajib diisi.";
+    else if (!isUrl(sumber)) e.sumber = "Link sumber tidak valid. Salin langsung dari address bar.";
+    for (const k of ["arsip", "file"] as const) { const v = fixUrl(f.get(k)); if (v && !isUrl(v)) e[k] = "Link tidak valid."; }
+    if (alasan.length < 5) e.alasan = "Tulis alasan label minimal 5 huruf, misal: \"rilis resmi BPBD\".";
+    return e;
+  }
+
   async function submit(form: HTMLFormElement) {
-    setBusy(true); setNote(null);
+    setNote(null);
     const f = new FormData(form);
+    const errors = check(f);
+    setBad(errors);
+    if (Object.keys(errors).length) {
+      setNote({ ok: false, text: `Belum terkirim: ${Object.keys(errors).length} kolom perlu diperbaiki (ditandai merah).` });
+      form.querySelector<HTMLElement>(`[name="${Object.keys(errors)[0]}"]`)?.focus();
+      return;
+    }
+    setBusy(true);
     const payload = {
-      judul: f.get("judul"), kontributor: f.get("kontributor"), jenis: f.get("jenis"), provinsi: f.get("provinsi"),
-      wilayah: f.get("wilayah") ?? "", aspek: f.getAll("aspek"), tanggal: f.get("tanggal"), sumber: f.get("sumber"),
-      arsip: f.get("arsip") ?? "", file: f.get("file") ?? "", label: f.get("label"), alasan: f.get("alasan"),
+      judul: String(f.get("judul")).trim(), kontributor: f.get("kontributor"), jenis: f.get("jenis"), provinsi: f.get("provinsi"),
+      wilayah: f.get("wilayah") ?? "", aspek: f.getAll("aspek"), tanggal: f.get("tanggal"), sumber: fixUrl(f.get("sumber")),
+      arsip: fixUrl(f.get("arsip")), file: fixUrl(f.get("file")), label: f.get("label"), alasan: String(f.get("alasan")).trim(),
       rawan: f.get("rawan") === "on", sensitif: f.get("sensitif") === "on", catatan: f.get("catatan") ?? "",
     };
-    const res = await fetch("/api/katalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const d = await res.json().catch(() => ({}));
-    if (res.ok) { setNote({ ok: true, text: "Tersimpan di Katalog Data (Status: Baru)." }); form.reset(); void load(); }
-    else setNote({ ok: false, text: d.error + (d.fields ? ` Periksa: ${d.fields.join(", ")}` : "") });
+    try {
+      const res = await fetch("/api/katalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok) { setNote({ ok: true, text: "Tersimpan di Katalog Data (Status: Baru)." }); setBad({}); form.reset(); void load(); }
+      else {
+        const fields: string[] = d.fields ?? [];
+        setBad(Object.fromEntries(fields.map(k => [k.split(".")[0], "Isian ini ditolak server. Periksa lagi."])));
+        setNote({ ok: false, text: res.status === 401 ? "Sesi portal habis. Muat ulang halaman lalu masukkan kunci akses lagi." : (d.error ?? `Gagal (${res.status}).`) });
+      }
+    } catch {
+      setNote({ ok: false, text: "Tidak tersambung ke server. Cek internet lalu coba lagi; isianmu masih ada." });
+    }
     setBusy(false);
   }
+  const errOf = (k: string) => bad[k] ? <small className={css.bad} id={"err-" + k}>{bad[k]}</small> : null;
+  const inv = (k: string) => ({ "aria-invalid": bad[k] ? true : undefined, "aria-describedby": bad[k] ? "err-" + k : undefined });
 
   return <article className={css.article}>
     <p className="eyebrow">Alat tim · tersambung ke Notion</p>
     <h1>Input data ke Katalog</h1>
     <p className={css.lead}>Satu formulir = satu bahan. Simpan dulu file di folder Drive milikmu, arsipkan tautannya di web.archive.org/save, lalu isi formulir ini. Baris langsung masuk ke <a href={notion.katalogUrl} target="_blank" rel="noopener noreferrer">Katalog Data ANKARA</a>.</p>
     <div className={css.split}>
-      <form className={`card ${css.col}`} onSubmit={e => { e.preventDefault(); void submit(e.currentTarget); }}>
-        <label className="field">Judul singkat *<input name="judul" required minLength={3} maxLength={200}/></label>
+      <form noValidate className={`card ${css.col}`} onSubmit={e => { e.preventDefault(); void submit(e.currentTarget); }}>
+        <label className="field">Judul singkat *<input name="judul" required maxLength={200} {...inv("judul")}/>{errOf("judul")}</label>
         <div className={css.two}>
           <label className="field">Kontributor *<select name="kontributor" required>{members.map(m => <option key={m.name}>{m.name}</option>)}</select></label>
           <label className="field">Jenis *<select name="jenis" required>{katalog.jenis.map(j => <option key={j}>{j}</option>)}</select></label>
           <label className="field">Provinsi *<select name="provinsi" required>{katalog.provinsi.map(j => <option key={j}>{j}</option>)}</select></label>
-          <label className="field">Tanggal data *<input name="tanggal" type="date" required/><small>Tanggal kejadian/terbit.</small></label>
+          <label className="field">Tanggal data *<input name="tanggal" type="date" required {...inv("tanggal")}/>{errOf("tanggal") ?? <small>Tanggal kejadian/terbit.</small>}</label>
         </div>
         <label className="field">Wilayah detail<input name="wilayah" maxLength={200} placeholder="mis. Kab. Merauke, DAS Batang Kuranji"/></label>
-        <fieldset className={css.checks}><legend>Aspek * (boleh lebih dari satu)</legend>
-          {katalog.aspek.map(a => <label key={a}><input type="checkbox" name="aspek" value={a}/> {a}</label>)}</fieldset>
-        <label className="field">Link sumber *<input name="sumber" type="url" required placeholder="https://…"/></label>
+        <fieldset className={css.checks} {...inv("aspek")}><legend>Aspek * (boleh lebih dari satu)</legend>
+          {katalog.aspek.map(a => <label key={a}><input type="checkbox" name="aspek" value={a}/> {a}</label>)}{errOf("aspek")}</fieldset>
+        <label className="field">Link sumber *<input name="sumber" type="text" inputMode="url" required placeholder="https://…" {...inv("sumber")}/>{errOf("sumber")}</label>
         <div className={css.two}>
-          <label className="field">Link arsip<input name="arsip" type="url" placeholder="https://web.archive.org/…"/></label>
-          <label className="field">Link file Drive<input name="file" type="url" placeholder="https://drive.google.com/…"/></label>
+          <label className="field">Link arsip<input name="arsip" type="text" inputMode="url" placeholder="https://web.archive.org/…" {...inv("arsip")}/>{errOf("arsip")}</label>
+          <label className="field">Link file Drive<input name="file" type="text" inputMode="url" placeholder="https://drive.google.com/…" {...inv("file")}/>{errOf("file")}</label>
         </div>
         <label className="field">Label sementara *<select name="label" required defaultValue={katalog.label[2]}>{katalog.label.map(j => <option key={j}>{j}</option>)}</select></label>
-        <label className="field">Alasan label *<textarea name="alasan" required minLength={5} maxLength={500} rows={2}/></label>
+        <label className="field">Alasan label *<textarea name="alasan" required maxLength={500} rows={2} {...inv("alasan")}/>{errOf("alasan")}</label>
         <label className={css.inline}><input type="checkbox" name="rawan"/> Rawan dihapus (takedown)</label>
         <label className={css.inline}><input type="checkbox" name="sensitif"/> Konten sensitif (kekerasan grafis, korban, anak)</label>
         <label className="field">Catatan<textarea name="catatan" maxLength={1000} rows={2}/></label>
