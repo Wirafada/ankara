@@ -21,7 +21,7 @@
   --font-judul:'Cinzel',Georgia,serif;
   --font-isi:'Montserrat',system-ui,sans-serif;
 }
-[data-mode="gelap"]{
+html[data-mode="gelap"]{
   --bg:#0F141C;
   --surface:#161D28;
   --surface2:#1E2633;
@@ -32,7 +32,7 @@
   --land:#253042;
 }
 @media (prefers-color-scheme: dark){
-  [data-mode="sistem"]{
+  html[data-mode="sistem"]{
     --bg:#0F141C;
     --surface:#161D28;
     --surface2:#1E2633;

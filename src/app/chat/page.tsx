@@ -1,4 +1,6 @@
 "use client";
+import {usePrefs} from "../ui/prefs";
+import {track} from "../ui/history";
 
 import Link from "next/link";
 import Monitor from "./Monitor";
@@ -46,16 +48,20 @@ function Funds({query}:{query:string}) {
 }
 
 export default function Ask() {
-  const {state:{theme:mode}} = useGuest();
+  const {mode} = usePrefs();
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const result = query ? lookup(query) : null;
   const t = useT("ask");
   const { nav } = useMessages();
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("q")?.slice(0, 300);
+    if (q) queueMicrotask(() => { setInput(q); setQuery(q.trim()); });
+  }, []);
   function run(value: string) {
     setInput(value);
     setQuery(value.trim());
-    if (value.trim()) record("ask");
+    if (value.trim()) { record("ask"); void track("ask", {ref:"", title:value.trim().slice(0,300), url:"/chat", meta:{type:"ask"}}); }
   }
   return (
     <main className={base.page} data-mode={mode}>

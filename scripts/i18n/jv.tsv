@@ -1,0 +1,535 @@
+# Basa Jawa (krama alus prasaja). Tulisan Latin; mode aksara diowahi otomatis déning src/app/ui/aksara.ts.
+1	Dasbor
+2	Pawarta lan Data
+3	Taken ANKARA
+4	Solusi lan Sinau
+5	Tumindak lan Nyumbang
+6	Indhèks ANKARA
+7	Waspada
+8	Sampun dipunpriksa
+9	Saged dipuntanggeljawabaken
+10	Prelu dipunpriksa
+11	Boten saged dipunpitados
+12	Panjenengan kedah nyarujuki rumiyin supados saged nglajengaken
+13	Sarujuk
+14	Nolak
+15	Jajah tlatah
+16	Data sejarah · 2020–2024
+17	Bandhingaken jembaring alas ingkang kobong, kualitas toya, lan cacahing tiyang ing tigang provinsi.
+18	Pilih tlatah
+19	Tema
+20	Sistem
+21	Padhang
+22	Peteng
+23	Jembaring ingkang kobong
+24	Indhèks kualitas toya
+25	Cacahing warga miturut sensus
+26	tiyang
+27	poin
+28	ha
+29	3 saking 4 indhikator sumadhiya
+30	Cacahing kéwan ingkang dipunuculaken ing satunggal kadadosan boten nggambaraken cacahing kéwan ing alas. Biji gabungan dèrèng dipunétang.
+31	Sumber data
+32	Riwayat indhikator
+33	Taun
+34	Tandha strip ateges data boten wonten. Biji nol tetep dipunpidhangetaken.
+35	Wates 38 provinsi dipundamel prasaja kangge tampilan. Pulo alit saged boten katingal.
+36	Jembaring ingkang kobong 2024
+37	katandhingaken kaliyan 2023
+38	katandhingaken kaliyan median 2020–2022
+39	Data jembaring ingkang kobong dèrèng cekap kangge mbandhingaken kalih wekdal punika.
+40	Cara lan watesing pangertosan
+41	Taun pambandhing saged ngéwahi dudutan. Wekdal punika dèrèng cekap kangge nyimpulaken dhampaking kawicaksanan utawi pulih ing wekdal dangu.
+42	Undhuh seri CSV
+44	Indhèks kualitas hawa
+45	38 provinsi · indhèks hawa taunan (IKU)
+46	Provinsi ingkang dipunbandhingaken
+47	Panel utama taksih nedahaken {initial}. Tabel ing ngandhap mbandhingaken {selected} kaliyan angka nasional.
+48	Nasional
+49	Bédanipun (poin)
+50	Bédanipun inggih punika indhèks provinsi dipunsuda indhèks nasional ing taun ingkang sami. Angka nasional manut terbitan resmi.
+51	Indhèks taunan béda kaliyan indhèks hawa padintenan lan kentelipun PM2.5. Tandha strip ateges data boten wonten. Éwahing wates tlatah saged nggepok pambandhing antawis taun.
+52	Undhuh CSV sedaya provinsi
+54	Provinsi
+55	Sumber
+56	Nguculaken
+57	kéwan
+58	Bikak data JSON
+59	Undhuh 100 pawarta (CSV)
+60	Labèl pawarta taksih sawetawis lan prelu dipunpriksa manungsa.
+62	Peta Indonésia kaliyan provinsi ingkang dipunpilih
+64	Wangsul dhateng panel
+65	Arsip lingkungan
+66	Padosi satunggal indhikator, satunggal provinsi, lan satunggal taun. Saben asil kagandhèng dhateng sumber asli.
+67	Pitakènan utawi tembung pados
+68	Tuladha: IKU Jakarta 2024
+69	Padosi bukti
+70	Tuladha pados
+75	Kangge laporan gunggungan, serat Dana Jakarta, Dana Jawa Barat, utawi Dana Kalimantan Tengah.
+76	Ginakaken satunggal indhikator lan satunggal tlatah. Cobi IKU, IKA, karhutla, penduduk, utawi pelepasliaran. Arsip punika boten ngemot kawontenan sapunika utawi kiraning cacah kéwan ing alas.
+77	Boten wonten cathetan ingkang cocog. Data ingkang dèrèng wonten boten dipunétang nol.
+78	Pinanggih {count} cathetan
+79	Pados lokal ing {count} cathetan ingkang wonten sumberipun. Pawarta ingkang dèrèng dipunpriksa boten dipunpidhangetaken. Laporan dana saking cathetan ingkang sampun dipunsarujuki.
+80	Bikak sumber
+81	Angka punika namung kangge satunggal kadadosan nguculaken. Cacahing kéwan ing alas boten saged dipunpirsani saking angka punika.
+82	Indhèks taunan boten nedahaken kualitas hawa dinten punika.
+83	Indhèks toya provinsi boten nedahaken kawontenaning saben lèpèn.
+84	Hèktar ingkang kobong boten ngétang jembaring siti saben tlatah.
+85	Cacahing warga saking sensus 2020.
+86	Wekdal lan tlatah
+87	Busak
+88	Tamu
+89	Profil tamu
+90	Waosan
+91	Riwayat
+92	Ruang nyerat
+93	Panel
+94	Nama samaran
+95	Tanpa akun. Setèlan, dhaptar waosan, lan konsèp ingkang dipunsimpen wonten ing sési tab punika. Tiyang sanès ingkang mbikak tab punika saged mirsani. Browser saged mbalèkaken sési. Mungkasi sési rumiyin saderengipun ngagem piranti sesarengan.
+96	Cathet kagiyatan
+97	Riwayat mati
+98	Riwayat urip
+99	Ngantos 100 kagiyatan pungkasan. Pitakènan, isi konsèp, lan gambar boten dipuncathet. Ngendheg boten mbusak riwayat sadèrèngipun.
+100	Sedaya kagiyatan
+101	Riwayat waosan
+102	Kasimpen
+103	Busak riwayat
+104	Pungkasi sési
+105	Busak sedaya riwayat ing tab punika? Dhaptar waosan lan konsèp tetep wonten.
+106	Busak profil, tema, riwayat, dhaptar waosan, lan konsèp saking sési punika?
+107	Busak
+108	Dèrèng wonten kagiyatan.
+109	Panyimpenan tab boten sumadhiya utawi kebak. Owahan pungkasan boten kasimpen. Undhuh konsèp panjenengan saderengipun nutup tab.
+110	Mbikak waosan
+111	Milih tlatah
+112	Mbandhingaken kualitas hawa
+113	Pados ing Taken ANKARA
+114	Nyimpen waosan
+115	Mbusak tetenger
+116	Nyimpen konsèp
+117	Mbusak konsèp
+118	Nyuwun undhuhan
+119	Mbikak rujukan
+120	Mbikak kampanye mitra
+121	Mbikak kampanye
+122	Simpen waosan
+123	Busak tetenger
+124	Waos
+125	Sedaya waosan
+126	Tigang cathetan saking data lingkungan. Bikak waosan kangge mirsani angka, watesing pangertosan, lan sumberipun.
+127	Menawi jembaring ingkang kobong mandhap, dipuntandhingaken kaliyan punapa?
+129	Jembaring ingkang kobong mandhap saking 165.896,44 hèktar ing 2023 dados 11.459,89 hèktar ing 2024. Menawi 2023 dados dhasar, punika mandhap 93,09%.
+130	Median 2020–2022 namung 3.653 hèktar. Jembaring ingkang kobong ing 2024 taksih langkung saking kaping tiga median punika. Gangsal taun pangamatan dèrèng cekap kangge nyimpulaken pulih ingkang langgeng.
+132	Maos béda kualitas hawa Jakarta
+134	Ing 2024, Indhèks Kualitas Hawa Jakarta dumugi 72,59. Angka nasional ing taun punika 90,10, dados Jakarta 17,51 poin ing ngandhapipun.
+135	Angka taunan ngringkes satunggal wekdal wetah. Kangge mangertosi paparan ing satunggal dinten, prelu pangamatan ing wekdal lan papan ingkang trep.
+137	Punapa ingkang saged dipunmangertosi saking angka kualitas toya?
+139	Indhèks Kualitas Toya Jawa Kilèn 46,87 ing 2023 lan 46,86 ing 2024, namung éwah 0,01 poin.
+140	Angka provinsi saged ndhelikaken bédaning lèpèn. Kangge mbiji satunggal bagéyan Citarum, taksih prelu data saking titik lan wekdal pamendhetan sampel ingkang trep.
+142	Waosan lingkungan
+143	Jinising karya
+144	Artikel
+145	Pamanggih
+146	Geguritan
+147	Cerkak
+148	Esai sastra
+149	Irah-irahan
+150	Seratan
+151	Gambar sampul (JPEG, PNG, utawi WebP, paling ageng 5 MB)
+152	Katrangan gambar
+153	Kredit utawi sumber gambar
+154	Busak gambar
+155	Gambar boten saged dipunolah. Ginakaken JPEG, PNG, utawi WebP ngantos 5 MB lan 16 megapiksel.
+156	Satunggal konsèp saben tab. Simpen rumiyin saderengipun gantos kaca. Gambar dipunalitaken ing piranti panjenengan. Konsèp boten dipunkintunaken dhateng server lan boten dipunterbitaken.
+157	Pratinjau
+158	Owahi
+159	Simpen konsèp
+160	Konsèp kasimpen ing sési tab punika.
+161	Busak konsèp
+162	Busak konsèp lan sampulipun?
+163	Undhuh konsèp JSON
+164	Anonim
+165	Owahan dèrèng kasimpen
+166	Bikak sési tamu
+167	Saring kagiyatan
+168	Pilih tema
+169	Ngewrat sési…
+170	Sumbangan lan transparansi
+171	Menu tamu
+172	Busak nama samaran
+173	Tetenger lan konsèp dipunsimpen piyambak, pisah saking riwayat.
+174	Lajengaken maos
+175	Berkas
+176	Mlebet staf
+177	Transparansi dana
+178	Tumindak lingkungan
+179	Bikak pambayaran ing mitra
+180	Kampanye dèrèng kagandhèng. Pambayaran dèrèng saged.
+181	Rancangan wiwitan, dèrèng resmi dipunrilis. Pambayaran dèrèng aktif. Ngeklik pranala boten nambahi saldo. Angka ing ngriki namung cathetan mitra ingkang sampun dipunpriksa.
+182	Pamedal
+183	Pangeluaran
+184	Saldo kacathet
+185	Pamedal mitra
+186	Mulihaken habitat
+187	Ngawasi toya
+188	Pendhidhikan
+189	Logistik
+190	Tlatah kagiyatan
+191	Data dana dèrèng kagandhèng. Boten saged nedahaken angka.
+192	Dèrèng wonten cathetan ingkang dipunsarujuki.
+193	Pirsani data tlatah
+194	Ruang pamriksan
+195	Wangsul dhateng transparansi
+196	Kintun cathetan
+197	Bukti foto JPEG utawi vidéo MP4 (paling ageng 3 MB)
+198	Bukti asli namung kangge staf. Burekaken pasuryan, papan pribadi, nomer rékening, lan idhèntitas saderengipun ngunggah. Sampun nglebetaken data donatur.
+199	Cacahipun ing rupiah
+200	Golongan
+201	Tanggal kagiyatan
+202	Rujukan unik mitra (pribadi)
+203	Katrangan umum ngengingi dana dipunginakaken utawi dipuntampi
+204	Sarujuki lan terbitaken
+205	Tolak
+206	Kula sampun mriksa bukti, nyocogaken cacahipun, lan mriksa privasi katrangan umum.
+207	Alesan kaputusan (pribadi)
+208	Ngentosi pamriksan
+209	Cathetan sampun dipunénggalaken.
+210	Panyuwunan gagal. Priksa akses, format bukti, rujukan, saldo, lan status cathetan.
+211	Priksa bukti asli
+212	Bukti sampun dipunpriksa
+213	Pranala cathetan
+214	Mlebet staf
+215	Email staf
+216	Tembung sandi
+217	Medal
+218	Namung kangge admin lan pamriksa ingkang dipuntetepaken. Akses mbetahaken konfigurasi Supabase.
+219	Pamrayogi pamriksan saking Gemini
+220	Cocogaken bukti kaliyan rujukan pamedal mitra.
+221	Bandhingaken rincian béya kaliyan dhokuméntasi kagiyatan.
+222	Priksa tlatah, tanggal, lan jinising kagiyatan sampun cocog.
+223	Ngewrat…
+224	Akses staf boten sumadhiya ing sési punika.
+225	Laporan panganggèn dana
+226	Bukti pamedal utawi pangeluaran
+227	Dipunsarujuki
+228	Data dana JSON
+229	Pamriksan manual
+230	Foto
+231	Vidéo
+232	ID cathetan
+233	Pamriksa
+234	Administrator
+235	Simulasi lokal
+236	Étang turahing dana
+237	Cobi angka tuladha tanpa transaksi. Asil simulasi boten dipunsimpen ing laporan.
+238	Pangeluaran ngluwihi dana tuladha.
+239	Bukti asli punika pribadi. Pranala cathetan namung nedahaken ringkesan ingkang sampun dipunsarujuki.
+240	Cathetan ingkang dipunsarujuki
+241	Dana lingkungan
+242	Saldo simulasi
+243	Sampun mbikak lampiran ingkang boten pitados. Priksa ngangge piranti pamriksan ingkang kapisah.
+244	Waos ringkesan dana
+245	Cathetan sampun dipunpriksa
+246	Pamedal tuladha
+247	Pangeluaran tuladha
+248	Dèrèng wonten kiriman.
+249	Pambayaran lumantar mitra
+250	AI saged mrayogèkaken pamriksan. Namung pamriksa kaping kalih ingkang saged nyarujuki cathetan.
+251	Data lingkungan lan sumber
+252	{area} nyathet pamedal {income} lan pangeluaran {cost}. Saldo kacathet {balance}.
+253	Bikak transparansi dana
+254	Data dana boten ngéwahi indhèks lingkungan.
+255	Bukti pribadi
+256	Lebetaken 4–64 aksara, angka, strip, utawi garis ngandhap.
+257	Panel staf
+258	Pambayaran dèrèng aktif
+259	Berkas sampun dipununduh kangge pamriksan.
+260	Ginakaken akun staf ingkang kadhaptar. Medal menawi sampun rampung.
+261	Priksa angka simulasi.
+262	Cobi démo jembaring ingkang kobong
+263	Kampanye lingkungan
+264	Kasimpen ing sési punika
+265	Simpen
+266	Busak
+267	Bagi
+268	Pranala sampun katurun
+269	Pratinjau ANKARA
+270	Cariyos kampanye
+271	Kabar énggal
+272	Panganggèn dana
+273	Panggalang dana
+274	Panggalang dana lan tujuan pambayaran dèrèng dipunpesthèkaken.
+275	Pirsani kampanye ing mitra
+276	Sumbangan kula
+277	Riwayat lan cathetan sumbangan pribadi ngentosi konfirmasi transaksi saking mitra. Kagiyatan ing ngandhap namung nyathet kunjungan kampanye.
+278	Kunjungan minggu punika · WIB
+279	Sen
+280	Sel
+281	Rab
+282	Kam
+283	Jum
+284	Set
+285	Min
+286	Uripaken riwayat ing profil kangge mirsani kunjungan.
+287	Dèrèng wonten kampanye ingkang kasimpen.
+288	Pilih tlatah kangge maos rancangan kagiyatan lan mriksa laporan danané.
+289	Ilustrasi · Rancangan kagiyatan, dèrèng bukti katindakaken.
+290	Laporan tlatah
+291	Waosan ingkang gegayutan
+292	Rincian transaksi tlatah
+293	Dinten aktif
+294	Panyimpenan sési boten sumadhiya.
+295	Njagi lemah gambut saking geni
+296	Kados pundi warga saged mangertosi tandha awal kobongan saderengipun kukus nyebar?
+297	Pamrayogi punika fokus ing ndamel peta papan ingkang gampil kobong sesarengan warga lan nglatih lapuran awal. Cathetan lapangan nyebataken tanggal, papan umum, lan kagiyatan. Jembaring tlatah ingkang kajagi namung saged dipunbiji sasampunipun dipunawasi.
+300	Maos hawa kitha
+301	Ing wekdal pundi hawa ing sakiwa-tengening sekolah mbetahaken kawigatosan langkung?
+302	Pamrayogi punika ngajak warga sekolah nyathet wekdal pangamatan lan mbandhingaken kaliyan stasiun pangukuran. Laporan piranti, cara, lan wekdal pangukuran prelu wonten saderengipun nyimpulaken kualitas hawa.
+305	Nglacak toya saking ulu
+306	Punapa ingkang éwah nalika toya ngliwati pamukiman lan kebon?
+307	Pamrayogi punika nggandhèngaken titik pangamatan ing ulu lan ilir. Warga saged nyathet kawontenan pinggir lèpèn, déné kualitas toya mbetahaken uji sampel. Foto kémawon boten mbuktèkaken toya aman.
+310	Beranda
+311	Panel data
+312	Waosan
+313	Taken
+314	Taken ANKARA
+315	Ruang nyerat
+316	Nyumbang
+317	Basa
+318	Tema
+319	Akun
+320	Mlebet
+321	Profil
+322	Navigasi utama
+323	Navigasi ngandhap
+324	Langsung dhateng isi
+325	Tamu
+326	Setèlan
+327	Angka Kasarasan Nusantara
+328	Priksa angka lingkungan saderengipun tumindak.
+329	ANKARA nglempakaken data resmi lan pawarta lingkungan, mriksa kapitadosanipun sesarengan manungsa, lajeng dipundadosaken tumindak ingkang saged dipuntanggeljawabaken.
+330	Jajah data
+331	Taken ANKARA
+332	Lambang gunungan ANKARA kinubeng kéwan Nusantara gagrag wayang
+333	cathetan mawi sumber ing arsip bukti
+334	provinsi ing data kualitas hawa
+335	pawarta ing set uji kapitadosan
+336	labèl kapitadosan, A ngantos D
+337	Cara makarya
+338	Saking pratélan dumugi tumindak ingkang kacathet
+339	Priksa
+340	Agèn madosi bukti ing arsip lan nyocogaken sumber. Saben angka kagandhèng dhateng aslinipun.
+341	Cobi Taken ANKARA
+343	Netepaken
+344	Manungsa mriksa pamrayogi agèn lan maringi labèl A ngantos D. Boten wonten ingkang mlebet indhèks umum tanpa sarujuk.
+345	Pirsani méja kurasi
+347	Tumindak
+348	Pratélan ingkang sampun dipunpriksa saged dados kampanye, sumbangan lumantar mitra, lan laporan dana ingkang terbuka.
+349	Bikak kampanye
+351	Sorotan
+352	Waosan pilihan
+353	Sedaya waosan
+354	Ing sacelakipun panjenengan
+355	Pilih tlatah kangge miwiti
+356	Pirsani jembaring ingkang kobong, kualitas toya lan hawa, saha asaling data.
+357	Labèl kapitadosan
+358	Sekawan labèl, tansah mawi alesan
+359	Dipunsengkuyung data resmi utawi pangukuran ingkang saged dipunpriksa sinten kémawon.
+360	Sumber cetha lan ajeg, nanging dèrèng wonten data primer.
+361	Ngemot pratélan ingkang dèrèng saged dipuncocogaken kaliyan sumber sanès.
+362	Bertentangan kaliyan data utawi sampun dipunbantah pamriksa fakta.
+363	Priksa angka kaliyan ANKARA
+364	Mlebet supados waosan lan riwayat kasimpen ing akun, utawi lajengaken dados tamu tanpa ndhaptar.
+365	Mlebet utawi ndhaptar
+366	Lajengaken dados tamu
+367	Tech League 2026 · Team Money Lovers
+368	Kodhe sumber
+369	Cara data
+370	Akun
+371	Mlebet dhateng ANKARA
+372	Damel akun
+373	Nama tampilan
+374	Email
+375	Tembung sandi
+376	Paling sekedhik 8 aksara.
+377	Mlebet
+378	Ndhaptar
+379	Dèrèng gadhah akun? Ndhaptar
+380	Sampun gadhah akun? Mlebet
+381	Lajengaken dados tamu
+382	Saweg dipunproses…
+383	Email utawi tembung sandi boten cocog.
+384	Ndhaptar gagal. Priksa email lan tembung sandi, lajeng cobi malih.
+385	Akun sampun dados. Bikak email konfirmasi saking ANKARA, lajeng mlebet.
+386	Akun dèrèng aktif ing server punika. Panjenengan tetep saged ngginakaken sedaya fitur waosan dados tamu.
+387	Kula sarujuk data akun kula (nama tampilan lan email) dipunsimpen supados saged mlebet dhateng ANKARA.
+388	Mlebet minangka
+389	Medal
+390	Akun
+391	Panjenengan ngginakaken mode tamu. Data namung kasimpen ing tab punika.
+392	Ngrampungaken mlebet…
+393	Pranala mlebet boten leres utawi sampun kedaluwarsa.
+394	Jejibahan
+395	Pamaos
+396	Pilihan
+397	Basa tampilan
+398	Tema
+399	Gabung
+400	Bikak Taken ANKARA
+401	Taken ANKARA
+402	Wangsulan saking 212 cathetan mawi sumber
+403	Tutup
+404	Sugeng rawuh! Taken satunggal indhikator, satunggal provinsi, lan satunggal taun. Saben wangsulan kagandhèng dhateng sumber aslinipun.
+405	Serat pitakènan…
+406	Kintun
+407	Bikak kaca wetah
+408	Sèrèt kangge mindhah
+409	Madosi bukti…
+410	ANKARA boten saged dipungayuh. Cobi malih sakedhap malih.
+411	Panjenengan
+415	AKUN · SETÈLAN
+416	Setèlan
+417	Owahan langsung katingal lan kasimpen ing piranti punika.
+418	Tampilan
+419	Mode
+420	Manut sistem
+421	Padhang
+422	Peteng
+423	Tema
+424	12 tema warni Nusantara. Saben tema gadhah versi padhang lan peteng.
+425	Segara
+426	Pandan
+427	Kunir
+428	Anggrèk
+429	Jambu
+430	Bathik Sogan
+431	Surup Bali
+432	Wana Kalimantan
+433	Raja Ampat
+434	Awu Bromo
+435	Toraja
+436	Ndalu Papua
+437	Warni aksèn
+438	Manut tema
+439	Segara
+440	Pandan
+441	Kunir
+442	Anggrèk
+443	Jambu
+444	Surup
+445	Toska
+446	Abang bata
+447	Ageng seratan
+448	Alit
+449	Limrah
+450	Ageng
+451	Ageng sanget
+452	Tuladha: Kualitas hawa Jakarta dinten punika boten sehat.
+453	Gagrag aksara
+454	Nusantara
+455	Modèrn
+456	Gampil dipunwaos
+457	Mesin ketik
+458	Motif latar
+459	Polos
+460	Bathik
+461	Kawung
+462	Langit
+463	Basa
+464	Otomatis
+465	Manut basa piranti ({name}).
+466	Aksara Jawa
+467	Nyerat Basa Jawa mawi aksara Jawa
+468	Menawi Basa Jawa dipunpilih, sedaya seratan katingal mawi aksara Hanacaraka. Pejahaken kangge aksara Latin.
+469	Dwi-aksara ing irah-irahan
+470	Irah-irahan kaca katingal mawi kalih aksara: Latin lan aksara Jawa ing ngandhapipun. Lumampah menawi ngginakaken basa Indonésia utawi Basa Jawa (aksara Latin).
+471	Aksara Jawa ngginakaken aksara Noto Sans Javanese, jangkep sandhangan lan pasangan. Asil alih aksara otomatis prelu dipunpriksa penutur Jawa saderengipun dipunginakaken resmi.
+472	Cobi nyerat
+473	tuladha: Sugeng rawuh
+474	Bidhang ingkang panjenengan tut
+475	Hawa lan Iklim
+476	Wana lan Gambut
+477	Toya lan Segara
+478	Kéwan
+479	Prekawis Sosial
+480	Ékonomi
+481	Papan lan privasi
+482	Ginakaken papan kula kangge "Ing sacelakipun panjenengan"
+483	Dipunolah ing piranti kangge nemtokaken provinsi; koordinat boten nate dipunkintunaken.
+484	Cathet riwayat
+485	Kaca ingkang dipunpirsani lan pitakènan dhateng Taken ANKARA kasimpen ing profil. Pejahaken kangge ngendheg.
+486	Nyerat minangka anonim ing bakunipun
+487	Lumampah kangge seratan lan lapuran énggal ing Swara.
+488	Aksesibilitas
+489	Sudakaken animasi
+490	Mejahi animasi lan pangalihan.
+491	Kontras inggil
+492	Garis lan seratan langkung cetha.
+493	Notifikasi
+494	Pilihan kasimpen; pangiriman notifikasi badhé nyusul.
+495	Pèngetan ing tlatah kula
+496	Kukus, banjir, lindhu, lan kualitas hawa awon.
+497	Prekawis énggal ing bidhang ingkang kula tut
+498	Namung pawarta mawi labèl A–B.
+499	Ringkesan mingguan lumantar email
+500	Saben Senin énjing.
+501	Wangsulan ing Swara
+502	Menawi wonten ingkang mangsuli seratan utawi diskusi panjenengan.
+503	ANKARA v0.2 · setèlan kasimpen ing piranti punika
+504	Wangsulaken baku
+505	Tampilan sampun wangsul dhateng baku.
+506	Medal
+507	Bikak profil
+508	PROFIL
+509	Tamu ANKARA
+510	Pamaos
+511	Gabung {date}
+512	Mlebet minangka {email}
+513	Gantos foto
+514	Tambah foto
+515	Busak foto
+516	Ngunggah…
+517	Foto profil sampun dipunénggalaken.
+518	Ngunggah gagal. Cobi JPG/PNG ing ngandhap 10 MB.
+519	Foto dipunalitaken dados 256×256 saderengipun dipununggah.
+520	Nama tampilan
+521	Simpen nama
+522	Nama sampun kasimpen.
+523	Setèlan
+524	Mlebet
+525	Ndhaptar
+526	Medal
+527	Riwayat panjenengan namung kasimpen ing piranti punika. Mlebet supados kasimpen ing akun lan saged dipunpirsani ing piranti sanès.
+528	Riwayat kasimpen ing akun panjenengan lan namung saged dipunpirsani panjenengan.
+529	Riwayat
+530	Dipunremeni
+531	Taken ANKARA
+532	Kontribusi
+533	Dèrèng wonten waosan utawi tlatah ingkang dipunbikak.
+534	Dèrèng wonten ingkang dipunremeni. Tutul ♥ ing kaca waosan utawi tlatah.
+535	Dèrèng wonten pitakènan dhateng Taken ANKARA.
+536	Dèrèng wonten kontribusi. Nyerat ing Ruang nyerat utawi nyengkuyung kampanye ing Nyumbang.
+537	Padosi ing riwayat
+538	Riwayat saweg dipunendheg. Kaca ingkang dipunbikak boten dipuncathet.
+539	Endheg riwayat
+540	Lajengaken riwayat
+541	Busak sedaya
+542	Busak sedaya ing tab punika? Boten saged dipunwangsulaken.
+543	Busak saking riwayat
+544	Wurung remen
+545	Taken malih
+546	Dinten punika
+547	Wingi
+548	7 dinten pungkasan
+549	30 dinten pungkasan
+550	Langkung dangu
+551	Tlatah
+552	Waosan
+553	Pitakènan
+554	Konsèp
+555	Nyengkuyung kampanye
+556	Mbagi kampanye
+557	Remen
+558	Dipunremeni
+559	Pungkasi sési tamu
+560	Ngewrat…

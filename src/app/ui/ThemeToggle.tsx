@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { update, useGuest } from "../guest/session";
+import { setPrefs, usePrefs } from "./prefs";
 import { useMessages } from "./locale";
 import css from "./toggle.module.css";
 
@@ -17,9 +17,9 @@ function useSystemDark() {
 
 /** Mode yang benar-benar tampil: "sistem" diterjemahkan dari pengaturan perangkat. */
 export function useDark() {
-  const { state } = useGuest();
+  const { mode } = usePrefs();
   const system = useSystemDark();
-  return state.theme === "gelap" || (state.theme === "sistem" && system);
+  return mode === "gelap" || (mode === "sistem" && system);
 }
 
 /** Sakelar terang/gelap: siang dengan matahari, malam dengan bulan dan bintang, di atas lanskap gunung, sawah dan laut. */
@@ -30,7 +30,7 @@ export default function ThemeToggle() {
   return (
     <button type="button" role="switch" aria-checked={dark} aria-label={label} title={label}
       className={css.toggle} data-dark={dark || undefined}
-      onClick={() => update({ theme: dark ? "terang" : "gelap" })}>
+      onClick={() => setPrefs({ mode: dark ? "terang" : "gelap" })}>
       <svg viewBox="0 0 88 40" aria-hidden="true" className={css.scene}>
         <defs>
           <linearGradient id="tg-day" x1="0" y1="0" x2="0" y2="1">

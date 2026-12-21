@@ -53,3 +53,6 @@
 }
 @media(max-width:520px){.word{font-size:17px}.mark{width:28px;height:28px}.who{display:none}.account.account{padding:9px}}
 
+.gear.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface);flex:none}
+.gear[aria-current=page]{background:var(--aksen);border-color:var(--aksen);color:#1b1e24}
+.gear:hover{transform:rotate(30deg)}

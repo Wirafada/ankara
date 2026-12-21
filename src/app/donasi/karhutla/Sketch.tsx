@@ -1,4 +1,5 @@
 "use client";
+import {setPrefs,usePrefs} from "../../ui/prefs";
 import {useEffect,useRef,useState} from "react";
 import {useGuest,update} from "../../guest/session";
 import db from "../../../../messages/karhutla.json";
@@ -109,8 +110,8 @@ function Wall({t,locale}:{t:Copy;locale:Locale}){
 export default function Sketch({offline=false}:{offline?:boolean}){
  const [locale,language]=useState<Locale>("id"),[formal,tone]=useState(false),[dark,theme]=useState<boolean|null>(null),[saved,mark]=useState(false),[share,notice]=useState("");
  const raw=db[locale],t=formal?{...raw,write:raw.writeFormal,thanks:raw.thanksFormal}:raw;
- const {state}=useGuest();
- const mode=offline?(dark===null?"sistem":dark?"gelap":"terang"):state.theme;
+ const {mode:pref}=usePrefs();
+ const mode=offline?(dark===null?"sistem":dark?"gelap":"terang"):pref;
  return <main className="sketch" data-mode={mode} lang={locale} onPointerMove={e=>{
  if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const el=e.currentTarget;el.style.setProperty("--px",e.clientX+"px");el.style.setProperty("--py",e.clientY+"px");
@@ -119,7 +120,7 @@ export default function Sketch({offline=false}:{offline?:boolean}){
  <header className="between"><b>ANKARA</b><div className="wrap">
  <select aria-label="Language" value={locale} onChange={e=>language(e.target.value as Locale)}>{(Object.keys(db) as Locale[]).map(l=><option key={l} value={l}>{db[l].lang}</option>)}</select>
  <select aria-label={t.tone} value={Number(formal)} onChange={e=>tone(e.target.value==="1")}><option value="0">{t.casual}</option><option value="1">{t.formal}</option></select>
- <button aria-label={t.theme} onClick={()=>{const next=!(mode==="gelap"||(mode==="sistem"&&matchMedia("(prefers-color-scheme:dark)").matches));if(offline)theme(next);else update({theme:next?"gelap":"terang"});}}>{mode==="gelap"?t.day:mode==="terang"?t.night:t.theme}</button></div></header>
+ <button aria-label={t.theme} onClick={()=>{const next=!(mode==="gelap"||(mode==="sistem"&&matchMedia("(prefers-color-scheme:dark)").matches));if(offline)theme(next);else setPrefs({mode:next?"gelap":"terang"});}}>{mode==="gelap"?t.day:mode==="terang"?t.night:t.theme}</button></div></header>
  <div className="banner">{t.demo}</div>
  <div className="layout">
  <div className="cover"><Forest/><div><small>{t.place} · {t.art}</small><h1>{t.title}</h1></div></div>

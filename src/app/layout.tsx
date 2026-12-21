@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Motion from "./ui/Motion";
 import AskBubble from "./ui/AskBubble";
+import Fonts from "./ui/Fonts";
+import DualScript from "./ui/DualScript";
+import { bootScript } from "./ui/boot";
 import "../../public/aset/tema/theme.css";
+import "../../public/aset/tema/themes.css";
+import "../../public/aset/tema/prefs.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +21,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const boot = "document.documentElement.classList.add('ankara-js');var d=document.documentElement;d.dataset.mode='sistem';try{var l=localStorage.getItem('ankara.locale');if(l==='en')d.lang='en';var g=JSON.parse(sessionStorage.getItem('ankara.guest.v1')||'{}');if(g.theme==='terang'||g.theme==='gelap')d.dataset.mode=g.theme}catch(e){}";
 
 export default function RootLayout({
   children,
@@ -25,10 +29,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: boot }}/></head>
+      <head><script dangerouslySetInnerHTML={{ __html: bootScript }}/></head>
       <body>
         {children}
         <Motion/>
+        <Fonts/>
+        <DualScript/>
         <AskBubble/>
       </body>
     </html>

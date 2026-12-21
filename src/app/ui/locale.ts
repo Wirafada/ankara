@@ -4,13 +4,32 @@ import { useMemo, useSyncExternalStore } from "react";
 import { createTranslator, type AbstractIntlMessages } from "next-intl";
 import id from "../../../messages/id.json";
 import en from "../../../messages/en.json";
+import nl from "../../../messages/nl.json";
+import ja from "../../../messages/ja.json";
+import de from "../../../messages/de.json";
+import ko from "../../../messages/ko.json";
+import ar from "../../../messages/ar.json";
+import zh from "../../../messages/zh.json";
+import jv from "../../../messages/jv.json";
+import { getPrefs, usePrefs } from "./prefs";
+import { toAksara } from "./aksara";
 
 export type Messages = typeof id;
-export const locales = ["id", "en"] as const;
+export const locales = ["id", "en", "nl", "ja", "de", "ko", "ar", "zh", "jv"] as const;
 export type Locale = (typeof locales)[number];
-export const localeNames: Record<Locale, string> = { id: "Bahasa Indonesia", en: "English" };
-export const shortNames: Record<Locale, string> = { id: "ID", en: "EN" };
-export const numberLocale = (l: Locale) => (l === "en" ? "en-US" : "id-ID");
+export type LocaleChoice = Locale | "auto";
+export const localeNames: Record<Locale, string> = {
+  id: "Bahasa Indonesia", en: "English", nl: "Nederlands", ja: "日本語", de: "Deutsch",
+  ko: "한국어", ar: "العربية", zh: "中文", jv: "Basa Jawa",
+};
+export const shortNames: Record<Locale, string> = {
+  id: "ID", en: "EN", nl: "NL", ja: "日本語", de: "DE", ko: "한국어", ar: "العربية", zh: "中文", jv: "ꦗꦮ",
+};
+const intl: Record<Locale, string> = {
+  id: "id-ID", en: "en-GB", nl: "nl-NL", ja: "ja-JP", de: "de-DE", ko: "ko-KR", ar: "ar", zh: "zh-CN", jv: "jv-ID",
+};
+export const numberLocale = (l: Locale) => (l === "en" ? "en-US" : l === "jv" ? "id-ID" : intl[l]);
+export const dateLocale = (l: Locale) => (l === "jv" ? "id-ID" : intl[l]);
 
 type Tree = { [key: string]: unknown };
 const isTree = (v: unknown): v is Tree => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -28,30 +47,66 @@ function merge(base: unknown, over: unknown): unknown {
   return typeof over === typeof base ? over : base;
 }
 
-const catalog: Record<Locale, Messages> = { id, en: merge(id, en) as Messages };
+/** Ubah setiap teks dalam katalog (dipakai untuk Basa Jawa beraksara). Tautan dan kode dibiarkan. */
+function mapText(node: unknown, fn: (s: string) => string): unknown {
+  if (typeof node === "string") return fn(node);
+  if (Array.isArray(node)) return node.map(n => mapText(n, fn));
+  if (isTree(node)) return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, mapText(v, fn)]));
+  return node;
+}
+
+const catalog = {
+  id, en: merge(id, en), nl: merge(id, nl), ja: merge(id, ja), de: merge(id, de),
+  ko: merge(id, ko), ar: merge(id, ar), zh: merge(id, zh), jv: merge(id, jv),
+} as Record<Locale, Messages>;
+let aksaraCatalog: Messages | null = null;
+function jvAksara(): Messages {
+  aksaraCatalog ??= mapText(catalog.jv, toAksara) as Messages;
+  return aksaraCatalog;
+}
 
 const storageKey = "ankara.locale";
 const listeners = new Set<() => void>();
+let choice: LocaleChoice = "auto";
 let current: Locale = "id";
 let ready = false;
 
+/** Bahasa perangkat → salah satu bahasa ANKARA (bahasa Melayu dianggap Indonesia). */
+export function detect(): Locale {
+  if (typeof navigator === "undefined") return "id";
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    let code = String(tag).toLowerCase().split("-")[0];
+    if (code === "ms") code = "id";
+    if ((locales as readonly string[]).includes(code)) return code as Locale;
+  }
+  return "id";
+}
+
 function apply() {
   if (typeof document === "undefined") return;
-  document.documentElement.lang = current;
-  document.documentElement.dir = "ltr";
+  const d = document.documentElement;
+  d.lang = current;
+  d.dir = current === "ar" ? "rtl" : "ltr";
+  if (current === "jv" && getPrefs().aksara) d.dataset.script = "aksara"; else delete d.dataset.script;
+}
+
+function load() {
+  if (ready) return;
+  ready = true;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    choice = saved && (locales as readonly string[]).includes(saved) ? (saved as Locale) : "auto";
+  } catch {
+    choice = "auto";
+  }
+  current = choice === "auto" ? detect() : choice;
+  apply();
 }
 
 function subscribe(fn: () => void) {
   listeners.add(fn);
   if (!ready) {
-    ready = true;
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === "id" || saved === "en") current = saved;
-    } catch {
-      /* penyimpanan tidak tersedia: tetap bahasa Indonesia */
-    }
-    apply();
+    load();
     if (current !== "id") queueMicrotask(() => listeners.forEach(f => f()));
   }
   return () => {
@@ -59,14 +114,22 @@ function subscribe(fn: () => void) {
   };
 }
 
-export function setLocale(next: Locale) {
-  current = next;
+export function setLocale(next: LocaleChoice) {
+  choice = next;
+  current = next === "auto" ? detect() : next;
   try {
-    localStorage.setItem(storageKey, next);
-    document.cookie = `ankara-locale=${next};path=/;max-age=31536000;samesite=lax`;
+    if (next === "auto") localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey, next);
+    document.cookie = `ankara-locale=${current};path=/;max-age=31536000;samesite=lax`;
   } catch {
     /* tetap berganti untuk sesi ini */
   }
+  apply();
+  listeners.forEach(f => f());
+}
+
+/** Dipanggil saat pilihan aksara Jawa berubah, supaya atribut <html> ikut diperbarui. */
+export function refreshScript() {
   apply();
   listeners.forEach(f => f());
 }
@@ -75,20 +138,27 @@ export function useLocale(): Locale {
   return useSyncExternalStore(subscribe, () => current, () => "id" as Locale);
 }
 
+export function useLocaleChoice(): LocaleChoice {
+  return useSyncExternalStore(subscribe, () => choice, () => "auto" as LocaleChoice);
+}
+
 export function useMessages(): Messages {
-  return catalog[useLocale()];
+  const locale = useLocale();
+  const { aksara } = usePrefs();
+  return locale === "jv" && aksara ? jvAksara() : catalog[locale];
 }
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
 export function useT(namespace: keyof Messages): Translate {
   const locale = useLocale();
+  const messages = useMessages();
   return useMemo(() => {
     const tr = createTranslator({
       locale,
-      messages: catalog[locale] as unknown as AbstractIntlMessages,
+      messages: messages as unknown as AbstractIntlMessages,
       namespace,
     }) as unknown as Translate;
     return (key, values) => tr(key, values);
-  }, [locale, namespace]);
+  }, [locale, namespace, messages]);
 }

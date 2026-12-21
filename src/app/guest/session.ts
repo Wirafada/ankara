@@ -34,8 +34,8 @@ const key = "ankara.guest.v1";
 const listeners = new Set<()=>void>();
 let snapshot = {state:empty, error:false, ready:false};
 /** Mode tema juga dipasang di <html>, supaya latar, kursor dan menu bawah ikut berganti warna. */
-function paint(theme:Session["theme"]) {
-  if (typeof document !== "undefined") document.documentElement.dataset.mode = theme;
+function paint(_theme:Session["theme"]) {
+  /* Mode tampilan kini diatur oleh ui/prefs.ts. */
 }
 const initial = snapshot;
 function subscribe(fn:()=>void) {
