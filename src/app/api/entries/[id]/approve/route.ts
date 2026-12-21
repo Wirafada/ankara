@@ -11,8 +11,6 @@ const ApprovalRequestSchema = z.object({
   diff: z.record(z.string(), z.any()).optional(),
 });
 
-type ApprovalRequest = z.infer<typeof ApprovalRequestSchema>;
-
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }

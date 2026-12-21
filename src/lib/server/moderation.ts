@@ -1,5 +1,36 @@
 import { supabaseServer } from './supabase';
 
+// ============================================================================
+// TYPES
+// ============================================================================
+
+// JSONB types for agent data
+export type AgentPlanJSON = {
+  goal?: string;
+  steps?: string[];
+  estimated_duration?: string;
+  [key: string]: unknown;
+};
+
+export type AgentStepArgsJSON = {
+  region_id?: string;
+  aspect?: string;
+  keywords?: string;
+  url?: string;
+  query?: string;
+  days?: number;
+  [key: string]: unknown;
+};
+
+export type AgentStepResultJSON = {
+  entries_count?: number;
+  verified_count?: number;
+  hotspots_count?: number;
+  credibility?: string;
+  plan?: string;
+  [key: string]: unknown;
+};
+
 export interface DraftWithEvidence {
   id: string;
   title: string;
@@ -21,7 +52,7 @@ export interface DraftWithEvidence {
     id: string;
     trigger: string;
     task: string;
-    plan: any;
+    plan: AgentPlanJSON;
     status: string;
     step_count: number;
     started_by: string;
@@ -32,8 +63,8 @@ export interface DraftWithEvidence {
     idx: number;
     kind: string;
     tool: string | null;
-    args: any;
-    result: any;
+    args: AgentStepArgsJSON;
+    result: AgentStepResultJSON;
     duration_ms: number | null;
   }>;
   
@@ -51,7 +82,7 @@ export interface ApprovalAction {
   entry_id: string;
   decision: 'approve' | 'edit_and_approve' | 'reject';
   reason?: string;
-  diff?: Record<string, any>; 
+  diff?: Record<string, unknown>; 
 }
 
 export async function resetApprovalOnEdit(entryId: string): Promise<void> {
@@ -144,8 +175,8 @@ export async function fetchDraftWithEvidence(entryId: string): Promise<DraftWith
 
   if (!sourcesError && entrySources) {
     result.sources = entrySources
-      .map((es: any) => es.sources)
-      .filter(Boolean);
+      .map((es: { sources: unknown }) => es.sources)
+      .filter((s): s is NonNullable<DraftWithEvidence['sources']>[number] => Boolean(s));
   }
 
   return result;
@@ -192,10 +223,10 @@ export async function fetchModerationQueue(options: {
     throw new Error(`Failed to fetch moderation queue: ${error.message}`);
   }
 
-  const drafts: DraftWithEvidence[] = (data || []).map((entry: any) => ({
+  const drafts: DraftWithEvidence[] = (data || []).map((entry: Record<string, unknown>) => ({
     ...entry,
-    agent_run: entry.agent_runs || undefined,
-  }));
+    agent_run: (entry.agent_runs as DraftWithEvidence['agent_run']) || undefined,
+  })) as DraftWithEvidence[];
 
   return {
     drafts,
@@ -306,7 +337,7 @@ export async function executeApproval(
   }
 
   let newStatus: string;
-  let updateData: any = {
+  let updateData: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
 

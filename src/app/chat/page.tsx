@@ -7,7 +7,7 @@ import Monitor from "./Monitor";
 import {parseTask} from "@/lib/curation";
 import k from "../../../messages/kurasi.json";
 import Menu from "../guest/Menu";
-import { record, useGuest } from "../guest/session";
+import { record } from "../guest/session";
 import {money, regions, totals, type Entry} from "../donasi/ledger";
 import { useEffect, useState } from "react";
 import { useMessages, useT } from "../ui/locale";

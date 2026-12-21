@@ -35,13 +35,15 @@ export async function createServerSupabaseClient() {
         set(name: string, value: string, options) {
           try {
             cookieStore.set({ name, value, ...options });
-          } catch (error) {
+          } catch {
+            // Cookie setting may fail in read-only context
           }
         },
         remove(name: string, options) {
           try {
             cookieStore.set({ name, value: '', ...options });
-          } catch (error) {
+          } catch {
+            // Cookie removal may fail in read-only context
           }
         },
       },
@@ -58,9 +60,11 @@ export function createRouteSupabaseClient(request: NextRequest) {
         get(name: string) {
           return request.cookies.get(name)?.value;
         },
-        set(name: string, value: string, options) {
+        set() {
+          // No-op in route handler context
         },
-        remove(name: string, options) {
+        remove() {
+          // No-op in route handler context
         },
       },
     }

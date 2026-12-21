@@ -4,7 +4,7 @@ import {track} from "../ui/history";
 import LikeButton from "../ui/LikeButton";
 
 import Menu from "../guest/Menu";
-import { record, useGuest } from "../guest/session";
+import { record } from "../guest/session";
 import { useEffect, useState } from "react";
 import { useT } from "../ui/locale";
 import panel from "../../../docs/validasi/panel.json";

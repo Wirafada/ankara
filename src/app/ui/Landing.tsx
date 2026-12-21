@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Gavel, HandHeart, Search } from "lucide-react";
 import Menu from "../guest/Menu";
-import { slugs, useGuest } from "../guest/session";
+import { slugs } from "../guest/session";
 import { numberLocale, useLocale, useMessages } from "./locale";
 import { usePrefs } from "./prefs";
 import { ANKARA_AKSARA, toAksara } from "./aksara";

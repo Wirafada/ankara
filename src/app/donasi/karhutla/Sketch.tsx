@@ -1,7 +1,6 @@
 "use client";
 import {setPrefs,usePrefs} from "../../ui/prefs";
 import {useEffect,useRef,useState} from "react";
-import {useGuest,update} from "../../guest/session";
 import db from "../../../../messages/karhutla.json";
 import j from "../../../../messages/jawa.json";
 import "./sketch.css";
