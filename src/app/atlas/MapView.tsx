@@ -36,7 +36,8 @@ function useTween(target: Box) {
   const from = useRef(box);
   useEffect(() => {
     const start = from.current;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "kurang") {
+    if (start.every((v, i) => v === target[i])) return;
+    if (document.hidden || document.documentElement.classList.contains("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "kurang") {
       from.current = target; queueMicrotask(() => set(target)); return;
     }
     const t0 = performance.now();

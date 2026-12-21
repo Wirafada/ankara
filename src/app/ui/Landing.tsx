@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Gavel, HandHeart, Search } from "lucide-react";
 import Menu from "../guest/Menu";
 import { slugs, useGuest } from "../guest/session";
@@ -21,28 +20,7 @@ const flowIcons = [Search, Gavel, HandHeart];
 
 function Count({ value }: { value: number }) {
   const locale = useLocale();
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, set] = useState(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    let frame = 0;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const step = (now: number) => {
-        const p = Math.min(1, (now - start) / 1100);
-        set(Math.round(value * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) frame = requestAnimationFrame(step);
-      };
-      set(0);
-      frame = requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(frame); };
-  }, [value]);
-  return <span ref={ref}>{new Intl.NumberFormat(numberLocale(locale)).format(shown)}</span>;
+  return <span>{new Intl.NumberFormat(numberLocale(locale)).format(value)}</span>;
 }
 
 function MiniMap({ region }: { region: string }) {
@@ -56,7 +34,7 @@ function MiniMap({ region }: { region: string }) {
 
 /** Lanskap Nusantara: gunung api, sawah berundak, kelapa dan laut. Warna mengikuti mode terang/gelap. */
 function Scenery() {
-  return <svg className={css.scenery} viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  return <svg data-loop="" className={css.scenery} viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <g className={css.sky}>
       <circle className={css.sunBody} cx="930" cy="96" r="30"/>
       <g className={css.moonBody}><circle cx="930" cy="96" r="28"/><circle cx="943" cy="87" r="26" className={css.moonCut}/></g>
@@ -89,16 +67,16 @@ export default function Landing() {
 
       <div className={css.hero}>
         <div className={css.copy}>
-          <small className={css.tag} data-reveal>{l.tag}</small>
-          <span className={`aksara ${css.jawa}`} lang="jv" aria-hidden="true" data-reveal>{ANKARA_AKSARA} · {toAksara("Angka Kesehatan Nusantara")}</span>
-          <h1 data-reveal style={{ "--delay": ".08s" } as React.CSSProperties}>{l.title}</h1>
-          <p className={css.lead} data-reveal style={{ "--delay": ".16s" } as React.CSSProperties}>{l.lead}</p>
-          <div className={css.ctas} data-reveal style={{ "--delay": ".24s" } as React.CSSProperties}>
+          <small className={css.tag}>{l.tag}</small>
+          <span className={`aksara ${css.jawa}`} lang="jv" aria-hidden="true">{ANKARA_AKSARA} · {toAksara("Angka Kesehatan Nusantara")}</span>
+          <h1>{l.title}</h1>
+          <p className={css.lead}>{l.lead}</p>
+          <div className={css.ctas}>
             <Link prefetch={false} href="/peta" className={css.primary}>{l.explore}<ArrowRight aria-hidden="true" size={18}/></Link>
             <Link prefetch={false} href="/chat" className={css.ghost}>{l.ask}</Link>
           </div>
         </div>
-        <div className={css.art} role="img" aria-label={l.art}>
+        <div data-loop="" className={css.art} role="img" aria-label={l.art}>
           <div className={css.halo}/>
           <div className={css.emblem}/>
           {animals.map((a, i) => <span key={a} className={css.animal} style={{ "--i": i } as React.CSSProperties}>

@@ -554,6 +554,7 @@
     "anon": "Standardmäßig anonym posten",
     "anonSub": "Gilt für neue Beiträge und Meldungen in Stimmen.",
     "a11y": "Barrierefreiheit",
+    "renderMode": ["Leichtmodus", "Automatisch", "Leicht", "Voll"],
     "motion": "Bewegung reduzieren",
     "motionSub": "Schaltet Bewegungen und Übergänge ab.",
     "contrast": "Hoher Kontrast",

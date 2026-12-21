@@ -39,7 +39,7 @@ html[data-mode=gelap] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72p
 
 .scenery{display:block;width:calc(100% + 2 * max(4vw,(100vw - 1140px)/2));height:clamp(120px,16vw,200px);
   margin:-8px calc(-1 * max(4vw,(100vw - 1140px)/2)) 0}
-.scenery *{transition:fill .6s ease,stroke .6s ease,opacity .6s ease}
+.scenery *{transition:opacity .6s ease}
 .l1{fill:#9CC3B5}.l2{fill:#7FB57A}.terraces{stroke:#A9D39A}.seaBody{fill:#8CC4E4}.boat{fill:#7A5236}
 .palms{fill:#4F8A55;stroke:#6E5238}.smokeLine{stroke:#E8E2D4}
 .sunBody{fill:#F3C64F}.moonBody{opacity:0}.moonBody circle:first-child{fill:#F1E7C4}.moonCut{fill:var(--bg)}
@@ -133,3 +133,7 @@ html[data-mode=gelap] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72p
 }
 
 .jawa{display:block;color:var(--muted);font-size:clamp(15px,2.2vw,19px);margin:6px 0 -4px;letter-spacing:.02em}
+
+@supports (content-visibility:auto){
+  .block,.join{content-visibility:auto;contain-intrinsic-block-size:auto 480px}
+}

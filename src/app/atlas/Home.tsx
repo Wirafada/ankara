@@ -53,7 +53,7 @@ function Highlights() {
         style={{ width: i === at ? 28 : 10 }} onClick={() => set(i)}/>)}
       <button type="button" className={css.arrow} aria-label={t("next")} onClick={() => set(at + 1)}><ChevronRight size={20} aria-hidden="true"/></button>
     </div>
-    <div className={css.ticker} aria-hidden="true"><div>{[...TICKER, ...TICKER].map((x, i) => <span key={i}>{x.toUpperCase()}</span>)}</div></div>
+    <div data-loop="" className={css.ticker} aria-hidden="true"><div>{[...TICKER, ...TICKER].map((x, i) => <span key={i}>{x.toUpperCase()}</span>)}</div></div>
   </div>;
 }
 

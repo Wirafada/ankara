@@ -586,6 +586,7 @@
     "anon": "Tulis sebagai anonim secara bawaan",
     "anonSub": "Berlaku untuk tulisan dan laporan baru di Suara.",
     "a11y": "Aksesibilitas",
+    "renderMode": ["Mode Ringan", "Otomatis", "Ringan", "Penuh"],
     "motion": "Kurangi animasi",
     "motionSub": "Mematikan animasi gerak dan peralihan.",
     "contrast": "Kontras tinggi",

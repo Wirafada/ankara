@@ -3,7 +3,7 @@
 .fab{position:fixed;z-index:70;width:60px;height:60px;border-radius:50%;border:0;padding:0;cursor:grab;touch-action:none;
   background:var(--ink,#1B1E24);color:var(--bg,#F6F4EF);display:grid;place-items:center;
   box-shadow:0 10px 26px rgba(15,20,28,.28),0 0 0 4px color-mix(in srgb,var(--aksen,#A9CBEB) 55%,transparent);
-  transition:left .35s cubic-bezier(.3,1.3,.5,1),right .35s cubic-bezier(.3,1.3,.5,1),top .35s cubic-bezier(.3,1.3,.5,1),transform .2s}
+  transition:transform .2s}
 .fab:active{cursor:grabbing;transform:scale(.94)}
 .fab:hover{transform:scale(1.05)}
 .fab[data-open]{background:var(--aksen,#A9CBEB);color:#1b1e24}
