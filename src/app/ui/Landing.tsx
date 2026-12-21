@@ -13,6 +13,7 @@ import shapes from "../daerah/provinces.json";
 import "../../../public/aset/tema/theme.css";
 import base from "../daerah/regional.module.css";
 import css from "./landing.module.css";
+import Home from "../atlas/Home";
 
 const regions = ["Kalimantan Tengah", "DKI Jakarta", "Jawa Barat"] as const;
 const animals = ["harimau", "orangutan", "cendrawasih", "badak", "komodo"] as const;
@@ -115,6 +116,8 @@ export default function Landing() {
           <dt>{s.label}</dt><dd><Count value={m.landing.stats[i].value ?? 0}/></dd>
         </div>)}
       </dl>
+
+      <div className="ankara-home"><Home/></div>
 
       <div className={css.block}>
         <small className={css.tag} data-reveal>{l.flowTag}</small>
