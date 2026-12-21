@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Motion from "./ui/Motion";
 import AskBubble from "./ui/AskBubble";
+import SiteFooter from "./ui/SiteFooter";
 import Fonts from "./ui/Fonts";
 import DualScript from "./ui/DualScript";
 import { bootScript } from "./ui/boot";
@@ -32,6 +33,7 @@ export default function RootLayout({
       <head><script dangerouslySetInnerHTML={{ __html: bootScript }}/></head>
       <body>
         {children}
+        <SiteFooter/>
         <Motion/>
         <Fonts/>
         <DualScript/>

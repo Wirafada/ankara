@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  BookMarked, BookOpen, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
+  Award, BookMarked, BookOpen, Crosshair, LayoutTemplate, Megaphone, ScrollText, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
   MessageCircleQuestion, PawPrint, PenLine, Settings, ShieldCheck, Trees, UserRound, Users, X,
 } from "lucide-react";
 import { useT } from "./locale";
@@ -21,6 +21,7 @@ const GROUPS: { key: string; items: Item[] }[] = [
     { href: "/sekitar", key: "near", Icon: LocateFixed, badge: "new" },
     { href: "/peta", key: "map", Icon: Map },
     { href: "/data", key: "data", Icon: ChartLine },
+    { href: "/peta/detail", key: "mapx", Icon: Crosshair },
   ] },
   { key: "fields", items: [
     { href: "/bidang/cuaca", key: "cuaca", Icon: CloudSun },
@@ -34,11 +35,18 @@ const GROUPS: { key: string; items: Item[] }[] = [
   ] },
   { key: "community", items: [
     { href: "/chat", key: "ask", Icon: MessageCircleQuestion },
-    { href: "/sekitar#lapor", key: "report", Icon: PenLine },
+    { href: "/suara", key: "voice", Icon: PenLine },
+    { href: "/sekitar#lapor", key: "report", Icon: Megaphone },
+    { href: "/penghargaan", key: "award", Icon: Award },
     { href: "/entries", key: "library", Icon: BookOpen },
     { href: "/donasi", key: "fund", Icon: HandHeart },
   ] },
-  { key: "mod", items: [{ href: "/kurasi", key: "curate", Icon: ShieldCheck }] },
+  { key: "mod", items: [
+    { href: "/moderasi", key: "mod", Icon: ShieldCheck, badge: "demo" },
+    { href: "/kurasi", key: "curate", Icon: ShieldCheck },
+    { href: "/transparansi", key: "log", Icon: ScrollText },
+    { href: "/admin/konten", key: "site", Icon: LayoutTemplate },
+  ] },
   { key: "info", items: [
     { href: "/profil", key: "profile", Icon: UserRound },
     { href: "/pengaturan", key: "settings", Icon: Settings },
@@ -84,7 +92,7 @@ export default function SideNav() {
           <small>{t(`nav.g.${g.key}`)}</small>
           {g.items.map(it => <Link prefetch={false} key={it.href} href={it.href} aria-current={on(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>
             <it.Icon aria-hidden="true" size={19}/><span>{t(`nav.${it.key}`)}</span>
-            {it.badge && <em data-kind={it.badge}>{it.badge === "new" ? t("nav.new") : "!"}</em>}
+            {it.badge && <em data-kind={it.badge}>{it.badge === "new" ? t("nav.new") : it.badge === "demo" ? "demo" : "!"}</em>}
           </Link>)}
         </div>)}
       </div>

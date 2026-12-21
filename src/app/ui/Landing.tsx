@@ -18,7 +18,6 @@ import Home from "../atlas/Home";
 const regions = ["Kalimantan Tengah", "DKI Jakarta", "Jawa Barat"] as const;
 const animals = ["harimau", "orangutan", "cendrawasih", "badak", "komodo"] as const;
 const flowIcons = [Search, Gavel, HandHeart];
-const repo = "https://github.com/Wirafada/ankara";
 
 function Count({ value }: { value: number }) {
   const locale = useLocale();
@@ -188,13 +187,6 @@ export default function Landing() {
         </div>
       </div>
 
-      <footer className={css.foot}>
-        <span>{l.footer} <span className="aksara" lang="jv" aria-hidden="true">· {ANKARA_AKSARA}</span></span>
-        <span>
-          <a href={repo} target="_blank" rel="noopener noreferrer">{l.code} ↗</a>
-          <a href={repo + "/blob/main/docs/validasi/METODE.md"} target="_blank" rel="noopener noreferrer">{l.method} ↗</a>
-        </span>
-      </footer>
     </main>
   );
 }
