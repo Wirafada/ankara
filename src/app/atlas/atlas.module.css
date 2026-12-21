@@ -116,7 +116,8 @@
 /* ── Halaman bidang, profil daerah, profil satwa ── */
 .hero{border-radius:26px;overflow:hidden;position:relative;color:#fff;padding:clamp(22px,4vw,44px);min-height:250px;display:flex;flex-direction:column;justify-content:end;gap:10px}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero>*:not(svg){position:relative}
+.hero>*:not(svg){position:relative;z-index:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 60%,transparent);pointer-events:none}
 .hero h1,.hero h2{color:#fff}
 .hero p{max-width:60ch;opacity:.92}
 .heroStats{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
