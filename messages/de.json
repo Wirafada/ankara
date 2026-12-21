@@ -646,5 +646,27 @@
     "liked": "Gefällt mir",
     "endGuest": "Gastsitzung beenden",
     "loading": "Wird geladen…"
+  },
+  "auth": {
+    "show": "Passwort anzeigen",
+    "hide": "Passwort verbergen",
+    "forgot": "Passwort vergessen?",
+    "forgotTitle": "Passwort vergessen",
+    "forgotLead": "Gib die E-Mail deines Kontos ein. Wir senden dir einen Link, um ein neues Passwort festzulegen.",
+    "forgotSend": "Link zum Zurücksetzen senden",
+    "forgotSent": "Falls diese E-Mail registriert ist, wurde ein Link gesendet. Prüfe Posteingang und Spamordner und öffne den Link auf diesem Gerät.",
+    "tooMany": "Zu viele Anfragen. Warte ein paar Minuten und versuche es erneut.",
+    "backLogin": "Zurück zur Anmeldung",
+    "resetTitle": "Neues Passwort festlegen",
+    "resetLead": "Wähle ein neues Passwort für dein Konto. Nutze eines, das du nirgendwo sonst verwendest.",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Neues Passwort wiederholen",
+    "mismatch": "Die Passwörter stimmen nicht überein.",
+    "resetSave": "Passwort speichern",
+    "resetDone": "Passwort aktualisiert. Weiter zu deinem Profil…",
+    "resetInvalid": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "resetFailed": "Passwort konnte nicht gespeichert werden. Bitte erneut versuchen.",
+    "samePassword": "Das neue Passwort muss sich vom alten unterscheiden.",
+    "change": "Passwort ändern"
   }
 }

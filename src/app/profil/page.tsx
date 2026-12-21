@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { BookOpen, Camera, Heart, MapPin, MessageCircleQuestion, PenLine, Search, Settings, Trash2, X } from "lucide-react";
+import { BookOpen, Camera, KeyRound, Heart, MapPin, MessageCircleQuestion, PenLine, Search, Settings, Trash2, X } from "lucide-react";
 import Space from "../guest/Space";
 import { endSession, update, useGuest } from "../guest/session";
 import { dateLocale, useLocale, useMessages } from "../ui/locale";
@@ -156,7 +156,10 @@ export default function Profile() {
           </form>
           <div className={pf.actions}>
             <Link href="/pengaturan" className={pf.pill}><Settings size={16} aria-hidden="true"/>{me.settings}</Link>
-            {user ? <button type="button" className={pf.pill} onClick={() => void accounts()?.auth.signOut()}>{me.signOut}</button>
+            {user ? <>
+              <Link href="/auth/reset" className={pf.pill}><KeyRound size={16} aria-hidden="true"/>{m.auth.change}</Link>
+              <button type="button" className={pf.pill} onClick={() => void accounts()?.auth.signOut()}>{me.signOut}</button>
+            </>
               : accountsEnabled && <>
                 <Link href="/auth/login" className={`${pf.pill} ${pf.primary}`}>{me.signIn}</Link>
                 <Link href="/auth/signup" className={pf.pill}>{me.signUp}</Link>

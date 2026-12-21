@@ -678,5 +678,27 @@
     "liked": "Disukai",
     "endGuest": "Akhiri sesi tamu",
     "loading": "Memuat…"
+  },
+  "auth": {
+    "show": "Tampilkan kata sandi",
+    "hide": "Sembunyikan kata sandi",
+    "forgot": "Lupa kata sandi?",
+    "forgotTitle": "Lupa kata sandi",
+    "forgotLead": "Masukkan email akunmu. Kami kirim tautan untuk membuat kata sandi baru.",
+    "forgotSend": "Kirim tautan atur ulang",
+    "forgotSent": "Kalau email itu terdaftar, tautan atur ulang sudah dikirim. Cek kotak masuk dan folder spam, lalu buka tautannya di perangkat ini.",
+    "tooMany": "Terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi.",
+    "backLogin": "Kembali ke halaman masuk",
+    "resetTitle": "Buat kata sandi baru",
+    "resetLead": "Pilih kata sandi baru untuk akunmu. Gunakan yang belum pernah dipakai di layanan lain.",
+    "newPassword": "Kata sandi baru",
+    "confirmPassword": "Ulangi kata sandi baru",
+    "mismatch": "Kedua kata sandi belum sama.",
+    "resetSave": "Simpan kata sandi",
+    "resetDone": "Kata sandi diperbarui. Mengalihkan ke profil…",
+    "resetInvalid": "Tautan atur ulang tidak berlaku atau sudah kedaluwarsa. Minta tautan baru.",
+    "resetFailed": "Kata sandi gagal disimpan. Coba lagi.",
+    "samePassword": "Kata sandi baru harus berbeda dari yang lama.",
+    "change": "Ganti kata sandi"
   }
 }
