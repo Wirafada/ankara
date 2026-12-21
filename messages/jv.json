@@ -646,5 +646,27 @@
     "liked": "Dipunremeni",
     "endGuest": "Pungkasi sési tamu",
     "loading": "Ngewrat…"
+  },
+  "auth": {
+    "show": "Tampilaken tembung sandi",
+    "hide": "Dhelikaken tembung sandi",
+    "forgot": "Kesupèn tembung sandi?",
+    "forgotTitle": "Kesupèn tembung sandi",
+    "forgotLead": "Lebetaken email akun panjenengan. Kula kintunaken pranala kangge damel tembung sandi énggal.",
+    "forgotSend": "Kintun pranala",
+    "forgotSent": "Menawi email punika kadhaptar, pranala sampun dipunkintunaken. Priksa kothak mlebet lan folder spam, lajeng bikak pranalanipun ing piranti punika.",
+    "tooMany": "Panyuwunan kakathahen. Entosi sawetawis menit lajeng cobi malih.",
+    "backLogin": "Wangsul dhateng kaca mlebet",
+    "resetTitle": "Damel tembung sandi énggal",
+    "resetLead": "Pilih tembung sandi énggal kangge akun panjenengan. Ginakaken ingkang dèrèng nate dipunginakaken ing papan sanès.",
+    "newPassword": "Tembung sandi énggal",
+    "confirmPassword": "Ambali tembung sandi énggal",
+    "mismatch": "Tembung sandi kalih punika dèrèng sami.",
+    "resetSave": "Simpen tembung sandi",
+    "resetDone": "Tembung sandi sampun dipunénggalaken. Tumuju dhateng profil…",
+    "resetInvalid": "Pranala punika boten lumampah utawi sampun kedaluwarsa. Suwun pranala énggal.",
+    "resetFailed": "Tembung sandi gagal kasimpen. Cobi malih.",
+    "samePassword": "Tembung sandi énggal kedah béda kaliyan ingkang lami.",
+    "change": "Gantos tembung sandi"
   }
 }

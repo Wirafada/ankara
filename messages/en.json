@@ -654,5 +654,27 @@
     "liked": "Liked",
     "endGuest": "End guest session",
     "loading": "Loading…"
+  },
+  "auth": {
+    "show": "Show password",
+    "hide": "Hide password",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Forgot password",
+    "forgotLead": "Enter your account email. We'll send a link to set a new password.",
+    "forgotSend": "Send reset link",
+    "forgotSent": "If that email is registered, a reset link has been sent. Check your inbox and spam folder, then open the link on this device.",
+    "tooMany": "Too many requests. Wait a few minutes and try again.",
+    "backLogin": "Back to sign in",
+    "resetTitle": "Set a new password",
+    "resetLead": "Choose a new password for your account. Use one you haven't used elsewhere.",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat new password",
+    "mismatch": "The passwords don't match.",
+    "resetSave": "Save password",
+    "resetDone": "Password updated. Taking you to your profile…",
+    "resetInvalid": "This reset link is invalid or has expired. Request a new one.",
+    "resetFailed": "Couldn't save the password. Please try again.",
+    "samePassword": "The new password must differ from the old one.",
+    "change": "Change password"
   }
 }

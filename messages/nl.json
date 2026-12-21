@@ -646,5 +646,27 @@
     "liked": "Leuk gevonden",
     "endGuest": "Gastsessie beëindigen",
     "loading": "Laden…"
+  },
+  "auth": {
+    "show": "Wachtwoord tonen",
+    "hide": "Wachtwoord verbergen",
+    "forgot": "Wachtwoord vergeten?",
+    "forgotTitle": "Wachtwoord vergeten",
+    "forgotLead": "Vul het e-mailadres van je account in. We sturen een link om een nieuw wachtwoord in te stellen.",
+    "forgotSend": "Herstellink versturen",
+    "forgotSent": "Als dit e-mailadres geregistreerd is, is er een herstellink verstuurd. Kijk in je inbox en spammap en open de link op dit apparaat.",
+    "tooMany": "Te veel verzoeken. Wacht een paar minuten en probeer het opnieuw.",
+    "backLogin": "Terug naar inloggen",
+    "resetTitle": "Nieuw wachtwoord instellen",
+    "resetLead": "Kies een nieuw wachtwoord voor je account. Gebruik er een die je nergens anders gebruikt.",
+    "newPassword": "Nieuw wachtwoord",
+    "confirmPassword": "Herhaal nieuw wachtwoord",
+    "mismatch": "De wachtwoorden komen niet overeen.",
+    "resetSave": "Wachtwoord opslaan",
+    "resetDone": "Wachtwoord bijgewerkt. Je gaat naar je profiel…",
+    "resetInvalid": "Deze herstellink is ongeldig of verlopen. Vraag een nieuwe aan.",
+    "resetFailed": "Wachtwoord opslaan mislukt. Probeer het opnieuw.",
+    "samePassword": "Het nieuwe wachtwoord moet anders zijn dan het oude.",
+    "change": "Wachtwoord wijzigen"
   }
 }
