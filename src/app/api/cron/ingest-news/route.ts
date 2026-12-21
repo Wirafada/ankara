@@ -4,7 +4,6 @@ import { verifyCronAuth } from '@/lib/server/cron-auth';
 import Parser from 'rss-parser';
 
 export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
 
 const parser = new Parser({
   timeout: 10000,

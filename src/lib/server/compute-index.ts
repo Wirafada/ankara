@@ -219,6 +219,11 @@ export async function computeAndSaveIndex(
         weights: result.weights,
         coverage: result.coverage,
         computed_at: new Date().toISOString(),
+        metadata: {
+          formula_version: 'v1.0.0',
+          computed_by: 'cron-job',
+          timestamp: new Date().toISOString(),
+        },
       }, {
         onConflict: 'region_id,aspect',
       });
@@ -294,6 +299,12 @@ export async function computeTotalIndexForRegion(
       components: {},
       weights: Object.fromEntries(weightMap),
       computed_at: new Date().toISOString(),
+      metadata: {
+        formula_version: 'v1.0.0',
+        computed_by: 'cron-job',
+        timestamp: new Date().toISOString(),
+        aspects_count: aspectsWithData,
+      },
     }, {
       onConflict: 'region_id,aspect',
     });

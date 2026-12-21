@@ -4,7 +4,6 @@ import { verifyCronAuth } from '@/lib/server/cron-auth';
 import { subDays } from 'date-fns';
 
 export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
 
 interface HotspotData {
   latitude: number;

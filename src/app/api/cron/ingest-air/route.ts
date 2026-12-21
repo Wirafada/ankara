@@ -3,7 +3,6 @@ import { supabaseServer } from '@/lib/server/supabase';
 import { verifyCronAuth } from '@/lib/server/cron-auth';
 
 export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
 
 interface OpenAQMeasurement {
   parameter: string;

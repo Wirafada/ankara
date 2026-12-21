@@ -4,7 +4,6 @@ import { verifyCronAuth } from '@/lib/server/cron-auth';
 import { computeAndSaveIndex, computeTotalIndexForRegion } from '@/lib/server/compute-index';
 
 export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
 
 type Aspect = 'udara' | 'hutan_gambut' | 'air_laut' | 'satwa' | 'sosial' | 'ekonomi';

@@ -161,15 +161,18 @@ CREATE INDEX idx_entry_sources_source ON entry_sources(source_id);
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   display_name TEXT,
-  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'contributor', 'moderator', 'admin')),
+  role TEXT NOT NULL DEFAULT 'pembaca' CHECK (role IN ('tamu', 'pembaca', 'editor', 'moderator', 'pemeriksa', 'admin')),
   locale TEXT DEFAULT 'id',
   prefs JSONB DEFAULT '{}',
   followed_regions TEXT[] DEFAULT '{}',
+  contribution_score INTEGER DEFAULT 0,
+  badges TEXT[] DEFAULT '{}',
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 CREATE INDEX idx_profiles_role ON profiles(role);
+CREATE INDEX idx_profiles_contribution_score ON profiles(contribution_score DESC);
 
 CREATE TABLE approvals (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -285,6 +288,25 @@ CREATE TABLE reports (
 CREATE INDEX idx_reports_status ON reports(status);
 CREATE INDEX idx_reports_run ON reports(run_id);
 
+CREATE OR REPLACE FUNCTION update_contribution_score()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.status = 'approved' AND (OLD.status IS NULL OR OLD.status != 'approved') THEN
+    UPDATE profiles
+    SET contribution_score = contribution_score + 20
+    WHERE id = (
+      SELECT started_by FROM agent_runs WHERE id = NEW.run_id
+    ) AND EXISTS (SELECT 1 FROM agent_runs WHERE id = NEW.run_id AND started_by IS NOT NULL);
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_contribution_score
+  AFTER UPDATE OF status ON entries
+  FOR EACH ROW
+  EXECUTE FUNCTION update_contribution_score();
+
 ALTER TABLE regions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE indicators ENABLE ROW LEVEL SECURITY;
@@ -331,19 +353,19 @@ CREATE POLICY "Users can create citizen reports" ON citizen_reports FOR INSERT W
 CREATE POLICY "Users can read own citizen reports" ON citizen_reports FOR SELECT USING (auth.uid() = user_id);
 
 CREATE POLICY "Contributors can read all entries" ON entries FOR SELECT USING (
-  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('contributor', 'moderator', 'admin'))
+  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('editor', 'moderator', 'pemeriksa', 'admin'))
 );
 
 CREATE POLICY "Contributors can read agent runs" ON agent_runs FOR SELECT USING (
-  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('contributor', 'moderator', 'admin'))
+  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('editor', 'moderator', 'pemeriksa', 'admin'))
 );
 
 CREATE POLICY "Contributors can read agent steps" ON agent_steps FOR SELECT USING (
-  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('contributor', 'moderator', 'admin'))
+  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('editor', 'moderator', 'pemeriksa', 'admin'))
 );
 
 CREATE POLICY "Moderators can read approvals" ON approvals FOR SELECT USING (
-  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('moderator', 'admin'))
+  EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role IN ('moderator', 'pemeriksa', 'admin'))
 );
 
 CREATE POLICY "Moderators can decide approvals" ON approvals FOR UPDATE USING (
@@ -379,7 +401,7 @@ CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
   INSERT INTO public.profiles (id, display_name, role)
-  VALUES (NEW.id, NEW.email, 'user');
+  VALUES (NEW.id, NEW.email, 'pembaca');
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
