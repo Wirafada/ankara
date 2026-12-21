@@ -1,0 +1,44 @@
+/* Preferensi tampilan ANKARA (dipasang di <html> oleh src/app/ui/prefs.ts). */
+
+/* Gaya huruf */
+html[data-font="nusantara"]{--font-judul:'Cinzel',Georgia,serif;--font-isi:'Montserrat',system-ui,sans-serif}
+html[data-font="modern"]{--font-judul:'Plus Jakarta Sans',system-ui,sans-serif;--font-isi:'Plus Jakarta Sans',system-ui,sans-serif}
+html[data-font="terbaca"]{--font-judul:'Atkinson Hyperlegible',system-ui,sans-serif;--font-isi:'Atkinson Hyperlegible',system-ui,sans-serif}
+html[data-font="mesin"]{--font-judul:'Special Elite','Courier Prime',monospace;--font-isi:'Courier Prime','Courier New',monospace}
+body h1,body h2{font-family:var(--font-judul)}
+body :where(h3,h4,p,li,dd,dt,label,input,select,textarea,button,a,span,small,td,th){font-family:inherit}
+
+/* Bahasa dengan aksara sendiri: pakai huruf sistem yang sesuai */
+html[lang="ja"]{--font-isi:system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;--font-judul:var(--font-isi)}
+html[lang="ko"]{--font-isi:system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--font-judul:var(--font-isi)}
+html[lang="zh"]{--font-isi:system-ui,'PingFang SC','Noto Sans SC',sans-serif;--font-judul:var(--font-isi)}
+html[lang="ar"]{--font-isi:system-ui,'Noto Naskh Arabic','Geeza Pro',sans-serif;--font-judul:var(--font-isi)}
+
+/* Aksara Jawa penuh */
+html[data-script="aksara"]{--font-isi:'Noto Sans Javanese',system-ui,sans-serif;--font-judul:'Noto Sans Javanese',serif}
+html[data-script="aksara"] body{line-height:1.75}
+.aksara{font-family:'Noto Sans Javanese',serif;line-height:1.6}
+
+/* Dwi-aksara: judul Latin + aksara Jawa di bawahnya (lihat ui/DualScript.tsx) */
+html[data-dual] main :is(h1,h2)[data-aksara]::after{content:attr(data-aksara);content:attr(data-aksara) / "";display:block;font-family:'Noto Sans Javanese',serif;font-size:.42em;font-weight:400;letter-spacing:0;line-height:1.6;color:var(--muted);margin-top:.15em;text-transform:none}
+
+/* Ukuran teks (seluruh antarmuka ikut membesar) */
+html[data-size="0"] main>:not(header):not(nav):not(a){zoom:.9}
+html[data-size="2"] main>:not(header):not(nav):not(a){zoom:1.12}
+html[data-size="3"] main>:not(header):not(nav):not(a){zoom:1.25}
+
+/* Kontras tinggi */
+html[data-contrast="tinggi"]{--muted:var(--ink);--line:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+html[data-contrast="tinggi"] :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Kurangi animasi */
+html[data-motion="kurang"] *,html[data-motion="kurang"] *::before,html[data-motion="kurang"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+html[data-motion="kurang"] [data-reveal]{opacity:1!important;transform:none!important}
+
+/* Latar motif (halus, di belakang konten) */
+html[data-motif="batik"] :is(body,main){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 48L48 0M-12 12L12-12M36 60L60 36' stroke='%23888' stroke-opacity='.09' stroke-width='6' fill='none'/%3E%3Cpath d='M10 48c6-10 18-10 24-20s18-10 24-20' stroke='%23888' stroke-opacity='.08' stroke-width='2' fill='none'/%3E%3C/svg%3E")!important;background-attachment:fixed!important}
+html[data-motif="kawung"] :is(body,main){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23888' stroke-opacity='.11' stroke-width='1.4'%3E%3Cellipse cx='22' cy='11' rx='6' ry='10'/%3E%3Cellipse cx='22' cy='33' rx='6' ry='10'/%3E%3Cellipse cx='11' cy='22' rx='10' ry='6'/%3E%3Cellipse cx='33' cy='22' rx='10' ry='6'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='1.6' fill='%23888' fill-opacity='.2'/%3E%3C/svg%3E")!important;background-attachment:fixed!important}
+html[data-motif="langit"] :is(body,main){background-image:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--aksen) 30%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--aksen) 18%,transparent),transparent 70%)!important;background-attachment:fixed!important}
+
+/* Arah kanan-ke-kiri untuk bahasa Arab */
+html[dir="rtl"] body{text-align:start}

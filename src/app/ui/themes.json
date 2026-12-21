@@ -1,0 +1,21 @@
+{
+  "_catatan": "Sumber 12 tema. Jalankan: node scripts/themes-css.mjs untuk membuat public/aset/tema/themes.css. Urutan kolom: bg, surface, surface2, ink, muted, line.",
+  "themes": [
+    {"id":"laut","aksen":"#A9CBEB","terang":["#F6F4EF","#FFFFFF","#F1EEE7","#1B1E24","#5B6070","#DDD8CC"],"gelap":["#0F141C","#161D28","#1E2633","#ECEEF2","#A3AAB8","#2A3344"]},
+    {"id":"pandan","aksen":"#A8D8B9","terang":["#F3F6F0","#FFFFFF","#E9EFE5","#18211B","#56645A","#D3DDCF"],"gelap":["#0D1611","#142019","#1B2A21","#E8F0EA","#9FB2A5","#263A2E"]},
+    {"id":"kunyit","aksen":"#F3D27A","terang":["#FAF6EA","#FFFDF7","#F3ECD8","#221D12","#665D48","#E2D8BE"],"gelap":["#17130A","#201A0F","#2A2315","#F4EEDD","#B9AE92","#3A3120"]},
+    {"id":"anggrek","aksen":"#CDB8EB","terang":["#F6F3FA","#FFFFFF","#EEE8F5","#1F1A28","#615873","#DCD3E8"],"gelap":["#120F1A","#1A1625","#231E31","#EEEAF5","#ADA3C0","#332C45"]},
+    {"id":"jambu","aksen":"#F4B6C2","terang":["#FBF4F5","#FFFFFF","#F5E9EB","#261A1D","#6E5A5F","#EBD5DA"],"gelap":["#190F12","#23161A","#2E1E23","#F6EAED","#C0A6AD","#43303A"]},
+    {"id":"sogan","aksen":"#D9A86C","terang":["#F4EEE4","#FFFBF4","#EADFCD","#2A1E12","#6D5A44","#DCCAB0"],"gelap":["#17110B","#211810","#2C2116","#F2E8DA","#BBA68A","#3F3021"]},
+    {"id":"senja","aksen":"#F2A07B","terang":["#FCF3EE","#FFFFFF","#F7E4DA","#2A1813","#735950","#EED2C5"],"gelap":["#1A0F0C","#241612","#301D17","#F8E9E3","#C6A498","#48302A"]},
+    {"id":"rimba","aksen":"#7FC79B","terang":["#EEF3EE","#FAFDFA","#DFE9E0","#10201A","#4D6157","#C6D6CA"],"gelap":["#08130E","#0E1D16","#15281F","#E2F0E7","#93AF9F","#21392D"]},
+    {"id":"ampat","aksen":"#7DD3D0","terang":["#EEF7F7","#FFFFFF","#DDEFEF","#0F2224","#4B6668","#C3DFE0"],"gelap":["#061517","#0B1F22","#12292D","#DFF3F3","#8DB3B5","#1C3A3E"]},
+    {"id":"bromo","aksen":"#E58B6A","terang":["#F2F1EF","#FCFCFB","#E6E4E1","#1C1B1A","#5E5B57","#D2CFCA"],"gelap":["#121110","#1B1A19","#252321","#EEECE9","#AAA6A0","#36332F"]},
+    {"id":"toraja","aksen":"#E07A5F","terang":["#F8F1EC","#FFFCFA","#EFE1D8","#231512","#6A524B","#E0CBC0"],"gelap":["#150C0A","#1F1310","#2A1A16","#F4E6E0","#BE9D93","#3E2822"]},
+    {"id":"malam","aksen":"#E9C46A","terang":["#F1F2F8","#FFFFFF","#E4E6F2","#151831","#565B7A","#D0D3E6"],"gelap":["#0A0C1D","#111430","#181C3E","#E9EAF6","#A1A5C6","#272C55"]}
+  ],
+  "aksen": [
+    {"id":"laut","c":"#A9CBEB"},{"id":"pandan","c":"#A8D8B9"},{"id":"kunyit","c":"#F3D27A"},{"id":"anggrek","c":"#CDB8EB"},
+    {"id":"jambu","c":"#F4B6C2"},{"id":"senja","c":"#F2A07B"},{"id":"ampat","c":"#7DD3D0"},{"id":"toraja","c":"#E07A5F"}
+  ]
+}

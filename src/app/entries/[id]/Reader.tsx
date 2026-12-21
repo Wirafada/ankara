@@ -3,6 +3,8 @@ import Link from "next/link";
 import {useEffect} from "react";
 import {slugs,record,update,useGuest,type Slug} from "../../guest/session";
 import {useMessages} from "../../ui/locale";
+import {track} from "../../ui/history";
+import LikeButton from "../../ui/LikeButton";
 import Space from "../../guest/Space";
 import air from "../../../../docs/validasi/iku.json";
 import panel from "../../../../docs/validasi/panel.json";
@@ -14,6 +16,7 @@ export default function Reader({slug}:{slug:Slug}) {
   const index=slugs.indexOf(slug), n=g.notes[index];
   const saved=state.saved.includes(slug);
   useEffect(()=>{ if(ready) record("read",{article:slug}); },[ready,slug]);
+  useEffect(()=>{ void track("view",{ref:"entry:"+slug,title:n.title,url:"/entries/"+slug,meta:{type:"entry",place:n.place}}); },[slug,n.title,n.place]);
   return <Space>
     <Link href="/entries">← {g.back}</Link>
     <article>
@@ -25,6 +28,7 @@ export default function Reader({slug}:{slug:Slug}) {
         <button aria-pressed={saved} onClick={()=>update({
           saved:saved ? state.saved.filter(x=>x!==slug) : [...state.saved,slug]
         },{kind:saved?"unbookmark":"bookmark",article:slug})}>{saved?g.unsave:g.save}</button>
+        <LikeButton entry={{ref:"entry:"+slug,title:n.title,url:"/entries/"+slug,meta:{type:"entry"}}}/>
       </footer>
     </article>
   </Space>;

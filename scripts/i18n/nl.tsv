@@ -1,0 +1,554 @@
+1	Dashboard
+2	Nieuws & data
+3	Vraag ANKARA
+4	Oplossingen & leren
+5	Actie & doneren
+6	ANKARA-index
+7	Waarschuwing
+8	Geverifieerd
+9	Verantwoord
+10	Moet worden geverifieerd
+11	Niet geloofwaardig
+12	Je goedkeuring is nodig om door te gaan
+13	Goedkeuren
+14	Afwijzen
+15	Regio's verkennen
+16	Historische data · 2020–2024
+17	Vergelijk verbrande oppervlakte, waterkwaliteit en bevolking in drie provincies.
+18	Kies een regio
+19	Thema
+20	Systeem
+21	Licht
+22	Donker
+23	Verbrande oppervlakte
+24	Waterkwaliteitsindex
+25	Bevolking volgens volkstelling
+26	mensen
+27	punten
+28	ha
+29	3 van 4 indicatoren beschikbaar
+30	Het aantal dieren dat bij één gebeurtenis is vrijgelaten, zegt niets over de wilde populatie. Er is geen gecombineerde score berekend.
+31	Gegevensbron
+32	Verloop van de indicator
+33	Jaar
+34	Een streepje betekent dat de data niet beschikbaar is. Nulwaarden worden wel getoond.
+35	De grenzen van de 38 provincies zijn vereenvoudigd weergegeven. Kleine eilanden zijn mogelijk niet zichtbaar.
+36	Verbrande oppervlakte 2024
+37	vergeleken met 2023
+38	vergeleken met de mediaan 2020–2022
+39	Er is onvoldoende data over verbrande oppervlakte om beide perioden te vergelijken.
+40	Methode en grenzen van interpretatie
+41	Het vergelijkingsjaar kan de conclusie veranderen. Deze periode is te kort om conclusies te trekken over beleidseffecten of herstel op lange termijn.
+42	CSV-reeks downloaden
+44	Luchtkwaliteitsindex
+45	38 provincies · jaarlijkse luchtindex (IKU)
+46	Te vergelijken provincie
+47	Het hoofdpaneel toont nog steeds {initial}. De tabel hieronder vergelijkt {selected} met het landelijke cijfer.
+48	Landelijk
+49	Verschil (punten)
+50	Het verschil is de provinciale index min de landelijke index in hetzelfde jaar. Landelijke cijfers volgen de officiële publicatie.
+51	De jaarindex verschilt van de dagelijkse luchtindex en de PM2,5-concentratie. Een streepje betekent dat de data niet beschikbaar is. Grenswijzigingen kunnen vergelijkingen tussen jaren beïnvloeden.
+52	CSV voor alle provincies downloaden
+54	Provincie
+55	Bron
+56	Vrijlating
+57	dieren
+58	Open JSON-data
+59	100 nieuwsberichten downloaden (CSV)
+60	Nieuwslabels zijn voorlopig en moeten nog door mensen worden gecontroleerd.
+62	Kaart van Indonesië met de gekozen provincie
+64	Terug naar het paneel
+65	Milieuarchief
+66	Zoek op één indicator, één provincie en één jaar. Elk resultaat linkt naar de oorspronkelijke bron.
+67	Vraag of trefwoord
+68	Bijvoorbeeld: IKU Jakarta 2024
+69	Bewijs zoeken
+70	Voorbeeldzoekopdrachten
+75	Typ voor een cumulatief rapport Dana Jakarta, Dana Jawa Barat of Dana Kalimantan Tengah.
+76	Gebruik één indicator en één regio. Probeer IKU, IKA, karhutla, penduduk of pelepasliaran. Dit archief bevat geen actuele situatie of schattingen van wilde populaties.
+77	Geen overeenkomende gegevens. Data die nog niet beschikbaar is, telt niet als nul.
+78	{count} gegevens gevonden
+79	Lokale zoekopdracht in {count} gegevens met bron. Ongecontroleerd nieuws wordt niet getoond. Fondsrapporten komen uit goedgekeurde gegevens.
+80	Bron openen
+81	Dit getal betreft alleen één vrijlating. De wilde populatie kan er niet uit worden afgeleid.
+82	De jaarindex toont niet de luchtkwaliteit van vandaag.
+83	Een provinciale waterindex toont niet de toestand van elke rivier.
+84	Verbrande hectares houden geen rekening met de landoppervlakte van elke regio.
+85	Bevolkingscijfers komen uit de volkstelling van 2020.
+86	Periode en regio
+87	Wissen
+88	Gast
+89	Gastprofiel
+90	Lezen
+91	Geschiedenis
+92	Schrijfkamer
+93	Paneel
+94	Pseudoniem
+95	Geen account. Instellingen, leeslijst en opgeslagen concepten staan in de sessie van dit tabblad. Anderen die dit tabblad openen, kunnen ze zien. De browser kan de sessie herstellen. Beëindig de sessie voordat je een apparaat deelt.
+96	Activiteit vastleggen
+97	Geschiedenis uit
+98	Geschiedenis aan
+99	Maximaal de 100 meest recente activiteiten. Vragen, conceptinhoud en afbeeldingen worden niet vastgelegd. Pauzeren verwijdert eerdere geschiedenis niet.
+100	Alle activiteit
+101	Leesgeschiedenis
+102	Opgeslagen
+103	Geschiedenis wissen
+104	Sessie beëindigen
+105	Alle geschiedenis in dit tabblad wissen? Je leeslijst en concepten blijven bewaard.
+106	Profiel, thema, geschiedenis, leeslijst en concepten uit deze sessie verwijderen?
+107	Verwijderen
+108	Hier is nog geen activiteit.
+109	Opslag van het tabblad is niet beschikbaar of vol. De laatste wijziging is niet opgeslagen. Download je concept voordat je het tabblad sluit.
+110	Een tekst geopend
+111	Een regio gekozen
+112	Luchtkwaliteit vergeleken
+113	Gezocht in Vraag ANKARA
+114	Een tekst opgeslagen
+115	Een bladwijzer verwijderd
+116	Een concept opgeslagen
+117	Een concept verwijderd
+118	Een download aangevraagd
+119	Een bron geopend
+120	Een partnercampagne geopend
+121	Een campagne geopend
+122	Tekst opslaan
+123	Bladwijzer verwijderen
+124	Lezen
+125	Alle teksten
+126	Drie notities uit milieudata. Open een tekst om de cijfers, de grenzen van interpretatie en de bronnen te zien.
+127	Als de verbrande oppervlakte daalt, waarmee wordt dat vergeleken?
+129	De verbrande oppervlakte daalde van 165.896,44 hectare in 2023 naar 11.459,89 hectare in 2024. Met 2023 als basis is dat een daling van 93,09%.
+130	De mediaan van 2020–2022 was slechts 3.653 hectare. De in 2024 verbrande oppervlakte is nog altijd meer dan drie keer die mediaan. Vijf jaar waarneming is te weinig om tot blijvend herstel te concluderen.
+132	De luchtkwaliteitskloof van Jakarta lezen
+134	In 2024 bereikte de luchtkwaliteitsindex van Jakarta 72,59. Het landelijke cijfer was dat jaar 90,10, dus Jakarta lag 17,51 punten lager.
+135	Een jaarcijfer vat een hele periode samen. Om de blootstelling op een bepaalde dag te begrijpen, zijn waarnemingen op de juiste tijd en plaats nodig.
+137	Wat zegt een waterkwaliteitscijfer ons?
+139	De waterkwaliteitsindex van West-Java was 46,87 in 2023 en 46,86 in 2024, een verandering van slechts 0,01 punt.
+140	Een provinciaal cijfer kan verschillen tussen rivieren verbergen. Om één traject van de Citarum te beoordelen, is data van de juiste meetpunten en -tijden nodig.
+142	Milieulectuur
+143	Soort werk
+144	Artikel
+145	Opinie
+146	Gedicht
+147	Kort verhaal
+148	Literair essay
+149	Titel
+150	Tekst
+151	Omslagafbeelding (JPEG, PNG of WebP, max. 5 MB)
+152	Beschrijving van de afbeelding
+153	Fotocredit of bron
+154	Afbeelding verwijderen
+155	De afbeelding kon niet worden verwerkt. Gebruik JPEG, PNG of WebP tot 5 MB en 16 megapixel.
+156	Eén concept per tabblad. Sla op voordat je van pagina wisselt. Afbeeldingen worden op je apparaat verkleind. Concepten worden niet naar een server gestuurd of gepubliceerd.
+157	Voorbeeld
+158	Bewerken
+159	Concept opslaan
+160	Concept opgeslagen in de sessie van dit tabblad.
+161	Concept verwijderen
+162	Het concept en de omslag verwijderen?
+163	Concept als JSON downloaden
+164	Anoniem
+165	Niet-opgeslagen wijzigingen
+166	Gastsessie openen
+167	Activiteit filteren
+168	Thema kiezen
+169	Sessie laden…
+170	Donaties & transparantie
+171	Gastmenu
+172	Pseudoniem wissen
+173	Bladwijzers en concepten worden los van de geschiedenis bewaard.
+174	Verder lezen
+175	Bestand
+176	Inloggen voor medewerkers
+177	Transparantie van fondsen
+178	Milieuactie
+179	Betaling openen bij partner
+180	Campagne nog niet gekoppeld. Betalen is niet mogelijk.
+181	Vroege schets, niet officieel uitgebracht. Betalingen zijn inactief. Op links klikken verhoogt het saldo niet. Cijfers hier omvatten alleen gecontroleerde partnergegevens.
+182	Inkomsten
+183	Uitgaven
+184	Geregistreerd saldo
+185	Inkomsten van partners
+186	Herstel van leefgebied
+187	Watermonitoring
+188	Educatie
+189	Logistiek
+190	Regio van de activiteit
+191	Fondsdata is niet gekoppeld. Er kunnen geen cijfers worden getoond.
+192	Nog geen goedgekeurde gegevens.
+193	Regiodata bekijken
+194	Beoordelingsruimte
+195	Terug naar transparantie
+196	Gegeven indienen
+197	Fotobewijs JPEG of MP4-video (max. 3 MB)
+198	Origineel bewijs is alleen zichtbaar voor medewerkers. Vervaag gezichten, privélocaties, rekeningnummers en identiteiten vóór het uploaden. Voeg geen donorgegevens toe.
+199	Bedrag in rupiah
+200	Categorie
+201	Datum van de activiteit
+202	Unieke partnerreferentie (privé)
+203	Openbare beschrijving van hoe fondsen zijn gebruikt of ontvangen
+204	Goedkeuren en publiceren
+205	Afwijzen
+206	Ik heb het bewijs bekeken, het bedrag gecontroleerd en de privacy van de openbare beschrijving nagegaan.
+207	Reden van het besluit (privé)
+208	Wacht op beoordeling
+209	Gegeven bijgewerkt.
+210	Verzoek mislukt. Controleer toegang, bewijsformaat, referentie, saldo en status van het gegeven.
+211	Origineel bewijs bekijken
+212	Bewijs gecontroleerd
+213	Link naar gegeven
+214	Inloggen voor medewerkers
+215	E-mail medewerker
+216	Wachtwoord
+217	Uitloggen
+218	Alleen voor aangewezen beheerders en beoordelaars. Toegang vereist Supabase-configuratie.
+219	Beoordelingssuggesties van Gemini
+220	Vergelijk het bewijs met de inkomstenreferentie van de partner.
+221	Vergelijk de kostenverdeling met de documentatie van de activiteit.
+222	Controleer of regio, datum en soort activiteit overeenkomen.
+223	Laden…
+224	Toegang voor medewerkers is niet beschikbaar in deze sessie.
+225	Rapport over fondsgebruik
+226	Bewijs van inkomsten of uitgaven
+227	Goedgekeurd
+228	Fondsdata JSON
+229	Handmatige beoordeling
+230	Foto
+231	Video
+232	ID van gegeven
+233	Beoordelaar
+234	Beheerder
+235	Lokale simulatie
+236	Resterend fonds berekenen
+237	Probeer voorbeeldbedragen zonder transactie. Simulatieresultaten worden niet in het rapport opgeslagen.
+238	Uitgaven overschrijden het voorbeeldfonds.
+239	Origineel bewijs is privé. Links tonen alleen goedgekeurde samenvattingen.
+240	Goedgekeurde gegevens
+241	Milieufondsen
+242	Gesimuleerd saldo
+243	Open geen onbetrouwbare bijlagen. Controleer op een afgeschermd beoordelingsapparaat.
+244	Fondsoverzicht lezen
+245	Gegevens beoordeeld
+246	Voorbeeldinkomsten
+247	Voorbeelduitgaven
+248	Nog geen inzendingen.
+249	Betalen via partner
+250	AI kan controles voorstellen. Alleen een tweede beoordelaar kan een gegeven goedkeuren.
+251	Milieudata en bronnen
+252	{area} registreerde inkomsten van {income} en uitgaven van {cost}. Geregistreerd saldo {balance}.
+253	Fondstransparantie openen
+254	Fondsdata verandert de milieu-index niet.
+255	Privébewijs
+256	Gebruik 4–64 letters, cijfers, koppeltekens of liggende streepjes.
+257	Paneel voor medewerkers
+258	Betalingen nog niet actief
+259	Bestand gedownload voor beoordeling.
+260	Gebruik een geregistreerd medewerkersaccount. Log uit als je klaar bent.
+261	Controleer de simulatiebedragen.
+262	Probeer de demo over verbrande oppervlakte
+263	Milieucampagnes
+264	Opgeslagen in deze sessie
+265	Opslaan
+266	Verwijderen
+267	Delen
+268	Link gekopieerd
+269	ANKARA-voorbeeld
+270	Verhaal van de campagne
+271	Laatste updates
+272	Besteding van fondsen
+273	Fondsenwerver
+274	De fondsenwerver en de betaalbestemming zijn nog niet bevestigd.
+275	Campagne bekijken bij partner
+276	Mijn donaties
+277	Persoonlijke donatiegeschiedenis en gegevens wachten op transactiebevestiging van partners. De activiteit hieronder registreert alleen bezoeken aan campagnes.
+278	Bezoeken deze week · WIB
+279	ma
+280	di
+281	wo
+282	do
+283	vr
+284	za
+285	zo
+286	Zet geschiedenis aan in je profiel om bezoeken te zien.
+287	Nog geen opgeslagen campagnes.
+288	Kies een regio om het activiteitenplan te lezen en de fondsrapporten te bekijken.
+289	Illustratie · Activiteitenplan, nog geen bewijs van uitvoering.
+290	Regionale rapporten
+291	Gerelateerde tekst
+292	Regionale transactiedetails
+293	Actieve dagen
+294	Sessieopslag is niet beschikbaar.
+295	Veengebied beschermen tegen brand
+296	Hoe kunnen bewoners vroege tekenen van brand herkennen voordat de rook zich verspreidt?
+297	Dit voorstel richt zich op het samen met bewoners in kaart brengen van brandgevoelige plekken en het trainen in vroege melding. Veldnotities vermelden datum, globale locatie en activiteit. Het beschermde gebied kan pas na monitoring worden beoordeeld.
+300	De lucht in de stad lezen
+301	Op welke momenten verdient de lucht rond scholen meer aandacht?
+302	Dit voorstel nodigt schoolgemeenschappen uit om waarnemingstijden bij te houden en die te vergelijken met meetstations. Rapporten over apparatuur, methode en meetperiode zijn nodig voordat er conclusies over luchtkwaliteit worden getrokken.
+305	Water stroomopwaarts volgen
+306	Wat verandert er als water door woonwijken en plantages stroomt?
+307	Dit voorstel koppelt meetpunten stroomop- en stroomafwaarts. Bewoners kunnen de oevers documenteren, terwijl monstertests nodig zijn om de waterkwaliteit te beoordelen. Foto's alleen bewijzen niet dat het water veilig is.
+310	Home
+311	Datapaneel
+312	Lezen
+313	Vragen
+314	Vraag ANKARA
+315	Schrijfkamer
+316	Doneren
+317	Taal
+318	Thema
+319	Account
+320	Inloggen
+321	Profiel
+322	Hoofdnavigatie
+323	Navigatie onderaan
+324	Naar inhoud
+325	Gast
+326	Instellingen
+327	Gezondheidscijfers van de Archipel
+328	Check milieucijfers voordat je handelt.
+329	ANKARA verzamelt officiële data en milieunieuws, controleert de geloofwaardigheid samen met mensen en zet het om in actie waarvoor je verantwoording kunt afleggen.
+330	Verken de data
+331	Vraag ANKARA
+332	ANKARA-gunungan-embleem omringd door wilde dieren uit de archipel in wayangstijl
+333	gegevens met bron in het bewijsarchief
+334	provincies in de luchtkwaliteitsdata
+335	nieuwsberichten in de testset voor geloofwaardigheid
+336	geloofwaardigheidslabels, van A tot D
+337	Hoe het werkt
+338	Van bewering naar geregistreerde actie
+339	Controleren
+340	De agent zoekt bewijs in het archief en vergelijkt bronnen. Elk getal linkt naar het origineel.
+341	Probeer Vraag ANKARA
+343	Beslissen
+344	Mensen beoordelen het voorstel van de agent en kennen een label van A tot D toe. Niets komt zonder goedkeuring in de openbare index.
+345	Bekijk het curatiebureau
+347	Handelen
+348	Geverifieerde beweringen kunnen campagnes worden, donaties via partners en open fondsrapporten.
+349	Campagnes openen
+351	Uitgelicht
+352	Aanbevolen lectuur
+353	Alle teksten
+354	Bij jou in de buurt
+355	Kies een regio om te beginnen
+356	Bekijk verbrande oppervlakte, water- en luchtkwaliteit, en waar de data vandaan komt.
+357	Geloofwaardigheidslabels
+358	Vier labels, altijd met een reden
+359	Onderbouwd door officiële data of metingen die iedereen kan controleren.
+360	Duidelijke, consistente bronnen, maar nog geen primaire data.
+361	Bevat een bewering die nog niet met andere bronnen kan worden vergeleken.
+362	Spreekt de data tegen of is ontkracht door factcheckers.
+363	Check de cijfers met ANKARA
+364	Log in om je lectuur en geschiedenis in je account te bewaren, of ga verder als gast zonder registratie.
+365	Inloggen of registreren
+366	Verder als gast
+367	Tech League 2026 · Team Money Lovers
+368	Broncode
+369	Datamethode
+370	Account
+371	Inloggen bij ANKARA
+372	Account aanmaken
+373	Weergavenaam
+374	E-mail
+375	Wachtwoord
+376	Minstens 8 tekens.
+377	Inloggen
+378	Registreren
+379	Nog geen account? Registreer
+380	Al een account? Log in
+381	Verder als gast
+382	Bezig…
+383	E-mail of wachtwoord klopt niet.
+384	Registratie mislukt. Controleer je e-mail en wachtwoord en probeer het opnieuw.
+385	Account aangemaakt. Open de bevestigingsmail van ANKARA en log daarna in.
+386	Accounts zijn op deze server nog niet actief. Je kunt alle leesfuncties als gast gebruiken.
+387	Ik ga ermee akkoord dat mijn accountgegevens (weergavenaam en e-mail) worden opgeslagen zodat ik kan inloggen bij ANKARA.
+388	Ingelogd als
+389	Uitloggen
+390	Account
+391	Je gebruikt de gastmodus. Data blijft alleen in dit tabblad.
+392	Inloggen afronden…
+393	De inloglink is ongeldig of verlopen.
+394	Rol
+395	Lezer
+396	Voorkeuren
+397	Weergavetaal
+398	Thema
+399	Lid sinds
+400	Vraag ANKARA openen
+401	Vraag ANKARA
+402	Antwoorden uit 212 gegevens met bron
+403	Sluiten
+404	Hoi! Vraag naar één indicator, één provincie en één jaar. Elk antwoord linkt naar de oorspronkelijke bron.
+405	Typ een vraag…
+406	Versturen
+407	Volledige pagina openen
+408	Sleep om te verplaatsen
+409	Bewijs zoeken…
+410	ANKARA is niet bereikbaar. Probeer het straks opnieuw.
+411	Jij
+415	ACCOUNT · INSTELLINGEN
+416	Instellingen
+417	Wijzigingen gelden direct en worden op dit apparaat bewaard.
+418	Weergave
+419	Modus
+420	Systeem volgen
+421	Licht
+422	Donker
+423	Thema
+424	12 kleurthema's uit de hele archipel. Elk thema heeft een lichte en een donkere versie.
+425	Zee
+426	Pandan
+427	Kurkuma
+428	Orchidee
+429	Guave
+430	Sogan-batik
+431	Bali-schemering
+432	Regenwoud Borneo
+433	Raja Ampat
+434	Bromo-as
+435	Toraja
+436	Papoea-nacht
+437	Accentkleur
+438	Volgens thema
+439	Zee
+440	Pandan
+441	Kurkuma
+442	Orchidee
+443	Guave
+444	Schemering
+445	Turkoois
+446	Baksteenrood
+447	Tekstgrootte
+448	Klein
+449	Normaal
+450	Groot
+451	Extra groot
+452	Voorbeeld: de luchtkwaliteit in Jakarta is vandaag ongezond.
+453	Lettertype
+454	Nusantara
+455	Modern
+456	Goed leesbaar
+457	Typemachine
+458	Achtergrondpatroon
+459	Effen
+460	Batik
+461	Kawung
+462	Lucht
+463	Taal
+464	Automatisch
+465	Volgt de taal van je apparaat ({name}).
+466	Javaans schrift
+467	Basa Jawa in Javaans schrift schrijven
+468	Als Basa Jawa is gekozen, verschijnt alle tekst in Hanacaraka. Zet uit voor Latijnse letters.
+469	Dubbel schrift bij koppen
+470	Paginakoppen tonen beide schriften: Latijns met Javaans schrift eronder. Geldt bij Indonesisch of Basa Jawa (Latijnse letters).
+471	Javaans schrift gebruikt het lettertype Noto Sans Javanese, met alle klinkertekens en gestapelde medeklinkers. Automatische transliteratie moet vóór officieel gebruik door een Javaanse spreker worden gecontroleerd.
+472	Probeer te typen
+473	bijv. Sugeng rawuh
+474	Onderwerpen die je volgt
+475	Weer & klimaat
+476	Bos & veen
+477	Water & zee
+478	Wilde dieren
+479	Maatschappelijke kwesties
+480	Economie
+481	Locatie & privacy
+482	Mijn locatie gebruiken voor "Bij jou in de buurt"
+483	Wordt op je apparaat verwerkt om je provincie te bepalen; coördinaten worden nooit verstuurd.
+484	Geschiedenis vastleggen
+485	Pagina's die je bekijkt en vragen aan Vraag ANKARA worden in je profiel bewaard. Zet uit om te pauzeren.
+486	Standaard anoniem plaatsen
+487	Geldt voor nieuwe berichten en meldingen in Stemmen.
+488	Toegankelijkheid
+489	Minder beweging
+490	Schakelt beweging en overgangen uit.
+491	Hoog contrast
+492	Duidelijkere lijnen en tekst.
+493	Meldingen
+494	Keuzes worden bewaard; het versturen volgt later.
+495	Waarschuwingen in mijn regio
+496	Rook, overstromingen, aardbevingen en slechte luchtkwaliteit.
+497	Nieuwe kwesties in onderwerpen die ik volg
+498	Alleen berichten met label A–B.
+499	Wekelijkse samenvatting per e-mail
+500	Elke maandagochtend.
+501	Reacties in Stemmen
+502	Als iemand reageert op je bericht of discussie.
+503	ANKARA v0.2 · instellingen worden op dit apparaat bewaard
+504	Standaard herstellen
+505	Weergave teruggezet naar standaard.
+506	Uitloggen
+507	Profiel openen
+508	PROFIEL
+509	ANKARA-gast
+510	Lezer
+511	Lid sinds {date}
+512	Ingelogd als {email}
+513	Foto wijzigen
+514	Foto toevoegen
+515	Foto verwijderen
+516	Uploaden…
+517	Profielfoto bijgewerkt.
+518	Uploaden mislukt. Probeer een JPG/PNG kleiner dan 10 MB.
+519	Foto's worden vóór het uploaden verkleind tot 256×256.
+520	Weergavenaam
+521	Naam opslaan
+522	Naam opgeslagen.
+523	Instellingen
+524	Inloggen
+525	Registreren
+526	Uitloggen
+527	Je geschiedenis staat alleen op dit apparaat. Log in om haar in je account op al je apparaten te bewaren.
+528	Je geschiedenis staat in je account en is alleen voor jou zichtbaar.
+529	Geschiedenis
+530	Leuk gevonden
+531	Vraag ANKARA
+532	Bijdragen
+533	Nog geen teksten of regio's geopend.
+534	Nog niets leuk gevonden. Tik op ♥ bij een tekst of regiopagina.
+535	Nog geen vragen aan Vraag ANKARA.
+536	Nog geen bijdragen. Schrijf in de Schrijfkamer of steun een campagne bij Doneren.
+537	Zoeken in geschiedenis
+538	Geschiedenis is gepauzeerd. Pagina's die je opent worden niet vastgelegd.
+539	Geschiedenis pauzeren
+540	Geschiedenis hervatten
+541	Alles wissen
+542	Alles in dit tabblad wissen? Dit kan niet ongedaan worden gemaakt.
+543	Uit geschiedenis verwijderen
+544	Niet meer leuk
+545	Opnieuw vragen
+546	Vandaag
+547	Gisteren
+548	Afgelopen 7 dagen
+549	Afgelopen 30 dagen
+550	Ouder
+551	Regio
+552	Tekst
+553	Vraag
+554	Concept
+555	Campagne gesteund
+556	Campagne gedeeld
+557	Leuk
+558	Leuk gevonden
+559	Gastsessie beëindigen
+560	Laden…
+561	Wachtwoord tonen
+562	Wachtwoord verbergen
+563	Wachtwoord vergeten?
+564	Wachtwoord vergeten
+565	Vul het e-mailadres van je account in. We sturen een link om een nieuw wachtwoord in te stellen.
+566	Herstellink versturen
+567	Als dit e-mailadres geregistreerd is, is er een herstellink verstuurd. Kijk in je inbox en spammap en open de link op dit apparaat.
+568	Te veel verzoeken. Wacht een paar minuten en probeer het opnieuw.
+569	Terug naar inloggen
+570	Nieuw wachtwoord instellen
+571	Kies een nieuw wachtwoord voor je account. Gebruik er een die je nergens anders gebruikt.
+572	Nieuw wachtwoord
+573	Herhaal nieuw wachtwoord
+574	De wachtwoorden komen niet overeen.
+575	Wachtwoord opslaan
+576	Wachtwoord bijgewerkt. Je gaat naar je profiel…
+577	Deze herstellink is ongeldig of verlopen. Vraag een nieuwe aan.
+578	Wachtwoord opslaan mislukt. Probeer het opnieuw.
+579	Het nieuwe wachtwoord moet anders zijn dan het oude.
+580	Wachtwoord wijzigen

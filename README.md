@@ -5,7 +5,18 @@
 Tim **Money Lovers** · Tech League 2026 (GDG on Campus IPB University) · cabang Software Development
 Tema: *Agentic Era: Human-AI Collaboration in the Digital Economy*
 
-🔗 **Demo:** [isi URL Vercel] · 🎬 **Video:** [isi link] · 📄 **Proposal:** [isi link]
+🔗 **Demo:** [ankara-nusantara.vercel.app](https://ankara-nusantara.vercel.app) · 🎬 **Video:** [TODO] · 📄 **Proposal:** dikirim lewat dashboard lomba
+
+### Dokumentasi
+
+| Dokumen | Tautan |
+| --- | --- |
+| API (OpenAPI 3.1, Live API Runner, input data tim) | Developer Portal di folder [`portal/`](portal/README.md), akses dengan kunci tim |
+| Cek kesehatan API | [`GET /api/health`](https://ankara-nusantara.vercel.app/api/health) |
+| Desain UI, logo AR & aset satwa | [Figma · ANKARA UI](https://www.figma.com/design/PH7A05t7hYFM8O8LXMfzgM) · aset di [`public/aset/`](public/aset) |
+| Arsitektur | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Validasi data & set uji 124 berita | [`docs/validasi/`](docs/validasi) |
+| Aturan untuk asisten AI | [`AGENTS.md`](AGENTS.md) |
 
 > README ini mengikuti 9 bagian wajib dari guidebook. Bagian bertanda `[TODO]` diisi sebelum submit.
 

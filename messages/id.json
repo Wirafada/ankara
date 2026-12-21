@@ -374,7 +374,8 @@
     "main": "Navigasi utama",
     "mobile": "Navigasi bawah",
     "skip": "Lewati ke konten",
-    "guest": "Tamu"
+    "guest": "Tamu",
+    "settings": "Pengaturan"
   },
   "landing": {
     "tag": "Angka Kesehatan Nusantara",
@@ -476,5 +477,228 @@
     "language": "Bahasa tampilan",
     "theme": "Tema",
     "since": "Bergabung"
+  },
+  "bot": {
+    "open": "Buka Tanya ANKARA",
+    "title": "Tanya ANKARA",
+    "sub": "Menjawab dari 212 catatan bersumber",
+    "close": "Tutup",
+    "hello": "Halo! Tanyakan satu indikator, satu provinsi dan satu tahun. Setiap jawaban menyertakan sumber aslinya.",
+    "placeholder": "Tulis pertanyaan…",
+    "send": "Kirim",
+    "full": "Buka halaman penuh",
+    "drag": "Geser untuk memindahkan",
+    "thinking": "Mencari bukti…",
+    "error": "Tidak bisa menghubungi ANKARA. Coba lagi sebentar.",
+    "you": "Kamu",
+    "examples": [
+      "Berapa IKU Jakarta tahun 2024?",
+      "Karhutla Kalteng 2023",
+      "Pelepasliaran owa jawa"
+    ]
+  },
+  "settings": {
+    "eyebrow": "AKUN · PENGATURAN",
+    "title": "Pengaturan",
+    "lead": "Perubahan langsung terlihat dan tersimpan di perangkat ini.",
+    "look": "Tampilan",
+    "mode": "Mode",
+    "modes": {
+      "sistem": "Ikuti sistem",
+      "terang": "Terang",
+      "gelap": "Gelap"
+    },
+    "theme": "Tema",
+    "themeHint": "12 tema warna Nusantara. Setiap tema punya versi terang dan gelap.",
+    "themes": {
+      "laut": "Laut",
+      "pandan": "Pandan",
+      "kunyit": "Kunyit",
+      "anggrek": "Anggrek",
+      "jambu": "Jambu",
+      "sogan": "Batik Sogan",
+      "senja": "Senja Bali",
+      "rimba": "Rimba Kalimantan",
+      "ampat": "Raja Ampat",
+      "bromo": "Abu Bromo",
+      "toraja": "Toraja",
+      "malam": "Malam Papua"
+    },
+    "accent": "Warna aksen",
+    "accentTheme": "Ikuti tema",
+    "accents": {
+      "laut": "Laut",
+      "pandan": "Pandan",
+      "kunyit": "Kunyit",
+      "anggrek": "Anggrek",
+      "jambu": "Jambu",
+      "senja": "Senja",
+      "ampat": "Toska",
+      "toraja": "Merah bata"
+    },
+    "size": "Ukuran teks",
+    "sizes": [
+      "Kecil",
+      "Normal",
+      "Besar",
+      "Sangat besar"
+    ],
+    "sample": "Contoh: Kualitas udara Jakarta hari ini masuk kategori tidak sehat.",
+    "font": "Gaya huruf",
+    "fonts": {
+      "nusantara": "Nusantara",
+      "modern": "Modern",
+      "terbaca": "Mudah dibaca",
+      "mesin": "Mesin tik"
+    },
+    "motif": "Latar motif",
+    "motifs": {
+      "polos": "Polos",
+      "batik": "Batik",
+      "kawung": "Kawung",
+      "langit": "Langit"
+    },
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "autoHint": "Mengikuti bahasa perangkat ({name}).",
+    "aksara": "Aksara Jawa",
+    "aksaraFull": "Tulis Basa Jawa dengan aksara Jawa",
+    "aksaraFullSub": "Saat Basa Jawa dipilih, seluruh teks tampil dalam aksara Hanacaraka. Matikan untuk huruf Latin.",
+    "dual": "Dwi-aksara pada judul",
+    "dualSub": "Judul halaman tampil dua aksara: Latin dan aksara Jawa di bawahnya. Berlaku saat bahasa Indonesia atau Basa Jawa (huruf Latin) dipakai.",
+    "aksaraNote": "Aksara Jawa memakai huruf Noto Sans Javanese, lengkap dengan sandhangan dan pasangan. Hasil alih aksara otomatis perlu dicek penutur Jawa sebelum dipakai untuk teks resmi.",
+    "aksaraTry": "Coba ketik",
+    "aksaraTryPlaceholder": "mis. Sugeng rawuh",
+    "follows": "Bidang yang kamu ikuti",
+    "followItems": {
+      "cuaca": "Cuaca & Iklim",
+      "hutan": "Hutan & Gambut",
+      "air": "Air & Laut",
+      "satwa": "Satwa",
+      "sosial": "Isu Sosial",
+      "ekonomi": "Ekonomi"
+    },
+    "privacy": "Lokasi & privasi",
+    "location": "Gunakan lokasiku untuk \"Di sekitarmu\"",
+    "locationSub": "Diproses di perangkat untuk menentukan provinsi; koordinat tidak dikirim.",
+    "history": "Rekam riwayat",
+    "historySub": "Halaman yang dilihat dan pertanyaan ke Tanya ANKARA tercatat di profilmu. Matikan untuk menjeda.",
+    "anon": "Tulis sebagai anonim secara bawaan",
+    "anonSub": "Berlaku untuk tulisan dan laporan baru di Suara.",
+    "a11y": "Aksesibilitas",
+    "motion": "Kurangi animasi",
+    "motionSub": "Mematikan animasi gerak dan peralihan.",
+    "contrast": "Kontras tinggi",
+    "contrastSub": "Garis dan teks lebih tegas.",
+    "notify": "Notifikasi",
+    "notifySoon": "Pilihan tersimpan; pengiriman notifikasi menyusul.",
+    "notifyItems": {
+      "bencana": [
+        "Peringatan di daerahku",
+        "Asap, banjir, gempa, dan kualitas udara buruk."
+      ],
+      "bidang": [
+        "Isu baru di bidang yang kuikuti",
+        "Hanya berita berlabel A–B."
+      ],
+      "mingguan": [
+        "Ringkasan mingguan lewat email",
+        "Setiap Senin pagi."
+      ],
+      "suara": [
+        "Balasan di Suara",
+        "Saat ada yang membalas tulisan atau diskusimu."
+      ]
+    },
+    "version": "ANKARA v0.2 · pengaturan tersimpan di perangkat ini",
+    "reset": "Kembalikan bawaan",
+    "resetDone": "Tampilan dikembalikan ke bawaan.",
+    "signOut": "Keluar",
+    "profile": "Buka profil"
+  },
+  "me": {
+    "eyebrow": "PROFIL",
+    "guestName": "Tamu ANKARA",
+    "reader": "Pembaca",
+    "since": "Bergabung {date}",
+    "email": "Masuk sebagai {email}",
+    "photo": "Ganti foto",
+    "photoAdd": "Tambah foto",
+    "photoRemove": "Hapus foto",
+    "photoBusy": "Mengunggah…",
+    "photoDone": "Foto profil diperbarui.",
+    "photoError": "Foto gagal diunggah. Coba gambar JPG/PNG di bawah 10 MB.",
+    "photoHint": "Foto dikecilkan ke 256×256 sebelum diunggah.",
+    "name": "Nama tampilan",
+    "nameSave": "Simpan nama",
+    "nameDone": "Nama disimpan.",
+    "settings": "Pengaturan",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "signOut": "Keluar",
+    "guestNote": "Riwayatmu tersimpan di perangkat ini saja. Masuk supaya tersimpan di akun dan ikut ke perangkat lain.",
+    "remoteNote": "Riwayat tersimpan di akunmu dan hanya bisa dilihat olehmu.",
+    "tabs": {
+      "view": "Riwayat",
+      "like": "Disukai",
+      "ask": "Tanya ANKARA",
+      "contribution": "Kontribusi"
+    },
+    "empty": {
+      "view": "Belum ada bacaan atau wilayah yang dibuka.",
+      "like": "Belum ada yang kamu sukai. Tekan ♥ di bacaan atau halaman wilayah.",
+      "ask": "Belum ada pertanyaan ke Tanya ANKARA.",
+      "contribution": "Belum ada kontribusi. Tulis di Ruang tulis atau dukung kampanye di Donasi."
+    },
+    "search": "Cari di riwayat",
+    "paused": "Riwayat sedang dijeda. Halaman yang kamu buka tidak dicatat.",
+    "pause": "Jeda riwayat",
+    "resume": "Lanjutkan riwayat",
+    "clear": "Hapus semua",
+    "clearConfirm": "Hapus semua item di tab ini? Tindakan ini tidak bisa dibatalkan.",
+    "remove": "Hapus dari riwayat",
+    "unlike": "Batal suka",
+    "askAgain": "Tanya lagi",
+    "groups": {
+      "today": "Hari ini",
+      "yesterday": "Kemarin",
+      "week": "7 hari terakhir",
+      "month": "30 hari terakhir",
+      "older": "Lebih lama"
+    },
+    "types": {
+      "region": "Wilayah",
+      "entry": "Bacaan",
+      "ask": "Pertanyaan",
+      "draft": "Tulisan",
+      "campaign": "Dukung kampanye",
+      "share": "Bagikan kampanye"
+    },
+    "like": "Suka",
+    "liked": "Disukai",
+    "endGuest": "Akhiri sesi tamu",
+    "loading": "Memuat…"
+  },
+  "auth": {
+    "show": "Tampilkan kata sandi",
+    "hide": "Sembunyikan kata sandi",
+    "forgot": "Lupa kata sandi?",
+    "forgotTitle": "Lupa kata sandi",
+    "forgotLead": "Masukkan email akunmu. Kami kirim tautan untuk membuat kata sandi baru.",
+    "forgotSend": "Kirim tautan atur ulang",
+    "forgotSent": "Kalau email itu terdaftar, tautan atur ulang sudah dikirim. Cek kotak masuk dan folder spam, lalu buka tautannya di perangkat ini.",
+    "tooMany": "Terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi.",
+    "backLogin": "Kembali ke halaman masuk",
+    "resetTitle": "Buat kata sandi baru",
+    "resetLead": "Pilih kata sandi baru untuk akunmu. Gunakan yang belum pernah dipakai di layanan lain.",
+    "newPassword": "Kata sandi baru",
+    "confirmPassword": "Ulangi kata sandi baru",
+    "mismatch": "Kedua kata sandi belum sama.",
+    "resetSave": "Simpan kata sandi",
+    "resetDone": "Kata sandi diperbarui. Mengalihkan ke profil…",
+    "resetInvalid": "Tautan atur ulang tidak berlaku atau sudah kedaluwarsa. Minta tautan baru.",
+    "resetFailed": "Kata sandi gagal disimpan. Coba lagi.",
+    "samePassword": "Kata sandi baru harus berbeda dari yang lama.",
+    "change": "Ganti kata sandi"
   }
 }

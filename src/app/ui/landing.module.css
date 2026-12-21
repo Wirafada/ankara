@@ -23,8 +23,8 @@
 .halo{position:absolute;inset:6%;border-radius:50%;
   background:url(/aset/latar/kawung-terang.svg) 0 0/72px repeat,radial-gradient(circle at 50% 40%,var(--surface),var(--surface2));
   border:1px solid var(--line);animation:spin 90s linear infinite}
-.page[data-mode=gelap] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72px repeat,radial-gradient(circle at 50% 40%,var(--surface2),var(--surface))}
-@media (prefers-color-scheme: dark){.page[data-mode=sistem] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72px repeat,radial-gradient(circle at 50% 40%,var(--surface2),var(--surface))}}
+html[data-mode=gelap] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72px repeat,radial-gradient(circle at 50% 40%,var(--surface2),var(--surface))}
+@media (prefers-color-scheme: dark){html[data-mode=sistem] .halo{background:url(/aset/latar/kawung-gelap.svg) 0 0/72px repeat,radial-gradient(circle at 50% 40%,var(--surface2),var(--surface))}}
 .emblem{position:absolute;left:31%;top:27%;width:38%;height:42%;background:var(--ink);
   mask:url(/aset/logo/ar/ankara-ikon-garis.svg) center/contain no-repeat;-webkit-mask:url(/aset/logo/ar/ankara-ikon-garis.svg) center/contain no-repeat;
   animation:float 6s ease-in-out infinite}
@@ -131,3 +131,5 @@
   .join{padding:24px}
   .copy h1{font-size:34px!important}
 }
+
+.jawa{display:block;color:var(--muted);font-size:clamp(15px,2.2vw,19px);margin:6px 0 -4px;letter-spacing:.02em}

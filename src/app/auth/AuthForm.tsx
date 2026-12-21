@@ -7,10 +7,11 @@ import { LogIn, UserPlus } from "lucide-react";
 import Space from "../guest/Space";
 import { useMessages } from "../ui/locale";
 import { accounts, accountsEnabled } from "../ui/account";
+import PasswordField from "./PasswordField";
 import css from "./auth.module.css";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
-  const a = useMessages().account;
+  const m = useMessages(), a = m.account, t = m.auth;
   const router = useRouter();
   const [busy, lock] = useState(false);
   const [note, say] = useState<{ ok: boolean; text: string } | null>(null);
@@ -60,9 +61,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <form onSubmit={e => { e.preventDefault(); void submit(e.currentTarget); }}>
             {signup && <label>{a.name}<input name="name" autoComplete="nickname" maxLength={40} required/></label>}
             <label>{a.email}<input name="email" type="email" autoComplete="email" required/></label>
-            <label>{a.password}<input name="password" type="password" minLength={8} required
-              autoComplete={signup ? "new-password" : "current-password"} aria-describedby={signup ? "pw-hint" : undefined}/></label>
-            {signup && <p id="pw-hint" className={css.hint}>{a.passwordHint}</p>}
+            <PasswordField label={a.password} name="password" autoComplete={signup ? "new-password" : "current-password"}
+              hint={signup ? a.passwordHint : undefined}/>
+            {!signup && <Link className={css.forgot} href="/auth/lupa">{t.forgot}</Link>}
             {signup && <label className={css.check}><input type="checkbox" required/> {a.consent}</label>}
             <button className={css.submit} disabled={busy}>{busy ? a.busy : signup ? a.submitSignup : a.submitLogin}</button>
           </form>

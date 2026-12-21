@@ -1,4 +1,5 @@
 "use client";
+import {track} from "../ui/history";
 import {useEffect,useState} from "react";
 import Image from "next/image";
 import Space from "../guest/Space";
@@ -74,7 +75,7 @@ function Editor() {
       <footer>
         <button disabled={busy} onClick={()=>toggle(!preview)}>{preview?g.edit:g.preview}</button>
         <button className={css.primary} disabled={busy||!dirty} onClick={()=>{
-          if(update({draft:d},{kind:"draft"}))note(g.success);
+          if(update({draft:d},{kind:"draft"})){note(g.success);void track("contribution",{ref:"draft:"+(d.title.trim()||"tanpa-judul"),title:d.title.trim()||g.write,url:"/tulis",meta:{type:"draft"}});}
         }}>{g.saveDraft}</button>
         <button disabled={busy} onClick={()=>{
           const link=document.createElement("a");

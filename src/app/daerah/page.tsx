@@ -1,4 +1,7 @@
 "use client";
+import {usePrefs} from "../ui/prefs";
+import {track} from "../ui/history";
+import LikeButton from "../ui/LikeButton";
 
 import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
@@ -25,8 +28,9 @@ export default function Regions() {
     const i = regions.findIndex(r => r === wanted);
     if (i > 0) queueMicrotask(() => choose(i));
   }, []);
-  const {state:{theme:mode}} = useGuest();
+  const {mode} = usePrefs();
   const name = regions[selected];
+  useEffect(() => { void track("view", {ref:"region:"+name, title:name, url:"/daerah?wilayah="+encodeURIComponent(name), meta:{type:"region"}}); }, [name]);
   const event = wildlife[name];
   const row = panel.regions[name];
   const fire = row.karhutla;
@@ -46,6 +50,7 @@ export default function Regions() {
       <small>{t("tag")}</small>
       <h1>{t("title")}</h1>
       <p>{t("intro")}</p>
+      <LikeButton entry={{ref:"region:"+name, title:name, url:"/daerah?wilayah="+encodeURIComponent(name), meta:{type:"region"}}}/>
       <nav aria-label={t("select")}>
         {regions.map((region,i)=><button key={region} type="button" aria-pressed={i===selected}
           onClick={()=>{ choose(i); record("region",{region}); }}>{region}</button>)}
