@@ -6,6 +6,8 @@ import { ArrowRight, BookOpen, Gavel, HandHeart, Search } from "lucide-react";
 import Menu from "../guest/Menu";
 import { slugs, useGuest } from "../guest/session";
 import { numberLocale, useLocale, useMessages } from "./locale";
+import { usePrefs } from "./prefs";
+import { ANKARA_AKSARA, toAksara } from "./aksara";
 import { accountsEnabled, useAccount } from "./account";
 import shapes from "../daerah/provinces.json";
 import "../../../public/aset/tema/theme.css";
@@ -77,17 +79,18 @@ function Scenery() {
 }
 
 export default function Landing() {
-  const { state } = useGuest();
+  const { mode } = usePrefs();
   const m = useMessages();
   const l = m.landing;
   const { user } = useAccount();
   return (
-    <main data-mode={state.theme} className={`${base.page} ${css.page}`}>
+    <main data-mode={mode} className={`${base.page} ${css.page}`}>
       <Menu/>
 
       <div className={css.hero}>
         <div className={css.copy}>
           <small className={css.tag} data-reveal>{l.tag}</small>
+          <span className={`aksara ${css.jawa}`} lang="jv" aria-hidden="true" data-reveal>{ANKARA_AKSARA} · {toAksara("Angka Kesehatan Nusantara")}</span>
           <h1 data-reveal style={{ "--delay": ".08s" } as React.CSSProperties}>{l.title}</h1>
           <p className={css.lead} data-reveal style={{ "--delay": ".16s" } as React.CSSProperties}>{l.lead}</p>
           <div className={css.ctas} data-reveal style={{ "--delay": ".24s" } as React.CSSProperties}>
@@ -183,7 +186,7 @@ export default function Landing() {
       </div>
 
       <footer className={css.foot}>
-        <span>{l.footer}</span>
+        <span>{l.footer} <span className="aksara" lang="jv" aria-hidden="true">· {ANKARA_AKSARA}</span></span>
         <span>
           <a href={repo} target="_blank" rel="noopener noreferrer">{l.code} ↗</a>
           <a href={repo + "/blob/main/docs/validasi/METODE.md"} target="_blank" rel="noopener noreferrer">{l.method} ↗</a>

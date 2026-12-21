@@ -362,7 +362,8 @@
     "main": "Main navigation",
     "mobile": "Bottom navigation",
     "skip": "Skip to content",
-    "guest": "Guest"
+    "guest": "Guest",
+    "settings": "Settings"
   },
   "landing": {
     "tag": "Nusantara Health Numbers",
@@ -471,5 +472,187 @@
     "thinking": "Searching evidence…",
     "error": "Could not reach ANKARA. Please try again shortly.",
     "you": "You"
+  },
+  "settings": {
+    "eyebrow": "ACCOUNT · SETTINGS",
+    "title": "Settings",
+    "lead": "Changes apply instantly and are saved on this device.",
+    "look": "Appearance",
+    "mode": "Mode",
+    "modes": {
+      "sistem": "Follow system",
+      "terang": "Light",
+      "gelap": "Dark"
+    },
+    "theme": "Theme",
+    "themeHint": "12 colour themes from across the archipelago. Each has a light and a dark version.",
+    "themes": {
+      "laut": "Sea",
+      "pandan": "Pandan",
+      "kunyit": "Turmeric",
+      "anggrek": "Orchid",
+      "jambu": "Guava",
+      "sogan": "Sogan Batik",
+      "senja": "Bali Dusk",
+      "rimba": "Borneo Rainforest",
+      "ampat": "Raja Ampat",
+      "bromo": "Bromo Ash",
+      "toraja": "Toraja",
+      "malam": "Papua Night"
+    },
+    "accent": "Accent colour",
+    "accentTheme": "Match theme",
+    "accents": {
+      "laut": "Sea",
+      "pandan": "Pandan",
+      "kunyit": "Turmeric",
+      "anggrek": "Orchid",
+      "jambu": "Guava",
+      "senja": "Dusk",
+      "ampat": "Turquoise",
+      "toraja": "Brick red"
+    },
+    "size": "Text size",
+    "sizes": [
+      "Small",
+      "Normal",
+      "Large",
+      "Extra large"
+    ],
+    "sample": "Example: Jakarta's air quality today is unhealthy.",
+    "font": "Typeface",
+    "fonts": {
+      "nusantara": "Nusantara",
+      "modern": "Modern",
+      "terbaca": "Easy to read",
+      "mesin": "Typewriter"
+    },
+    "motif": "Background pattern",
+    "motifs": {
+      "polos": "Plain",
+      "batik": "Batik",
+      "kawung": "Kawung",
+      "langit": "Sky"
+    },
+    "language": "Language",
+    "auto": "Automatic",
+    "autoHint": "Follows your device language ({name}).",
+    "aksara": "Javanese script",
+    "aksaraFull": "Write Basa Jawa in Javanese script",
+    "aksaraFullSub": "When Basa Jawa is selected, all text appears in Hanacaraka. Turn off for Latin letters.",
+    "dual": "Dual script for headings",
+    "dualSub": "Page headings show both scripts: Latin with Javanese script below. Applies when Indonesian or Basa Jawa (Latin letters) is in use.",
+    "aksaraNote": "Javanese script uses the Noto Sans Javanese typeface, with full vowel marks and stacked consonants. Automatic transliteration should be checked by a Javanese speaker before official use.",
+    "aksaraTry": "Try typing",
+    "aksaraTryPlaceholder": "e.g. Sugeng rawuh",
+    "follows": "Topics you follow",
+    "followItems": {
+      "cuaca": "Weather & Climate",
+      "hutan": "Forests & Peat",
+      "air": "Water & Sea",
+      "satwa": "Wildlife",
+      "sosial": "Social Issues",
+      "ekonomi": "Economy"
+    },
+    "privacy": "Location & privacy",
+    "location": "Use my location for \"Near you\"",
+    "locationSub": "Processed on your device to find your province; coordinates are never sent.",
+    "history": "Record history",
+    "historySub": "Pages you view and questions to Ask ANKARA are saved to your profile. Turn off to pause.",
+    "anon": "Post anonymously by default",
+    "anonSub": "Applies to new posts and reports in Voices.",
+    "a11y": "Accessibility",
+    "motion": "Reduce motion",
+    "motionSub": "Turns off movement and transitions.",
+    "contrast": "High contrast",
+    "contrastSub": "Bolder lines and text.",
+    "notify": "Notifications",
+    "notifySoon": "Choices are saved; delivery is coming soon.",
+    "notifyItems": {
+      "bencana": [
+        "Alerts in my area",
+        "Smoke, floods, earthquakes and poor air quality."
+      ],
+      "bidang": [
+        "New issues in topics I follow",
+        "Only stories labelled A–B."
+      ],
+      "mingguan": [
+        "Weekly email digest",
+        "Every Monday morning."
+      ],
+      "suara": [
+        "Replies in Voices",
+        "When someone replies to your post or discussion."
+      ]
+    },
+    "version": "ANKARA v0.2 · settings are saved on this device",
+    "reset": "Restore defaults",
+    "resetDone": "Appearance restored to defaults.",
+    "signOut": "Sign out",
+    "profile": "Open profile"
+  },
+  "me": {
+    "eyebrow": "PROFILE",
+    "guestName": "ANKARA guest",
+    "reader": "Reader",
+    "since": "Joined {date}",
+    "email": "Signed in as {email}",
+    "photo": "Change photo",
+    "photoAdd": "Add photo",
+    "photoRemove": "Remove photo",
+    "photoBusy": "Uploading…",
+    "photoDone": "Profile photo updated.",
+    "photoError": "Upload failed. Try a JPG/PNG under 10 MB.",
+    "photoHint": "Photos are resized to 256×256 before upload.",
+    "name": "Display name",
+    "nameSave": "Save name",
+    "nameDone": "Name saved.",
+    "settings": "Settings",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "guestNote": "Your history is stored on this device only. Sign in to keep it in your account across devices.",
+    "remoteNote": "Your history is stored in your account and visible only to you.",
+    "tabs": {
+      "view": "History",
+      "like": "Liked",
+      "ask": "Ask ANKARA",
+      "contribution": "Contributions"
+    },
+    "empty": {
+      "view": "No readings or regions opened yet.",
+      "like": "Nothing liked yet. Tap ♥ on a reading or region page.",
+      "ask": "No questions to Ask ANKARA yet.",
+      "contribution": "No contributions yet. Write in the Writing room or back a campaign in Donate."
+    },
+    "search": "Search history",
+    "paused": "History is paused. Pages you open are not recorded.",
+    "pause": "Pause history",
+    "resume": "Resume history",
+    "clear": "Clear all",
+    "clearConfirm": "Clear everything in this tab? This cannot be undone.",
+    "remove": "Remove from history",
+    "unlike": "Unlike",
+    "askAgain": "Ask again",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Last 7 days",
+      "month": "Last 30 days",
+      "older": "Older"
+    },
+    "types": {
+      "region": "Region",
+      "entry": "Reading",
+      "ask": "Question",
+      "draft": "Draft",
+      "campaign": "Backed a campaign",
+      "share": "Shared a campaign"
+    },
+    "like": "Like",
+    "liked": "Liked",
+    "endGuest": "End guest session",
+    "loading": "Loading…"
   }
 }

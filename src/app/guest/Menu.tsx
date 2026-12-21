@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages, BookOpen, HandHeart, House, Map, MessageCircleQuestion, PenLine, UserRound } from "lucide-react";
+import { Languages, BookOpen, HandHeart, House, Map, MessageCircleQuestion, PenLine, Settings, UserRound } from "lucide-react";
 import { useGuest } from "./session";
 import ThemeToggle from "../ui/ThemeToggle";
-import { localeNames, locales, shortNames, setLocale, useLocale, useMessages, type Locale } from "../ui/locale";
+import { localeNames, locales, shortNames, setLocale, useLocaleChoice, useMessages, type LocaleChoice } from "../ui/locale";
 import { displayName, useAccount } from "../ui/account";
 import styles from "./space.module.css";
 import nav from "../ui/nav.module.css";
@@ -29,7 +29,7 @@ export default function Menu() {
   const { state, error } = useGuest();
   const m = useMessages();
   const s = m.shell;
-  const locale = useLocale();
+  const choice = useLocaleChoice();
   const path = usePathname() ?? "/";
   const { user } = useAccount();
   const who = user ? displayName(user) : state.alias.trim() || s.guest;
@@ -48,11 +48,16 @@ export default function Menu() {
       </nav>
       <div className={nav.tools}>
         <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
-          <select aria-label={s.language} value={locale} onChange={e => setLocale(e.target.value as Locale)}>
+          <select aria-label={s.language} value={choice} onChange={e => setLocale(e.target.value as LocaleChoice)}>
+            <option value="auto">{m.settings.auto}</option>
             {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
           </select>
         </label>
         <ThemeToggle/>
+        <Link prefetch={false} href="/pengaturan" className={nav.gear} aria-label={s.settings} title={s.settings}
+          aria-current={path.startsWith("/pengaturan") ? "page" : undefined}>
+          <Settings aria-hidden="true" size={19}/>
+        </Link>
         <Link prefetch={false} href={user ? "/profil" : "/auth/login"} className={nav.account}
           aria-current={path.startsWith("/profil") || path.startsWith("/auth") ? "page" : undefined}>
           <UserRound aria-hidden="true" size={18}/>

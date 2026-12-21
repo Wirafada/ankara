@@ -1,4 +1,5 @@
 "use client";
+import { track } from "./history";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -55,6 +56,7 @@ export default function AskBubble() {
     const query = q.trim().slice(0, 160);
     if (!query || busy) return;
     setMsgs(m => [...m, { from: "me", text: query }]);
+    void track("ask", { ref: "", title: query, url: "/chat", meta: { type: "ask", via: "bubble" } });
     setBusy(true);
     try {
       const res = await fetch("/api/agent/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });

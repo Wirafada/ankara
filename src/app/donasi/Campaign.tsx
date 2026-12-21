@@ -1,3 +1,4 @@
+import {track} from "../ui/history";
 import {useState} from "react";
 import Link from "next/link";
 import {useMessages} from "../ui/locale";
@@ -50,6 +51,7 @@ export default function Campaign({index,choose,rows,partner,loading}:{
  async function send(){
    const url=new URL("/donasi#"+item.slug,location.origin).href;
    try{
+     void track("contribution",{ref:"share:"+item.slug,title:item.title,url:"/donasi#"+item.slug,meta:{type:"share",region}});
      if(navigator.share)await navigator.share({title:item.title,url});
      else {await navigator.clipboard.writeText(url);setShare(c.copied);}
    }catch(e){if(!(e instanceof DOMException&&e.name==="AbortError"))setShare(url);}
@@ -79,7 +81,7 @@ export default function Campaign({index,choose,rows,partner,loading}:{
     </div>
   </div>
   <div className={s.bar}>
-    <button aria-pressed={active} onClick={()=>update({campaigns:active?saved.filter(v=>v!==item.slug):[...saved,item.slug]})}>{active?c.remove:c.save}</button>
+    <button aria-pressed={active} onClick={()=>{update({campaigns:active?saved.filter(v=>v!==item.slug):[...saved,item.slug]});if(!active)void track("contribution",{ref:"campaign:"+item.slug,title:item.title,url:"/donasi#"+item.slug,meta:{type:"campaign",region}});}}>{active?c.remove:c.save}</button>
     <button onClick={send}>{c.share}</button>
     <Link href="/donasi/karhutla">{c.sketch} →</Link>
     <output>{error?c.error:share}</output>

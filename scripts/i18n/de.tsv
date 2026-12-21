@@ -1,0 +1,534 @@
+1	Dashboard
+2	Nachrichten & Daten
+3	Frag ANKARA
+4	Lösungen & Lernen
+5	Handeln & Spenden
+6	ANKARA-Index
+7	Warnung
+8	Verifiziert
+9	Nachvollziehbar
+10	Muss geprüft werden
+11	Nicht glaubwürdig
+12	Zum Fortfahren ist deine Freigabe nötig
+13	Freigeben
+14	Ablehnen
+15	Regionen erkunden
+16	Historische Daten · 2020–2024
+17	Vergleiche Brandfläche, Wasserqualität und Bevölkerung in drei Provinzen.
+18	Region wählen
+19	Design
+20	System
+21	Hell
+22	Dunkel
+23	Brandfläche
+24	Wasserqualitätsindex
+25	Bevölkerung laut Zensus
+26	Personen
+27	Punkte
+28	ha
+29	3 von 4 Indikatoren verfügbar
+30	Die Zahl der bei einem Ereignis freigelassenen Tiere beschreibt nicht die wilde Population. Ein Gesamtwert wurde nicht berechnet.
+31	Datenquelle
+32	Verlauf des Indikators
+33	Jahr
+34	Ein Strich bedeutet, dass keine Daten vorliegen. Nullwerte werden trotzdem angezeigt.
+35	Die Grenzen der 38 Provinzen sind vereinfacht dargestellt. Kleine Inseln sind eventuell nicht sichtbar.
+36	Brandfläche 2024
+37	im Vergleich zu 2023
+38	im Vergleich zum Median 2020–2022
+39	Es gibt nicht genug Daten zur Brandfläche, um beide Zeiträume zu vergleichen.
+40	Methode und Grenzen der Auslegung
+41	Das Vergleichsjahr kann das Ergebnis verändern. Dieser Zeitraum reicht nicht aus, um auf politische Wirkung oder langfristige Erholung zu schließen.
+42	CSV-Reihe herunterladen
+44	Luftqualitätsindex
+45	38 Provinzen · jährlicher Luftindex (IKU)
+46	Provinz zum Vergleich
+47	Das Hauptfeld zeigt weiterhin {initial}. Die Tabelle unten vergleicht {selected} mit dem nationalen Wert.
+48	National
+49	Differenz (Punkte)
+50	Die Differenz ist der Provinzindex minus dem nationalen Index im selben Jahr. Nationale Werte folgen der amtlichen Veröffentlichung.
+51	Der Jahresindex unterscheidet sich vom täglichen Luftindex und von der PM2,5-Konzentration. Ein Strich bedeutet, dass keine Daten vorliegen. Grenzänderungen können Vergleiche zwischen Jahren beeinflussen.
+52	CSV für alle Provinzen herunterladen
+54	Provinz
+55	Quelle
+56	Auswilderung
+57	Tiere
+58	JSON-Daten öffnen
+59	100 Nachrichten herunterladen (CSV)
+60	Nachrichtenlabels sind vorläufig und müssen noch von Menschen geprüft werden.
+62	Karte Indonesiens mit der gewählten Provinz
+64	Zurück zum Panel
+65	Umweltarchiv
+66	Suche nach einem Indikator, einer Provinz und einem Jahr. Jedes Ergebnis verweist auf die Originalquelle.
+67	Frage oder Stichwort
+68	Zum Beispiel: IKU Jakarta 2024
+69	Belege suchen
+70	Beispielsuchen
+75	Für einen kumulierten Bericht tippe Dana Jakarta, Dana Jawa Barat oder Dana Kalimantan Tengah.
+76	Nutze einen Indikator und eine Region. Versuche IKU, IKA, karhutla, penduduk oder pelepasliaran. Dieses Archiv enthält weder die aktuelle Lage noch Schätzungen wilder Populationen.
+77	Keine passenden Einträge. Noch nicht verfügbare Daten werden nicht als null gezählt.
+78	{count} Einträge gefunden
+79	Lokale Suche in {count} belegten Einträgen. Ungeprüfte Nachrichten werden nicht angezeigt. Fondsberichte stammen aus freigegebenen Einträgen.
+80	Quelle öffnen
+81	Diese Zahl betrifft nur eine einzelne Auswilderung. Daraus lässt sich die wilde Population nicht ableiten.
+82	Der Jahresindex zeigt nicht die heutige Luftqualität.
+83	Ein Wasserindex auf Provinzebene zeigt nicht den Zustand jedes Flusses.
+84	Verbrannte Hektar berücksichtigen nicht die Landfläche der jeweiligen Region.
+85	Die Bevölkerungszahlen stammen aus dem Zensus 2020.
+86	Zeitraum und Region
+87	Leeren
+88	Gast
+89	Gastprofil
+90	Lesen
+91	Verlauf
+92	Schreibraum
+93	Panel
+94	Pseudonym
+95	Kein Konto. Einstellungen, Leseliste und gespeicherte Entwürfe liegen in der Sitzung dieses Tabs. Andere, die diesen Tab öffnen, können sie sehen. Der Browser kann die Sitzung wiederherstellen. Beende die Sitzung, bevor du ein Gerät teilst.
+96	Aktivität aufzeichnen
+97	Verlauf aus
+98	Verlauf an
+99	Höchstens die 100 neuesten Aktivitäten. Fragen, Entwurfsinhalte und Bilder werden nicht aufgezeichnet. Pausieren löscht den bisherigen Verlauf nicht.
+100	Alle Aktivitäten
+101	Leseverlauf
+102	Gespeichert
+103	Verlauf löschen
+104	Sitzung beenden
+105	Gesamten Verlauf in diesem Tab löschen? Leseliste und Entwürfe bleiben erhalten.
+106	Profil, Design, Verlauf, Leseliste und Entwürfe aus dieser Sitzung entfernen?
+107	Entfernen
+108	Hier gibt es noch keine Aktivität.
+109	Der Tab-Speicher ist nicht verfügbar oder voll. Die letzte Änderung wurde nicht gespeichert. Lade deinen Entwurf herunter, bevor du den Tab schließt.
+110	Einen Text geöffnet
+111	Eine Region gewählt
+112	Luftqualität verglichen
+113	In Frag ANKARA gesucht
+114	Einen Text gespeichert
+115	Ein Lesezeichen entfernt
+116	Einen Entwurf gespeichert
+117	Einen Entwurf gelöscht
+118	Einen Download angefordert
+119	Eine Quelle geöffnet
+120	Eine Partnerkampagne geöffnet
+121	Eine Kampagne geöffnet
+122	Text speichern
+123	Lesezeichen entfernen
+124	Lesen
+125	Alle Texte
+126	Drei Notizen aus Umweltdaten. Öffne einen Text, um Zahlen, Grenzen der Auslegung und Quellen zu sehen.
+127	Wenn die Brandfläche sinkt – womit wird verglichen?
+129	Die Brandfläche sank von 165.896,44 Hektar im Jahr 2023 auf 11.459,89 Hektar im Jahr 2024. Mit 2023 als Basis ist das ein Rückgang um 93,09 %.
+130	Der Median 2020–2022 lag bei nur 3.653 Hektar. Die 2024 verbrannte Fläche ist immer noch mehr als dreimal so groß. Fünf Beobachtungsjahre reichen nicht, um auf eine dauerhafte Erholung zu schließen.
+132	Die Luftqualitätslücke Jakartas lesen
+134	2024 erreichte Jakartas Luftqualitätsindex 72,59. Der nationale Wert lag in dem Jahr bei 90,10, Jakarta also 17,51 Punkte darunter.
+135	Ein Jahreswert fasst einen ganzen Zeitraum zusammen. Um die Belastung an einem bestimmten Tag zu verstehen, braucht es Beobachtungen zur passenden Zeit am passenden Ort.
+137	Was verrät eine Wasserqualitätszahl?
+139	Der Wasserqualitätsindex von Westjava lag 2023 bei 46,87 und 2024 bei 46,86 – eine Veränderung von nur 0,01 Punkten.
+140	Ein Provinzwert kann Unterschiede zwischen Flüssen verdecken. Um einen Abschnitt des Citarum zu beurteilen, braucht es Daten von den richtigen Messpunkten und Zeiten.
+142	Umweltlektüre
+143	Art des Werks
+144	Artikel
+145	Meinung
+146	Gedicht
+147	Kurzgeschichte
+148	Literarischer Essay
+149	Titel
+150	Text
+151	Titelbild (JPEG, PNG oder WebP, max. 5 MB)
+152	Bildbeschreibung
+153	Bildnachweis oder Quelle
+154	Bild entfernen
+155	Das Bild konnte nicht verarbeitet werden. Nutze JPEG, PNG oder WebP bis 5 MB und 16 Megapixel.
+156	Ein Entwurf pro Tab. Speichere vor dem Seitenwechsel. Bilder werden auf deinem Gerät verkleinert. Entwürfe werden weder an einen Server gesendet noch veröffentlicht.
+157	Vorschau
+158	Bearbeiten
+159	Entwurf speichern
+160	Entwurf in der Sitzung dieses Tabs gespeichert.
+161	Entwurf löschen
+162	Entwurf und Titelbild löschen?
+163	Entwurf als JSON herunterladen
+164	Anonym
+165	Ungespeicherte Änderungen
+166	Gastsitzung öffnen
+167	Aktivität filtern
+168	Design wählen
+169	Sitzung wird geladen…
+170	Spenden & Transparenz
+171	Gastmenü
+172	Pseudonym löschen
+173	Lesezeichen und Entwürfe werden getrennt vom Verlauf gespeichert.
+174	Weiterlesen
+175	Datei
+176	Anmeldung für Mitarbeitende
+177	Transparenz der Mittel
+178	Umweltaktion
+179	Zahlung beim Partner öffnen
+180	Kampagne noch nicht verbunden. Zahlung nicht möglich.
+181	Früher Entwurf, nicht offiziell veröffentlicht. Zahlungen sind inaktiv. Klicks auf Links erhöhen den Saldo nicht. Die Zahlen enthalten nur geprüfte Partnereinträge.
+182	Einnahmen
+183	Ausgaben
+184	Erfasster Saldo
+185	Einnahmen von Partnern
+186	Wiederherstellung von Lebensräumen
+187	Wasserüberwachung
+188	Bildung
+189	Logistik
+190	Region der Aktivität
+191	Fondsdaten sind nicht verbunden. Es können keine Zahlen angezeigt werden.
+192	Noch keine freigegebenen Einträge.
+193	Regionaldaten ansehen
+194	Prüfraum
+195	Zurück zur Transparenz
+196	Eintrag einreichen
+197	Fotobeleg JPEG oder MP4-Video (max. 3 MB)
+198	Originalbelege sind nur für Mitarbeitende sichtbar. Verpixele Gesichter, private Orte, Kontonummern und Identitäten vor dem Hochladen. Keine Spenderdaten beifügen.
+199	Betrag in Rupiah
+200	Kategorie
+201	Datum der Aktivität
+202	Eindeutige Partnerreferenz (privat)
+203	Öffentliche Beschreibung, wie Mittel verwendet oder eingenommen wurden
+204	Freigeben und veröffentlichen
+205	Ablehnen
+206	Ich habe den Beleg geprüft, den Betrag abgeglichen und den Datenschutz der öffentlichen Beschreibung kontrolliert.
+207	Begründung der Entscheidung (privat)
+208	Wartet auf Prüfung
+209	Eintrag aktualisiert.
+210	Anfrage fehlgeschlagen. Prüfe Zugriff, Belegformat, Referenz, Saldo und Status des Eintrags.
+211	Originalbeleg prüfen
+212	Beleg geprüft
+213	Link zum Eintrag
+214	Anmeldung für Mitarbeitende
+215	E-Mail der Mitarbeitenden
+216	Passwort
+217	Abmelden
+218	Nur für benannte Admins und Prüfende. Zugriff erfordert eine Supabase-Konfiguration.
+219	Prüfvorschläge von Gemini
+220	Gleiche den Beleg mit der Einnahmereferenz des Partners ab.
+221	Vergleiche die Kostenaufstellung mit der Dokumentation der Aktivität.
+222	Prüfe, ob Region, Datum und Art der Aktivität übereinstimmen.
+223	Wird geladen…
+224	Zugang für Mitarbeitende ist in dieser Sitzung nicht verfügbar.
+225	Bericht zur Mittelverwendung
+226	Beleg über Einnahmen oder Ausgaben
+227	Freigegeben
+228	Fondsdaten JSON
+229	Manuelle Prüfung
+230	Foto
+231	Video
+232	Eintrags-ID
+233	Prüfer/in
+234	Administrator/in
+235	Lokale Simulation
+236	Restmittel berechnen
+237	Probiere Beispielbeträge ohne Transaktion. Simulationsergebnisse werden nicht im Bericht gespeichert.
+238	Die Ausgaben übersteigen die Beispielmittel.
+239	Originalbelege sind privat. Links zeigen nur freigegebene Zusammenfassungen.
+240	Freigegebene Einträge
+241	Umweltmittel
+242	Simulierter Saldo
+243	Öffne keine nicht vertrauenswürdigen Anhänge. Prüfe auf einem abgeschotteten Gerät.
+244	Fondsübersicht lesen
+245	Geprüfte Einträge
+246	Beispieleinnahmen
+247	Beispielausgaben
+248	Noch keine Einreichungen.
+249	Zahlung über Partner
+250	KI kann Prüfungen vorschlagen. Nur eine zweite prüfende Person kann einen Eintrag freigeben.
+251	Umweltdaten und Quellen
+252	{area} verbuchte Einnahmen von {income} und Ausgaben von {cost}. Erfasster Saldo {balance}.
+253	Transparenz der Mittel öffnen
+254	Fondsdaten verändern den Umweltindex nicht.
+255	Privater Beleg
+256	Gib 4–64 Buchstaben, Ziffern, Bindestriche oder Unterstriche ein.
+257	Bereich für Mitarbeitende
+258	Zahlungen noch nicht aktiv
+259	Datei zur Prüfung heruntergeladen.
+260	Nutze ein registriertes Mitarbeiterkonto. Melde dich ab, wenn du fertig bist.
+261	Prüfe die Simulationsbeträge.
+262	Demo zur Brandfläche ausprobieren
+263	Umweltkampagnen
+264	In dieser Sitzung gespeichert
+265	Speichern
+266	Entfernen
+267	Teilen
+268	Link kopiert
+269	ANKARA-Vorschau
+270	Geschichte der Kampagne
+271	Neueste Updates
+272	Verwendung der Mittel
+273	Spendensammler/in
+274	Spendensammler/in und Zahlungsziel sind noch nicht bestätigt.
+275	Kampagne beim Partner ansehen
+276	Meine Spenden
+277	Persönlicher Spendenverlauf und Belege warten auf die Transaktionsbestätigung der Partner. Die Aktivität unten erfasst nur Besuche von Kampagnen.
+278	Besuche diese Woche · WIB
+279	Mo
+280	Di
+281	Mi
+282	Do
+283	Fr
+284	Sa
+285	So
+286	Schalte den Verlauf in deinem Profil ein, um Besuche zu sehen.
+287	Noch keine gespeicherten Kampagnen.
+288	Wähle eine Region, um ihren Aktivitätsplan zu lesen und die Fondsberichte zu prüfen.
+289	Illustration · Aktivitätsplan, noch kein Nachweis der Umsetzung.
+290	Regionalberichte
+291	Passende Lektüre
+292	Regionale Transaktionsdetails
+293	Aktive Tage
+294	Sitzungsspeicher ist nicht verfügbar.
+295	Torfmoore vor Feuer schützen
+296	Wie erkennen Anwohnende frühe Brandzeichen, bevor sich der Rauch ausbreitet?
+297	Dieser Vorschlag konzentriert sich darauf, brandgefährdete Stellen gemeinsam mit Anwohnenden zu kartieren und sie im frühen Melden zu schulen. Feldnotizen nennen Datum, ungefähre Lage und Aktivität. Die geschützte Fläche lässt sich erst nach einem Monitoring beurteilen.
+300	Die Stadtluft lesen
+301	Zu welchen Zeiten braucht die Luft rund um Schulen mehr Aufmerksamkeit?
+302	Dieser Vorschlag lädt Schulgemeinschaften ein, Beobachtungszeiten zu notieren und mit Messstationen zu vergleichen. Berichte zu Geräten, Methode und Messzeitraum sind nötig, bevor Schlüsse zur Luftqualität gezogen werden.
+305	Dem Wasser flussaufwärts folgen
+306	Was verändert sich, wenn Wasser durch Siedlungen und Plantagen fließt?
+307	Dieser Vorschlag verbindet Messpunkte flussauf- und flussabwärts. Anwohnende können die Ufer dokumentieren, für die Wasserqualität sind Probenanalysen nötig. Fotos allein beweisen nicht, dass das Wasser sicher ist.
+310	Start
+311	Datenpanel
+312	Lesen
+313	Fragen
+314	Frag ANKARA
+315	Schreibraum
+316	Spenden
+317	Sprache
+318	Design
+319	Konto
+320	Anmelden
+321	Profil
+322	Hauptnavigation
+323	Untere Navigation
+324	Zum Inhalt springen
+325	Gast
+326	Einstellungen
+327	Gesundheitszahlen des Archipels
+328	Prüfe Umweltzahlen, bevor du handelst.
+329	ANKARA sammelt amtliche Daten und Umweltnachrichten, prüft ihre Glaubwürdigkeit gemeinsam mit Menschen und macht daraus Handeln, für das du einstehen kannst.
+330	Daten erkunden
+331	Frag ANKARA
+332	ANKARA-Gunungan-Emblem, umgeben von Tieren des Archipels im Wayang-Stil
+333	belegte Einträge im Belegarchiv
+334	Provinzen in den Luftqualitätsdaten
+335	Nachrichten im Testset zur Glaubwürdigkeit
+336	Glaubwürdigkeitslabels, von A bis D
+337	So funktioniert es
+338	Von der Behauptung zur erfassten Aktion
+339	Prüfen
+340	Der Agent sucht Belege im Archiv und gleicht Quellen ab. Jede Zahl verweist auf ihr Original.
+341	Frag ANKARA ausprobieren
+343	Entscheiden
+344	Menschen prüfen den Vorschlag des Agenten und vergeben ein Label von A bis D. Ohne Freigabe kommt nichts in den öffentlichen Index.
+345	Zum Kuratierungsplatz
+347	Handeln
+348	Geprüfte Aussagen können zu Kampagnen, Spenden über Partner und offenen Fondsberichten werden.
+349	Kampagnen öffnen
+351	Highlights
+352	Empfohlene Lektüre
+353	Alle Texte
+354	In deiner Nähe
+355	Wähle eine Region zum Start
+356	Sieh dir Brandfläche, Wasser- und Luftqualität an und woher die Daten stammen.
+357	Glaubwürdigkeitslabels
+358	Vier Labels, immer mit Begründung
+359	Gestützt auf amtliche Daten oder Messungen, die jede/r prüfen kann.
+360	Klare, stimmige Quellen, aber noch keine Primärdaten.
+361	Enthält eine Behauptung, die sich noch nicht mit anderen Quellen abgleichen lässt.
+362	Widerspricht den Daten oder wurde von Faktencheckern widerlegt.
+363	Prüfe die Zahlen mit ANKARA
+364	Melde dich an, um Lektüre und Verlauf in deinem Konto zu behalten, oder mach als Gast ohne Registrierung weiter.
+365	Anmelden oder registrieren
+366	Als Gast fortfahren
+367	Tech League 2026 · Team Money Lovers
+368	Quellcode
+369	Datenmethode
+370	Konto
+371	Bei ANKARA anmelden
+372	Konto erstellen
+373	Anzeigename
+374	E-Mail
+375	Passwort
+376	Mindestens 8 Zeichen.
+377	Anmelden
+378	Registrieren
+379	Noch kein Konto? Registrieren
+380	Schon ein Konto? Anmelden
+381	Als Gast fortfahren
+382	Wird bearbeitet…
+383	E-Mail oder Passwort stimmt nicht.
+384	Registrierung fehlgeschlagen. Prüfe E-Mail und Passwort und versuche es erneut.
+385	Konto erstellt. Öffne die Bestätigungs-E-Mail von ANKARA und melde dich dann an.
+386	Konten sind auf diesem Server noch nicht aktiv. Alle Lesefunktionen kannst du als Gast nutzen.
+387	Ich stimme zu, dass meine Kontodaten (Anzeigename und E-Mail) gespeichert werden, damit ich mich bei ANKARA anmelden kann.
+388	Angemeldet als
+389	Abmelden
+390	Konto
+391	Du nutzt den Gastmodus. Daten bleiben nur in diesem Tab.
+392	Anmeldung wird abgeschlossen…
+393	Der Anmeldelink ist ungültig oder abgelaufen.
+394	Rolle
+395	Leser/in
+396	Einstellungen
+397	Anzeigesprache
+398	Design
+399	Dabei seit
+400	Frag ANKARA öffnen
+401	Frag ANKARA
+402	Antworten aus 212 belegten Einträgen
+403	Schließen
+404	Hallo! Frag nach einem Indikator, einer Provinz und einem Jahr. Jede Antwort verweist auf ihre Originalquelle.
+405	Frage eingeben…
+406	Senden
+407	Ganze Seite öffnen
+408	Zum Verschieben ziehen
+409	Belege werden gesucht…
+410	ANKARA ist nicht erreichbar. Bitte versuche es gleich noch einmal.
+411	Du
+415	KONTO · EINSTELLUNGEN
+416	Einstellungen
+417	Änderungen gelten sofort und werden auf diesem Gerät gespeichert.
+418	Darstellung
+419	Modus
+420	System folgen
+421	Hell
+422	Dunkel
+423	Design
+424	12 Farbdesigns aus dem ganzen Archipel. Jedes hat eine helle und eine dunkle Version.
+425	Meer
+426	Pandan
+427	Kurkuma
+428	Orchidee
+429	Guave
+430	Sogan-Batik
+431	Bali-Dämmerung
+432	Regenwald Borneo
+433	Raja Ampat
+434	Bromo-Asche
+435	Toraja
+436	Papua-Nacht
+437	Akzentfarbe
+438	Wie Design
+439	Meer
+440	Pandan
+441	Kurkuma
+442	Orchidee
+443	Guave
+444	Dämmerung
+445	Türkis
+446	Ziegelrot
+447	Textgröße
+448	Klein
+449	Normal
+450	Groß
+451	Sehr groß
+452	Beispiel: Die Luftqualität in Jakarta ist heute ungesund.
+453	Schriftart
+454	Nusantara
+455	Modern
+456	Gut lesbar
+457	Schreibmaschine
+458	Hintergrundmuster
+459	Schlicht
+460	Batik
+461	Kawung
+462	Himmel
+463	Sprache
+464	Automatisch
+465	Folgt der Sprache deines Geräts ({name}).
+466	Javanische Schrift
+467	Basa Jawa in javanischer Schrift schreiben
+468	Ist Basa Jawa gewählt, erscheint aller Text in Hanacaraka. Ausschalten für lateinische Buchstaben.
+469	Zwei Schriften bei Überschriften
+470	Seitenüberschriften zeigen beide Schriften: lateinisch, darunter javanisch. Gilt bei Indonesisch oder Basa Jawa (lateinische Buchstaben).
+471	Die javanische Schrift nutzt die Schriftart Noto Sans Javanese mit allen Vokalzeichen und gestapelten Konsonanten. Die automatische Transliteration sollte vor offizieller Nutzung von Javanisch Sprechenden geprüft werden.
+472	Zum Ausprobieren tippen
+473	z. B. Sugeng rawuh
+474	Themen, denen du folgst
+475	Wetter & Klima
+476	Wald & Torf
+477	Wasser & Meer
+478	Wildtiere
+479	Soziale Themen
+480	Wirtschaft
+481	Standort & Datenschutz
+482	Meinen Standort für „In deiner Nähe" nutzen
+483	Wird auf deinem Gerät verarbeitet, um deine Provinz zu bestimmen; Koordinaten werden nie gesendet.
+484	Verlauf aufzeichnen
+485	Angesehene Seiten und Fragen an Frag ANKARA werden in deinem Profil gespeichert. Ausschalten zum Pausieren.
+486	Standardmäßig anonym posten
+487	Gilt für neue Beiträge und Meldungen in Stimmen.
+488	Barrierefreiheit
+489	Bewegung reduzieren
+490	Schaltet Bewegungen und Übergänge ab.
+491	Hoher Kontrast
+492	Kräftigere Linien und Texte.
+493	Benachrichtigungen
+494	Auswahl wird gespeichert; der Versand folgt bald.
+495	Warnungen in meiner Region
+496	Rauch, Überschwemmungen, Erdbeben und schlechte Luftqualität.
+497	Neue Themen, denen ich folge
+498	Nur Meldungen mit Label A–B.
+499	Wöchentliche Zusammenfassung per E-Mail
+500	Jeden Montagmorgen.
+501	Antworten in Stimmen
+502	Wenn jemand auf deinen Beitrag oder deine Diskussion antwortet.
+503	ANKARA v0.2 · Einstellungen werden auf diesem Gerät gespeichert
+504	Standard wiederherstellen
+505	Darstellung auf Standard zurückgesetzt.
+506	Abmelden
+507	Profil öffnen
+508	PROFIL
+509	ANKARA-Gast
+510	Leser/in
+511	Dabei seit {date}
+512	Angemeldet als {email}
+513	Foto ändern
+514	Foto hinzufügen
+515	Foto entfernen
+516	Wird hochgeladen…
+517	Profilfoto aktualisiert.
+518	Hochladen fehlgeschlagen. Versuche ein JPG/PNG unter 10 MB.
+519	Fotos werden vor dem Hochladen auf 256×256 verkleinert.
+520	Anzeigename
+521	Namen speichern
+522	Name gespeichert.
+523	Einstellungen
+524	Anmelden
+525	Registrieren
+526	Abmelden
+527	Dein Verlauf liegt nur auf diesem Gerät. Melde dich an, um ihn geräteübergreifend in deinem Konto zu behalten.
+528	Dein Verlauf liegt in deinem Konto und ist nur für dich sichtbar.
+529	Verlauf
+530	Gefällt mir
+531	Frag ANKARA
+532	Beiträge
+533	Noch keine Texte oder Regionen geöffnet.
+534	Noch nichts mit „Gefällt mir" markiert. Tippe auf ♥ bei einem Text oder einer Regionsseite.
+535	Noch keine Fragen an Frag ANKARA.
+536	Noch keine Beiträge. Schreib im Schreibraum oder unterstütze eine Kampagne unter Spenden.
+537	Verlauf durchsuchen
+538	Der Verlauf ist pausiert. Geöffnete Seiten werden nicht aufgezeichnet.
+539	Verlauf pausieren
+540	Verlauf fortsetzen
+541	Alles löschen
+542	Alles in diesem Tab löschen? Das lässt sich nicht rückgängig machen.
+543	Aus dem Verlauf entfernen
+544	Gefällt mir nicht mehr
+545	Erneut fragen
+546	Heute
+547	Gestern
+548	Letzte 7 Tage
+549	Letzte 30 Tage
+550	Älter
+551	Region
+552	Text
+553	Frage
+554	Entwurf
+555	Kampagne unterstützt
+556	Kampagne geteilt
+557	Gefällt mir
+558	Gefällt mir
+559	Gastsitzung beenden
+560	Wird geladen…
