@@ -13,3 +13,12 @@
 .note[data-ok]{color:var(--ink)!important;background:color-mix(in srgb,var(--aksen-pandan) 40%,transparent);padding:10px 12px;border-radius:12px}
 .note:empty{padding:0;background:none}
 .alt.alt{display:flex;margin-top:4px}
+.pw{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.pw>label{margin:0!important;min-height:0!important}
+.pwBox{position:relative;display:flex;align-items:center}
+.pwBox input{padding-inline-end:56px!important;width:100%}
+.eye.eye{position:absolute;inset-inline-end:4px;width:44px;height:44px;min-height:44px;border:0!important;border-radius:10px;background:transparent!important;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:none!important;transform:none!important}
+.eye:hover,.eye[aria-pressed=true]{color:var(--ink)}
+.eye:focus-visible{outline:2px solid var(--aksen);outline-offset:-2px}
+.forgot.forgot{display:inline-flex;align-self:flex-end;justify-content:flex-end;margin:-4px 0 6px auto;font-size:14px;font-weight:700;min-height:44px;align-items:center;width:100%}
+.lead{color:var(--muted);line-height:1.6}
