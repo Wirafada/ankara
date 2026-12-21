@@ -1,0 +1,93 @@
+"use client";
+/**
+ * Menu samping (desain "dengan menu samping"): rel ikon di layar lebar + laci berkelompok di semua ukuran.
+ * Laci dibuka dengan tombol Menu di header; Esc atau klik latar menutupnya.
+ */
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  BookMarked, BookOpen, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
+  MessageCircleQuestion, PawPrint, PenLine, Settings, ShieldCheck, Trees, UserRound, Users, X,
+} from "lucide-react";
+import { useT } from "./locale";
+import css from "./sidenav.module.css";
+
+type Item = { href: string; key: string; Icon: typeof House; badge?: string };
+const GROUPS: { key: string; items: Item[] }[] = [
+  { key: "main", items: [
+    { href: "/", key: "home", Icon: House },
+    { href: "/sekitar", key: "near", Icon: LocateFixed, badge: "new" },
+    { href: "/peta", key: "map", Icon: Map },
+    { href: "/data", key: "data", Icon: ChartLine },
+  ] },
+  { key: "fields", items: [
+    { href: "/bidang/cuaca", key: "cuaca", Icon: CloudSun },
+    { href: "/bidang/hutan", key: "hutan", Icon: Trees },
+    { href: "/bidang/air", key: "air", Icon: Droplets },
+    { href: "/bidang/satwa", key: "satwa", Icon: PawPrint },
+    { href: "/bidang/sosial", key: "sosial", Icon: Users },
+    { href: "/bidang/ekonomi", key: "ekonomi", Icon: Landmark },
+    { href: "/isu/karhutla", key: "fire", Icon: Flame, badge: "!" },
+    { href: "/satwa", key: "animals", Icon: PawPrint },
+  ] },
+  { key: "community", items: [
+    { href: "/chat", key: "ask", Icon: MessageCircleQuestion },
+    { href: "/sekitar#lapor", key: "report", Icon: PenLine },
+    { href: "/entries", key: "library", Icon: BookOpen },
+    { href: "/donasi", key: "fund", Icon: HandHeart },
+  ] },
+  { key: "mod", items: [{ href: "/kurasi", key: "curate", Icon: ShieldCheck }] },
+  { key: "info", items: [
+    { href: "/profil", key: "profile", Icon: UserRound },
+    { href: "/pengaturan", key: "settings", Icon: Settings },
+    { href: "/pustaka", key: "refs", Icon: BookMarked },
+  ] },
+];
+const RAIL = ["/", "/sekitar", "/peta", "/data", "/isu/karhutla", "/bidang/ekonomi", "/satwa", "/chat", "/pustaka"];
+
+const on = (path: string, href: string) => href === "/" ? path === "/" : path === href || path.startsWith(href.split("#")[0] + "/") || path === href.split("#")[0];
+
+export default function SideNav() {
+  const t = useT("atlas");
+  const path = usePathname() ?? "/";
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const btn = opener.current;
+    panel.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", key);
+    document.documentElement.style.overflow = "hidden";
+    return () => { removeEventListener("keydown", key); document.documentElement.style.overflow = ""; btn?.focus(); };
+  }, [open]);
+  useEffect(() => { queueMicrotask(() => setOpen(false)); }, [path]);
+  const all = GROUPS.flatMap(g => g.items);
+  return <>
+    <button ref={opener} type="button" className={css.open} aria-expanded={open} aria-controls="menu-samping" onClick={() => setOpen(true)}>
+      <MenuIcon aria-hidden="true" size={20}/><span>{t("nav.menu")}</span>
+    </button>
+    <nav className={css.rail} aria-label={t("nav.rail")}>
+      {RAIL.map(href => { const it = all.find(i => i.href === href)!; return <Link prefetch={false} key={href} href={href} title={t(`nav.${it.key}`)}
+        aria-label={t(`nav.${it.key}`)} aria-current={on(path, href) ? "page" : undefined}><it.Icon aria-hidden="true" size={20}/>{it.badge === "!" && <i/>}</Link>; })}
+    </nav>
+    {open && createPortal(<div className={css.scrim} onClick={() => setOpen(false)}>
+      <div ref={panel} id="menu-samping" role="dialog" aria-modal="true" aria-label={t("nav.menu")} className={css.drawer} onClick={e => e.stopPropagation()}>
+        <div className={css.top}>
+          <b>ANKARA</b>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t("nav.close")}><X aria-hidden="true" size={20}/></button>
+        </div>
+        {GROUPS.map(g => <div key={g.key} className={css.group}>
+          <small>{t(`nav.g.${g.key}`)}</small>
+          {g.items.map(it => <Link prefetch={false} key={it.href} href={it.href} aria-current={on(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+            <it.Icon aria-hidden="true" size={19}/><span>{t(`nav.${it.key}`)}</span>
+            {it.badge && <em data-kind={it.badge}>{it.badge === "new" ? t("nav.new") : "!"}</em>}
+          </Link>)}
+        </div>)}
+      </div>
+    </div>, document.body)}
+  </>;
+}

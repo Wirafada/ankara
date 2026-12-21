@@ -1,0 +1,27 @@
+.open{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;flex:none}
+.open span{display:none}
+@media(min-width:900px){.open span{display:inline}}
+.rail{display:none}
+@media(min-width:1380px){
+  .rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px -20px #000}
+  .rail a{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--muted)}
+  .rail a:hover{background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink)}
+  .rail a[aria-current=page]{background:var(--aksen);color:#1b1e24}
+  .rail i{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--status-kritis,#C9473A)}
+}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(10,12,18,.45);backdrop-filter:blur(2px);animation:fade .2s}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);overflow-y:auto;background:var(--bg);color:var(--ink);padding:16px 14px 40px;border-right:1px solid var(--line);animation:slide .25s cubic-bezier(.2,.7,.2,1);font:15px/1.4 var(--font-isi)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px}
+.top b{font:700 20px var(--font-judul);letter-spacing:.1em}
+.top button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.group{display:grid;gap:2px;margin-top:14px}
+.group small{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);padding:0 10px 4px}
+.group a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.group a:hover{background:color-mix(in srgb,var(--line) 60%,transparent)}
+.group a[aria-current=page]{background:var(--aksen);color:#1b1e24}
+.group span{flex:1}
+.group em{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--aksen);color:#1b1e24}
+.group em[data-kind="!"]{background:#C9473A;color:#fff}
+@keyframes fade{from{opacity:0}}
+@keyframes slide{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.scrim,.drawer{animation:none}}

@@ -56,3 +56,5 @@
 .gear.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface);flex:none}
 .gear[aria-current=page]{background:var(--aksen);border-color:var(--aksen);color:#1b1e24}
 .gear:hover{transform:rotate(30deg)}
+/* Tombol Menu (menu samping) menambah satu elemen di header ponsel. */
+@media(max-width:520px){.pick select{width:58px;padding-right:4px!important;text-overflow:clip}.tools{gap:5px}.gear.gear{display:none}}
