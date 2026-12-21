@@ -29,7 +29,8 @@ export default function SiteAdmin() {
     const sb = accounts(); if (!sb || !user) return;
     const { data: p } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
     setRole(p?.role ?? "user");
-    const { data, error } = await sb.from("site_content").select("*").order("kind").order("sort");
+    if (p?.role !== "admin") { setRows([]); return; }
+    const { data, error } = await sb.from("site_content").select("id,kind,title,subtitle,url,icon,sort,visible,consent").order("kind").order("sort");
     if (error) setMsg(t("admin.noTable")); else setRows((data ?? []) as Row[]);
   }, [user, t]);
   useEffect(() => { queueMicrotask(() => void load()); }, [load]);

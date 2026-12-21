@@ -7,15 +7,25 @@ export default function Published(){
  const [list,show]=useState<Draft[]|null>();
  useEffect(()=>{
   const ctl=new AbortController();
-  let sequence=0;
+  let pending = false;
   async function refresh(){
-   const current=++sequence;
+   if (pending || ctl.signal.aborted) return;
+   pending = true;
+   const timeout = new AbortController();
+   const cancel = () => timeout.abort();
+   ctl.signal.addEventListener("abort", cancel, {once:true});
+   const timer = setTimeout(cancel, 12000);
    try{
-    const res=await fetch("/api/entries",{cache:"no-store",signal:ctl.signal});
+    const res=await fetch("/api/entries",{cache:"no-store",signal:timeout.signal});
     if(!res.ok)throw Error();
     const data=await res.json();
-    if(current===sequence&&!ctl.signal.aborted)show(data.entries.filter((d:Draft)=>d.status==="approved"));
-   }catch{if(current===sequence&&!ctl.signal.aborted)show(null);}
+    if(!ctl.signal.aborted)show(data.entries.filter((d:Draft)=>d.status==="approved"));
+   }catch{if(!ctl.signal.aborted)show(null);}
+   finally {
+    clearTimeout(timer);
+    ctl.signal.removeEventListener("abort", cancel);
+    pending = false;
+   }
   }
   void refresh();
   const timer=window.setInterval(()=>{if(!document.hidden)void refresh();},60000);
