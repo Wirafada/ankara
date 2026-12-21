@@ -43,27 +43,35 @@ const link = (s: string) => ({ url: s || null });
 
 export async function addEntry(e: Entry) {
   const member = members.find(m => m.name === e.kontributor)!;
-  const page = await call("/pages", {
-    parent: { type: "data_source_id", data_source_id: notion.katalog },
-    properties: {
-      Judul: { title: [{ type: "text", text: { content: e.judul } }] },
-      Kontributor: { relation: [{ id: member.notion }] },
-      Jenis: { select: { name: e.jenis } },
-      Provinsi: { select: { name: e.provinsi } },
-      "Wilayah detail": text(e.wilayah),
-      Aspek: { multi_select: e.aspek.map(name => ({ name })) },
-      "Tanggal data": { date: { start: e.tanggal } },
-      "Link sumber": link(e.sumber),
-      "Link arsip": link(e.arsip),
-      "File Drive": link(e.file),
-      "Label sementara": { select: { name: e.label } },
-      "Alasan label": text(e.alasan),
-      "Rawan dihapus": { checkbox: e.rawan },
-      "Konten sensitif": { checkbox: e.sensitif },
-      Status: { status: { name: "Baru" } },
-      Catatan: text(e.catatan ? `${e.catatan} · via Portal` : "Dikirim lewat Portal developer"),
-    },
+  const note = e.catatan ? `${e.catatan} · via Portal` : "Dikirim lewat Portal developer";
+  const props = (withRelation: boolean) => ({
+    Judul: { title: [{ type: "text", text: { content: e.judul } }] },
+    ...(withRelation ? { Kontributor: { relation: [{ id: member.notion }] } } : {}),
+    Jenis: { select: { name: e.jenis } },
+    Provinsi: { select: { name: e.provinsi } },
+    "Wilayah detail": text(e.wilayah),
+    Aspek: { multi_select: e.aspek.map(name => ({ name })) },
+    "Tanggal data": { date: { start: e.tanggal } },
+    "Link sumber": link(e.sumber),
+    "Link arsip": link(e.arsip),
+    "File Drive": link(e.file),
+    "Label sementara": { select: { name: e.label } },
+    "Alasan label": text(e.alasan),
+    "Rawan dihapus": { checkbox: e.rawan },
+    "Konten sensitif": { checkbox: e.sensitif },
+    Status: { status: { name: "Baru" } },
+    // Nama kontributor selalu ikut di Catatan, supaya tetap terbaca walau relasi profil gagal.
+    Catatan: text(withRelation ? note : `Kontributor: ${e.kontributor} · ${note}`),
   });
+  const create = (withRelation: boolean) => call("/pages", { parent: { type: "data_source_id", data_source_id: notion.katalog }, properties: props(withRelation) });
+  let page;
+  try {
+    page = await create(true);
+  } catch (err) {
+    // Integrasi "ANKARA Portal" belum diberi akses ke halaman profil anggota: simpan tanpa relasi daripada gagal total.
+    if (!/could not find page|object_not_found|shared with your integration/i.test((err as Error).message)) throw err;
+    page = await create(false);
+  }
   return { id: page.id as string, url: page.url as string };
 }
 
@@ -86,7 +94,7 @@ export async function recent() {
   });
   return (data.results as { id: string; url: string; created_time: string; properties: Record<string, Prop> }[]).map(r => ({
     id: r.id, url: r.url, dibuat: r.created_time,
-    judul: plain(r.properties.Judul), kontributor: plain(r.properties.Kontributor), jenis: plain(r.properties.Jenis),
+    judul: plain(r.properties.Judul), kontributor: plain(r.properties.Kontributor) || (plain(r.properties.Catatan).match(/^Kontributor: ([^·]+)/)?.[1]?.trim() ?? ""), jenis: plain(r.properties.Jenis),
     provinsi: plain(r.properties.Provinsi), label: plain(r.properties["Label sementara"]), status: plain(r.properties.Status),
   }));
 }
