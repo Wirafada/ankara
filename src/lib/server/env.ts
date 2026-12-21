@@ -31,6 +31,12 @@ export function validateServerEnv(): void {
     errors.push('CRON_SECRET must be at least 16 characters');
   }
 
+  if (process.env.GEMINI_API_KEY) {
+    console.log('[ENV] ✅ GEMINI_API_KEY detected - AI mode enabled');
+  } else {
+    console.warn('[ENV] ⚠️  GEMINI_API_KEY not set - will use local fallback mode');
+  }
+
   if (errors.length > 0) {
     throw new Error(
       `[ENV VALIDATION FAILED]\n\n${errors.map((e, i) => `  ${i + 1}. ${e}`).join('\n')}\n\n` +

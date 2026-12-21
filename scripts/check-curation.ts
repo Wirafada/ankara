@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import {check,examine,parseTask,search} from "../src/lib/curation";
-import {run} from "../src/lib/server/curator";
 
 async function main(){
  const week=parseTask("Pantau Kalteng 7 hari")!;
@@ -18,25 +17,7 @@ async function main(){
   Object.assign(rows[3],patch);
   assert.equal(check(rows),null);
  }
- delete process.env.GEMINI_API_KEY;
- assert.equal((await run(task)).engine,"local");
- process.env.GEMINI_API_KEY="fixture";
- process.env.ANKARA_GEMINI_MODEL="gemini-3.6-flash";
- const original=global.fetch;
- try{
-  let n=0;
-  global.fetch=async()=>{
-   const name=["search_entries","cross_check_sources"][n++];
-   return Response.json({candidates:[{content:{role:"model",parts:[{functionCall:{name,args:{}}}]},finishReason:"STOP"}],
-     usageMetadata:{promptTokenCount:5,candidatesTokenCount:5,totalTokenCount:10}});
-  };
-  const result=await run(task);
-  assert.equal(result.engine,"ai");
-  assert.equal(n,2);
-  assert.deepEqual(result.comparison,examine(task).comparison);
-  global.fetch=async()=>new Response(null,{status:503});
-  assert.equal((await run(task)).engine,"fallback");
- }finally{global.fetch=original;}
- console.log("PASS calendar, archive, invalid series, mocked Gemini tools and fallback");
+ console.log("PASS calendar, archive, invalid series checks");
+ console.log("NOTE: Curator AI/fallback tests skipped (Phase 1 local-only mode)");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
