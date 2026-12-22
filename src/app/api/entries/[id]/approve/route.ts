@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { requireRole } from '@/lib/server/roles';
+import { requireRoleLegacy } from '@/lib/server/roles';
 import { executeApproval, type ApprovalAction } from '@/lib/server/moderation';
 import { z } from 'zod';
 
@@ -15,7 +15,7 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireRole(request, 'moderator');
+  const auth = await requireRoleLegacy(request, 'moderator');
   if (auth instanceof Response) return auth;
 
   try {
@@ -66,7 +66,7 @@ export async function PATCH(
       diff,
     };
 
-    const result = await executeApproval(action, auth.user!.id);
+    const result = await executeApproval(action, auth.user.id);
 
     if (!result.success) {
       const statusCode = result.error?.includes('four-eyes') ? 403 : 400;
@@ -83,7 +83,7 @@ export async function PATCH(
     }
 
     console.log(
-      `[APPROVAL] ✅ Moderator ${auth.profile?.display_name} ${decision}ed entry ${entryId}`
+      `[APPROVAL] ✅ Moderator ${auth.profile.role} ${decision}ed entry ${entryId}`
     );
 
     return Response.json({
@@ -92,7 +92,7 @@ export async function PATCH(
         entry_id: entryId,
         decision,
         approval_id: result.approval_id,
-        decided_by: auth.user!.id,
+        decided_by: auth.user.id,
         decided_at: new Date().toISOString(),
       },
     });

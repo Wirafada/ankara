@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { getAuthContextFromRequest } from '@/lib/server/auth';
-import { canModerate } from '@/lib/server/roles';
+import { canModerate, type LegacyAuthContext } from '@/lib/server/roles';
 import { supabaseServer } from '@/lib/server/supabase';
 
 export const runtime = 'nodejs';
@@ -19,6 +19,15 @@ export async function GET(
     );
   }
 
+  // Convert to LegacyAuthContext for canModerate compatibility
+  const legacyAuth: LegacyAuthContext = {
+    userId: auth.user.id,
+    role: (auth.profile?.role === 'moderator' || auth.profile?.role === 'admin') ? auth.profile.role : 'user',
+    user: { id: auth.user.id },
+    profile: { role: (auth.profile?.role === 'moderator' || auth.profile?.role === 'admin') ? auth.profile.role : 'user' },
+    db: supabaseServer,
+  };
+
   try {
     const { data: run, error: runError } = await supabaseServer
       .from('agent_runs')
@@ -34,7 +43,7 @@ export async function GET(
     }
 
     const isCreator = run.started_by === auth.user.id;
-    const isModerator = canModerate(auth);
+    const isModerator = canModerate(legacyAuth);
 
     if (!isCreator && !isModerator) {
       return Response.json(

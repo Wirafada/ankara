@@ -1,15 +1,13 @@
-/** Utilitas server untuk donasi: kode, token akses, pemeriksaan gambar, rekap program. */
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Totals } from "@/lib/donasi";
 
-const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // tanpa 0/O/1/I agar tidak tertukar saat dibacakan
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; 
 export const newCode = () => "AK-" + Array.from({ length: 6 }, () => ALPHA[randomInt(ALPHA.length)]).join("");
 export const newToken = () => randomBytes(18).toString("base64url");
 export const hashToken = (t: string) => createHash("sha256").update(t).digest("hex");
 export const ipHash = (req: Request) => createHash("sha256").update((req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() + new Date().toISOString().slice(0, 10) + (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").slice(-8)).digest("hex").slice(0, 32);
 
-/** Data URL gambar raster yang benar-benar JPEG/PNG/WebP (cek byte awal), ukuran ≤ max. */
 export function rasterDataUrl(s: unknown, max = 1_500_000): string | null {
   if (typeof s !== "string" || s.length > max * 1.4) return null;
   const m = s.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
@@ -22,7 +20,6 @@ export function rasterDataUrl(s: unknown, max = 1_500_000): string | null {
   return ok ? s : null;
 }
 
-/** Rekap per program dari catatan yang sudah diverifikasi/disetujui. Melempar bila data terpotong (jangan tampilkan angka parsial). */
 export async function programTotals(db: SupabaseClient): Promise<Record<string, Totals>> {
   const [don, dis] = await Promise.all([
     db.from("donations").select("program,status,received_amount,received_books,donor_contact,code", { count: "exact" }).in("status", ["terverifikasi", "menunggu_verifikasi"]).limit(10000),

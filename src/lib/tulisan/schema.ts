@@ -1,5 +1,3 @@
-/** Skema dokumen Ruang tulis yang sama untuk editor, tampilan pembaca, dan validasi server.
- *  Dokumen disimpan sebagai JSON ProseMirror (bukan HTML), jadi format terjaga persis dan tidak ada HTML mentah yang dirender. */
 import { Extension, InputRule, Node, getSchema, mergeAttributes, type AnyExtension, type JSONContent } from "@tiptap/core";
 import { Node as PMNode } from "@tiptap/pm/model";
 import StarterKit from "@tiptap/starter-kit";

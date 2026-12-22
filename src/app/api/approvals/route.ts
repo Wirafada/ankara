@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { requireRole } from '@/lib/server/roles';
+import { requireRoleLegacy } from '@/lib/server/roles';
 import { executeApproval, type ApprovalAction } from '@/lib/server/moderation';
 import { supabaseServer } from '@/lib/server/supabase';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ const LegacyApprovalRequestSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, 'moderator');
+  const auth = await requireRoleLegacy(request, 'moderator');
   if (auth instanceof Response) return auth;
 
   try {
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       diff,
     };
 
-    const result = await executeApproval(action, auth.user!.id);
+    const result = await executeApproval(action, auth.user.id);
 
     if (!result.success) {
       const statusCode = result.error?.includes('four-eyes') ? 403 : 400;
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       approval_id: result.approval_id,
       target_id,
       decision: mappedDecision,
-      decided_by: auth.user!.id,
+      decided_by: auth.user.id,
       decided_at: new Date().toISOString(),
     });
   } catch (error) {
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, 'moderator');
+  const auth = await requireRoleLegacy(request, 'moderator');
   if (auth instanceof Response) return auth;
 
   try {

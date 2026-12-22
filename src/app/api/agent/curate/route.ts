@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { requireRole } from '@/lib/server/roles';
+import { requireRoleLegacy } from '@/lib/server/roles';
 import { curate, type CurateInput } from '@/lib/server/curator';
 import { z } from 'zod';
 
@@ -39,10 +39,10 @@ function checkCuratorRateLimit(userId: string): { allowed: boolean; resetAt?: nu
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await requireRole(request, 'editor');
+  const auth = await requireRoleLegacy(request, 'editor');
   if (auth instanceof Response) return auth;
 
-  const rateLimit = checkCuratorRateLimit(auth.user!.id);
+  const rateLimit = checkCuratorRateLimit(auth.user.id);
   if (!rateLimit.allowed) {
     return Response.json(
       {
@@ -83,10 +83,10 @@ export async function POST(request: NextRequest) {
       claim,
       region_id,
       aspect,
-      user_id: auth.user!.id,
+      user_id: auth.user.id,
     };
 
-    console.log(`[CURATOR API] Starting run for user ${auth.user!.id}: ${claim.slice(0, 50)}...`);
+    console.log(`[CURATOR API] Starting run for user ${auth.user.id}: ${claim.slice(0, 50)}...`);
 
     const result = await curate(input);
 

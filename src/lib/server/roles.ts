@@ -72,3 +72,72 @@ export async function requireRole(req: Request, permission: Permission): Promise
   if (!(ACCESS[permission] as readonly Role[]).includes(role)) return { ok: false, status: 403 };
   return { ok: true, userId: data.user.id, role, db };
 }
+
+// ============================================================================
+// LEGACY COMPATIBILITY HELPERS (for backend routes created 22 Des 2024)
+// TODO: Migrate these routes to use new permission system, then remove helpers
+// ============================================================================
+
+/** Legacy role names used in 22 Des backend */
+type LegacyRole = 'editor' | 'moderator' | 'pemeriksa' | 'admin' | 'pembaca';
+
+/** Map legacy role names to new permissions */
+const LEGACY_ROLE_TO_PERMISSION: Record<LegacyRole, Permission> = {
+  editor: 'kurasi:ajukan',
+  moderator: 'kurasi:putuskan',
+  pemeriksa: 'dana:periksa',
+  admin: 'peran:kelola',
+  pembaca: 'akun:milik-sendiri',
+};
+
+/** Compatibility type for legacy backend routes */
+export interface LegacyAuthContext {
+  userId: string;
+  role: Role;
+  user: { id: string };
+  profile: { role: Role };
+  db: ReturnType<typeof getServiceRoleSupabaseClient>;
+}
+
+/**
+ * Legacy requireRole for 22 Des backend routes.
+ * Returns AuthContext-like object or Response (matches old API).
+ * 
+ * @deprecated Use requireRole(req, 'permission:name') instead
+ */
+export async function requireRoleLegacy(
+  req: Request,
+  legacyRole: LegacyRole
+): Promise<LegacyAuthContext | Response> {
+  const permission = LEGACY_ROLE_TO_PERMISSION[legacyRole];
+  const auth = await requireRole(req, permission);
+  
+  if (!auth.ok) {
+    return Response.json(
+      {
+        error: auth.status === 401 ? 'Authentication required' : 'Insufficient permissions',
+        code: auth.status === 401 ? 'AUTH_REQUIRED' : 'FORBIDDEN',
+        required_role: legacyRole,
+      },
+      { status: auth.status }
+    );
+  }
+
+  // Transform new Allowed type to legacy AuthContext format
+  return {
+    userId: auth.userId,
+    role: auth.role,
+    user: { id: auth.userId },
+    profile: { role: auth.role },
+    db: auth.db,
+  };
+}
+
+/**
+ * Legacy helper: Check if user can moderate content.
+ * @deprecated Use requireRole(req, 'kurasi:putuskan') instead
+ */
+export function canModerate(auth: LegacyAuthContext): boolean {
+  const moderatorRoles: Role[] = ['moderator', 'admin'];
+  return moderatorRoles.includes(auth.role);
+}

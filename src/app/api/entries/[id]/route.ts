@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server';
 import { getAuthContextFromRequest } from '@/lib/server/auth';
-import { canModerate } from '@/lib/server/roles';
+import { canModerate, type LegacyAuthContext } from '@/lib/server/roles';
 import { fetchDraftWithEvidence } from '@/lib/server/moderation';
+import { supabaseServer } from '@/lib/server/supabase';
 
 export const runtime = 'nodejs';
 
@@ -27,7 +28,16 @@ export async function GET(
     if (draft.status === 'pending' || draft.status === 'needs_edit') {
       const auth = await getAuthContextFromRequest(request);
       
-      if (!canModerate(auth)) {
+      // Convert to LegacyAuthContext for canModerate compatibility
+      const legacyAuth: LegacyAuthContext = {
+        userId: auth.user?.id || '',
+        role: (auth.profile?.role === 'moderator' || auth.profile?.role === 'admin') ? auth.profile.role : 'user',
+        user: { id: auth.user?.id || '' },
+        profile: { role: (auth.profile?.role === 'moderator' || auth.profile?.role === 'admin') ? auth.profile.role : 'user' },
+        db: supabaseServer,
+      };
+      
+      if (!canModerate(legacyAuth)) {
         return Response.json(
           {
             error: 'Access denied',

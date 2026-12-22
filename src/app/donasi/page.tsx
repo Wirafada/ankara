@@ -10,7 +10,7 @@ import base from "../daerah/regional.module.css";
 import space from "../guest/space.module.css";
 import { rupiah } from "@/lib/donasi";
 import { BookArt, Bar, EMPTY, ProgramArt, STATUS_PROG, usePublic } from "./kit";
-import Ledger from "./Ledger";
+import LedgerComponent from "./LedgerView";
 import Gallery from "./penyaluran/Gallery";
 import a from "./aksi.module.css";
 
@@ -80,6 +80,6 @@ export default function Aksi() {
 
       <section className={a.sec}><p className={a.row} style={{ gap: 14 }}><Link href="/donasi/status">Cek status donasi →</Link><Link href="/penghargaan">Papan penghargaan →</Link><Link href="/donasi/kelola">Konsol pengurus →</Link></p></section>
     </div></div>
-    <div className={space.space} style={{ marginTop: 40 }}><Ledger/></div>
+    <div className={space.space} style={{ marginTop: 40 }}><LedgerComponent/></div>
   </main>;
 }

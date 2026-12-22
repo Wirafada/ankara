@@ -5,12 +5,12 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { ARTICLES, sourceOf, type Article } from "@/app/baca/articles";
 import type { Aspect, Grade } from "@/app/atlas/data";
 import { provinces } from "@/app/atlas/data";
-import { getServerSupabaseClient } from "./supabase";
+import { getServiceRoleSupabaseClient } from "./supabase";
 
 const ASPECT_OF: Record<string, Aspect> = { udara: "cuaca", cuaca: "cuaca", hutan: "hutan", gambut: "hutan", air: "air", laut: "air", satwa: "satwa", sosial: "sosial", ekonomi: "ekonomi" };
 const toAspect = (s?: string | null): Aspect => { const k = Object.keys(ASPECT_OF).find(w => (s ?? "").toLowerCase().includes(w)); return k ? ASPECT_OF[k] : "sosial"; };
 const toGrade = (s?: string | null): Grade => (["A", "B", "C", "D"].find(g => (s ?? "").trim().toUpperCase().startsWith(g)) ?? "C") as Grade;
-const toRegion = (s?: string | null) => provinces.find(p => p.name.toLowerCase() === (s ?? "").toLowerCase().trim())?.slug ?? "indonesia";
+const toRegion = (s?: string | null) => provinces.find((p: { name: string; slug: string }) => p.name.toLowerCase() === (s ?? "").toLowerCase().trim())?.slug ?? "indonesia";
 const okUrl = (u?: string | null) => { try { const x = new URL(u ?? ""); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; } catch { return null; } };
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
@@ -18,11 +18,11 @@ type Row = Record<string, string | null | undefined>;
 
 export async function fromSupabase(signal:AbortSignal = AbortSignal.timeout(6000)): Promise<Article[]> {
   try {
-    const { data, error } = await getServerSupabaseClient().from("articles")
+    const { data, error } = await getServiceRoleSupabaseClient().from("articles")
       .select("id,kind,title,url,summary,region,aspect,label,image_url,image_credit,discussion_url,author,published_at,type")
       .eq("status", "published").order("published_at", { ascending: false }).limit(200).abortSignal(signal);
     if (error || !data) return [];
-    return (data as Row[]).flatMap(r => { const url = okUrl(r.url); return url && r.title ? [{
+    return (data as Row[]).flatMap((r: Row) => { const url = okUrl(r.url); return url && r.title ? [{
       id: "db-" + r.id, kind: (r.kind === "penulis" ? "penulis" : "katalog") as Article["kind"], title: r.title, url, host: host(url), source: sourceOf(host(url)),
       region: r.region || "indonesia", aspect: toAspect(r.aspect), label: toGrade(r.label), reason: r.summary ?? "",
       image: okUrl(r.image_url), imageCredit: r.image_credit ?? null, discussion: okUrl(r.discussion_url), author: r.author ?? null, date: r.published_at?.slice(0, 10) ?? null, type: r.type ?? null,
@@ -37,7 +37,7 @@ async function fromKatalog(): Promise<Article[]> {
     const res = await fetch(new URL("/api/ekspor", base), { next: { revalidate: 600 }, signal: AbortSignal.timeout(6000) });
     if (!res.ok) return [];
     const { rows } = await res.json() as { rows: Row[] };
-    return rows.flatMap(r => { const url = okUrl(r.sumber); return url && r.judul ? [{
+    return rows.flatMap((r: Row) => { const url = okUrl(r.sumber); return url && r.judul ? [{
       id: "kt-" + (r.id ?? "").replace(/-/g, "").slice(0, 12), kind: "katalog" as const, title: r.judul, url, host: host(url), source: sourceOf(host(url)),
       region: toRegion(r.provinsi), aspect: toAspect(r.aspek), label: toGrade(r.label), type: r.jenis ?? null, date: r.dibuat?.slice(0, 10) ?? null,
       reason: [r.jenis, r.wilayah].filter(Boolean).join(" · ") + " · dikumpulkan Tim Data ANKARA, label sementara menunggu moderator.",
@@ -51,13 +51,13 @@ async function fromKatalog(): Promise<Article[]> {
 /** Tulisan penulis yang sudah disetujui moderator (tabel posts, migrasi 007). */
 async function fromPosts(): Promise<Article[]> {
   try {
-    const db = getServerSupabaseClient();
+    const db = getServiceRoleSupabaseClient();
     const { data, error } = await db.from("posts").select("id,title,synopsis,aspect,region,published_at,author_id").eq("status", "published").order("published_at", { ascending: false }).limit(100);
     if (error || !data?.length) return [];
-    const { data: people } = await db.from("profiles").select("id,display_name").in("id", Array.from(new Set(data.map(p => p.author_id))));
-    return data.map(p => ({ id: "t-" + p.id, kind: "penulis" as const, title: p.title, url: "/baca/tulisan?id=" + p.id, host: "ankara", source: "Ruang tulis ANKARA",
+    const { data: people } = await db.from("profiles").select("id,display_name").in("id", Array.from(new Set(data.map((p: { author_id: string }) => p.author_id))));
+    return data.map((p: { id: string; title: string; synopsis: string | null; aspect: string | null; region: string | null; published_at: string | null; author_id: string }) => ({ id: "t-" + p.id, kind: "penulis" as const, title: p.title, url: "/baca/tulisan?id=" + p.id, host: "ankara", source: "Ruang tulis ANKARA",
       region: p.region || "indonesia", aspect: toAspect(p.aspect), label: "B" as Grade, reason: p.synopsis || "Tulisan penulis ANKARA yang sudah ditinjau moderator.",
-      author: people?.find(x => x.id === p.author_id)?.display_name || "Penulis ANKARA", date: p.published_at?.slice(0, 10) ?? null, image: null, type: "Tulisan" }));
+      author: people?.find((x: { id: string; display_name: string | null }) => x.id === p.author_id)?.display_name || "Penulis ANKARA", date: p.published_at?.slice(0, 10) ?? null, image: null, type: "Tulisan" }));
   } catch { return []; }
 }
 

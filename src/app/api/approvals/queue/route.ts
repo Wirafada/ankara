@@ -1,11 +1,11 @@
 import { NextRequest } from 'next/server';
-import { requireRole } from '@/lib/server/roles';
+import { requireRoleLegacy } from '@/lib/server/roles';
 import { fetchModerationQueue } from '@/lib/server/moderation';
 
 export const runtime = 'nodejs';
 
 export async function GET(request: NextRequest) {
-  const auth = await requireRole(request, 'moderator');
+  const auth = await requireRoleLegacy(request, 'moderator');
   if (auth instanceof Response) return auth;
 
   try {
