@@ -1,42 +1,48 @@
 import s from "./flight.module.css";
 
-// One server-rendered ornament for both the initial document and soft navigation.
+// The pierced ornament, eye and spaces between feathers show the actual page.
 export default function Cenderawasih() {
   return <div aria-hidden="true" className={s.badge} data-bird="">
-    <svg viewBox="-8 -8 216 132" width="160" height="98" fill="none">
+    <svg viewBox="0 0 300 212" width="300" height="212" fill="currentColor" fillRule="evenodd">
+      <defs>
+        <clipPath id="ankara-plumes">
+          <path d="M0 0H300V212H128V130L154 113V98L114 74H0Z"/>
+        </clipPath>
+      </defs>
       <g className={s.twig}>
-        <path d="M195 96Q165 78 137 85T79 92M161 84Q177 82 181 69" stroke="#c99358" strokeWidth="3.2" strokeLinecap="round"/>
-        <path fill="#78c89f" d="M176 80Q174 65 191 61Q189 75 176 80M165 85Q181 76 194 85Q181 91 165 85M99 92Q88 81 75 84Q85 95 99 92"/>
+        <path d="M49 153Q91 139 144 148Q140 151 134 150Q95 144 49 153"/>
+        <path d="M76 148Q48 150 36 134Q57 131 76 148M81 148Q65 167 43 160Q54 149 81 148"/>
       </g>
       <g className={s.glide}>
         <g className={s.bob}>
-          <g className={s.far}>
-            <path fill="#a34230" d="M136 58Q145 31 104 10L109 20L95 15L105 29L94 25Q107 47 136 58"/>
+          <g clipPath="url(#ankara-plumes)"><g className={s.tail}>
+            <path fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"
+              d="M142 108C185 120 226 145 257 131C284 119 291 152 276 150C264 148 275 139 282 151C292 169 275 171 273 164C271 155 288 164 284 176C280 189 265 177 274 176C286 174 289 194 277 192"/>
+            <path d="M142 109C190 124 238 159 273 145C241 165 190 130 142 115ZM141 116C186 133 236 173 274 161C237 179 182 138 141 122ZM136 121C184 146 232 186 272 177C229 191 183 152 135 126ZM135 127Q226 193 276 191Q224 199 132 131Z"/>
+            <path d="M201 174Q237 199 258 196Q270 192 278 201Q258 192 253 200Q246 196 237 195Q221 191 201 174"/>
           </g>
-          <g className={s.feet} stroke="#efb064" strokeWidth="2.7" strokeLinecap="round">
-            <path d="M127 69L124 81L120 87L129 86M136 69L135 79L132 85L141 84"/>
           </g>
-          <g className={s.tail}>
-            <path stroke="#f7d890" strokeWidth="1.3" d="M116 62C72 44 38 106 10 68M113 65C70 58 56 110 22 86"/>
-            <path fill="#e9802e" d="M121 58C79 42 69 91 20 78C60 103 99 72 121 58"/>
-            <path fill="#ffbe39" d="M120 59C75 30 60 89 14 61C49 103 91 58 120 59"/>
-            <path fill="#fff2ad" d="M115 58C70 36 60 79 26 65C56 89 88 48 115 58"/>
-            <path fill="#fbd461" d="M124 62C91 62 77 106 38 90C84 117 109 75 124 62"/>
-            <path d="M116 59Q88 72 74 82M107 57Q85 56 62 68" stroke="#fff0aa" strokeWidth="2"/>
+          <g className={s.feet} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+            <path d="M105 120L108 136L97 145Q91 141 89 149M97 145Q101 142 103 149M124 123L127 138L115 146Q110 142 108 149M115 146Q121 144 122 150"/>
           </g>
-          <path fill="#913b2d" d="M87 64Q108 61 119 48L142 42Q154 65 139 74Q126 83 107 67L90 71Z"/>
-          <path fill="#fff0aa" d="M117 51Q127 43 133 33C142 20 160 26 160 40L145 52Z"/>
-          <path fill="#82c6da" d="M156 37Q171 38 181 46L155 43Z"/>
-          <path fill="#12302e" d="M134 46Q141 32 152 33L160 39Q158 51 145 58Z"/>
-          <path fill="#27b58d" d="M128 49Q143 57 157 45Q156 60 142 65Q134 61 128 49"/>
-          <path fill="#94e7b7" d="M140 58Q150 57 155 52Q151 60 143 61Z"/>
-          <circle cx="150" cy="38" r="3.7" fill="#ffc760"/><circle cx="150.6" cy="38" r="2.5" fill="#101a24"/>
-          <circle cx="151.4" cy="37" r=".9" fill="white"/>
-          <g className={s.wing}>
-            <path fill="#672439" d="M133 54C119 37 100 36 69 31Q75 40 89 44L74 42Q82 51 96 53L83 52Q96 65 113 63Q130 65 133 54"/>
-            <path fill="#c65339" d="M132 54Q121 33 80 35Q97 47 112 52L95 51Q110 63 132 54"/>
-            <path fill="#f49049" d="M132 53Q123 38 99 39Q113 49 132 53"/>
+          <g clipPath="url(#ankara-plumes)"><g className={s.wing}>
+            <path d="M84 87C124 59 167 18 248 15C195 33 154 54 119 90ZM131 68Q165 37 214 23Q169 32 131 68"/>
+            <path d="M104 92Q178 38 250 55Q190 57 136 99ZM151 73Q178 59 212 55Q181 55 151 73"/>
+            <path d="M130 94Q175 71 213 76Q177 80 151 105Z"/>
           </g>
+          </g>
+          <path d="M18 105C14 96 36 76 63 78Q79 63 107 77C131 81 159 92 168 115Q159 113 152 116Q157 120 164 121C140 139 100 135 79 114Q64 97 55 94Q34 92 22 100C27 97 30 105 24 108Q19 109 18 105Z
+            M22 98Q35 86 58 86L62 82Q37 83 22 98Z
+            M64 87Q72 77 85 84Q78 92 64 87Z
+            M69 79Q80 70 90 83Q81 75 69 79Z
+            M89 90C98 77 119 83 113 95C110 102 99 98 103 92Q105 97 109 94C114 86 98 82 89 90Z
+            M90 97C77 87 97 83 97 95Q91 89 90 97Z
+            M126 113C110 127 94 104 109 100C122 96 126 111 116 112C109 113 106 104 114 104C108 110 119 111 118 106C115 96 100 108 112 115Q119 119 126 113Z
+            M132 114Q125 99 115 97Q133 94 141 106C143 114 133 114 134 107Q138 111 138 107Q133 100 125 100Q131 104 132 114Z
+            M149 114Q143 101 135 96Q153 100 149 114Z
+            M82 106a2 2 0 1 0 4 0a2 2 0 1 0-4 0M89 113a2 2 0 1 0 4 0a2 2 0 1 0-4 0M98 118a2 2 0 1 0 4 0a2 2 0 1 0-4 0M108 122a2 2 0 1 0 4 0a2 2 0 1 0-4 0M119 124a2 2 0 1 0 4 0a2 2 0 1 0-4 0M130 123a2 2 0 1 0 4 0a2 2 0 1 0-4 0M141 120a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+          <circle cx="74" cy="85" r="2.5"/>
+          <path d="M72 76C51 58 48 51 58 37Q56 55 79 54C105 52 98 32 88 39C81 44 92 50 91 42C101 52 77 56 79 42C81 25 112 33 99 54Q117 40 111 31Q128 48 97 62C109 58 114 64 110 71Q104 62 94 74L81 75C74 64 70 58 61 55Q63 64 72 76ZM81 63Q85 71 96 61Q89 65 81 63"/>
         </g>
       </g>
     </svg>

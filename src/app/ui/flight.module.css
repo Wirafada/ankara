@@ -1,11 +1,11 @@
 .badge {
   position:fixed;
-  inset:calc(env(safe-area-inset-top) + 76px) 0 auto;
-  margin-inline:auto;
-  width:124px;
-  border-radius:50px;
-  background:#10232e;
-  border:1px solid #b69253;
+  inset:0;
+  margin:auto;
+  width:min(clamp(108px,25vw,174px),42dvh,50vw);
+  height:fit-content;
+  color:var(--ink);
+  color:color-mix(in srgb,var(--ink) 84%,var(--aksen));
   pointer-events:none;
   z-index:44;
   opacity:0;
@@ -17,28 +17,25 @@
 @media(prefers-reduced-motion:no-preference) {
   :global(html:not(.lite):not([data-motion="kurang"])) {
     .badge{transition:opacity .18s .65s,visibility 0s .84s}
-    .glide{transform-origin:129px 56px;transition:transform .36s cubic-bezier(.2,.7,.4,1.18)}
-    .feet{transform-origin:131px 68px;transition:transform .18s}
-    .tail{transform-origin:116px 60px;transition:transform .44s}
-    .wing,.far{transform-origin:131px 54px;transition:transform .25s .06s}
-    .wing{transform:rotate(-26deg) scale(.79,.82)}
-    .far{transform:scale(.22)}
-    .twig{transition:transform .22s ease-out}
+    .glide{transform-origin:105px 102px;transition:transform .36s cubic-bezier(.2,.7,.4,1.14)}
+    .feet{transform-origin:113px 122px;transition:transform .18s}
+    .tail{transform-origin:143px 113px;transition:transform .45s}
+    .wing{transform-origin:116px 89px;transform:rotate(34deg) scale(.69,.52);transition:transform .28s}
+    .twig{transition:opacity .18s,transform .22s ease-out}
   }
   :global(html[data-flight]:not(.lite):not([data-motion="kurang"])) {
     .badge{transition:opacity .12s}
-    .twig{transform:translateY(45px)}
-    .glide{transform:translate(-3px,-3px) rotate(10deg);transition:none}
-    .feet{transform:rotate(68deg) scale(.6)}
-    .bob{animation:float .96s ease-in-out infinite alternate}
-    .tail{animation:plume .96s ease-in-out infinite alternate}
-    .wing{animation:beat .48s ease-in-out infinite}
-    .far{animation:beat .48s -.04s ease-in-out infinite}
+    .twig{opacity:0;transform:translateY(14px)}
+    .glide{transform:translateY(-6px) rotate(-4deg);transition:none}
+    .feet{transform:rotate(-74deg) scale(.26)}
+    .bob{animation:float .92s ease-in-out infinite alternate}
+    .tail{animation:plume .92s ease-in-out infinite alternate}
+    .wing{animation:beat .58s ease-in-out infinite}
   }
 }
-@keyframes float{from{transform:translate(-2px,1px)}to{transform:translate(5px,-6px)}}
-@keyframes plume{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+@keyframes float{from{transform:translate(2px,1px)}to{transform:translate(-5px,-5px)}}
+@keyframes plume{from{transform:rotate(-9deg)}to{transform:rotate(3deg)}}
 @keyframes beat{
-  0%,100%{transform:rotate(13deg) scaleY(.80)}
-  48%{transform:rotate(-30deg) scaleY(-.52)}
+  0%,100%{transform:rotate(4deg) scaleY(.84)}
+  48%{transform:rotate(20deg) scale(.91,-.87)}
 }
