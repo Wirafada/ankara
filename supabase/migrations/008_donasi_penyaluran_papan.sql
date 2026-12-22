@@ -103,19 +103,19 @@ create table if not exists public.distributions (
 );
 create index if not exists distributions_program_idx on public.distributions (program, status, occurred desc);
 
-create table if not exists public.audit_log (
+create table if not exists public.audit_donasi (
   id bigint generated always as identity primary key,
   at timestamptz not null default now(),
   actor uuid, action text not null, entity text not null, entity_id text not null, detail jsonb not null default '{}'
 );
-create index if not exists audit_entity_idx on public.audit_log (entity, entity_id, at desc);
+create index if not exists audit_entity_idx on public.audit_donasi (entity, entity_id, at desc);
 
 alter table public.programs enable row level security;
 alter table public.payment_channels enable row level security;
 alter table public.donations enable row level security;
 alter table public.distributions enable row level security;
-alter table public.audit_log enable row level security;
-revoke all on public.payment_channels, public.donations, public.distributions, public.audit_log from anon, authenticated;
+alter table public.audit_donasi enable row level security;
+revoke all on public.payment_channels, public.donations, public.distributions, public.audit_donasi from anon, authenticated;
 drop policy if exists "programs: baca" on public.programs;
 create policy "programs: baca" on public.programs for select using (true);
 grant select on public.programs to anon, authenticated;
@@ -142,7 +142,7 @@ begin
     received_amount = case when decision='terverifikasi' and r.kind='dana' then got_amount else null end,
     received_books = case when decision='terverifikasi' and r.kind='buku' then got_books else null end
   where id = d;
-  insert into public.audit_log(actor, action, entity, entity_id, detail)
+  insert into public.audit_donasi(actor, action, entity, entity_id, detail)
     values (actor, decision, 'donation', d::text, jsonb_build_object('code', r.code, 'expected', r.amount + r.unique_add, 'received', got_amount, 'books', got_books, 'reason', why));
   return true;
 end $$;
@@ -155,7 +155,7 @@ begin
   select * into r from public.payment_channels where id = c for update;
   if not found or r.status <> 'draf' or actor is null or actor = r.created_by then return false; end if;
   update public.payment_channels set status='aktif', activated_by=actor, activated_at=now() where id = c;
-  insert into public.audit_log(actor, action, entity, entity_id, detail) values (actor, 'aktifkan', 'channel', c::text, jsonb_build_object('label', r.label, 'kind', r.kind));
+  insert into public.audit_donasi(actor, action, entity, entity_id, detail) values (actor, 'aktifkan', 'channel', c::text, jsonb_build_object('label', r.label, 'kind', r.kind));
   return true;
 end $$;
 
@@ -176,7 +176,7 @@ begin
     if r.amount > money_left or r.books > books_left then return false; end if;
   end if;
   update public.distributions set status=decision, reviewed_by=actor, reason=why, decided_at=now() where id = x;
-  insert into public.audit_log(actor, action, entity, entity_id, detail) values (actor, decision, 'distribution', x::text, jsonb_build_object('amount', r.amount, 'books', r.books, 'reason', why));
+  insert into public.audit_donasi(actor, action, entity, entity_id, detail) values (actor, decision, 'distribution', x::text, jsonb_build_object('amount', r.amount, 'books', r.books, 'reason', why));
   return true;
 end $$;
 

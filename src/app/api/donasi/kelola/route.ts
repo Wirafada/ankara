@@ -12,7 +12,7 @@ async function who(req: Request): Promise<Allowed | null> {
   return null;
 }
 const money = (w: Allowed) => w.role === "admin" || w.role === "reviewer";
-const log = (w: Allowed, action: string, entity: string, id: string, detail: object = {}) => w.db.from("audit_log").insert({ actor: w.userId, action, entity, entity_id: id, detail });
+const log = (w: Allowed, action: string, entity: string, id: string, detail: object = {}) => w.db.from("audit_donasi").insert({ actor: w.userId, action, entity, entity_id: id, detail });
 
 export async function GET(req: Request) {
   await connection();
@@ -67,7 +67,7 @@ export async function GET(req: Request) {
     return json({ totals, byMethod, byDay });
   }
   if (tab === "log") {
-    const { data } = await db.from("audit_log").select("at,actor,action,entity,entity_id,detail").order("at", { ascending: false }).limit(200);
+    const { data } = await db.from("audit_donasi").select("at,actor,action,entity,entity_id,detail").order("at", { ascending: false }).limit(200);
     return json({ rows: data ?? [] });
   }
   return json({ ok: false }, 400);

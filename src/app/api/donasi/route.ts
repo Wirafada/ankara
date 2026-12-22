@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       status: "menunggu_bayar", idempotency: d.idempotency, ip_hash: ip, expires_at: new Date(Date.now() + HOLD_HOURS * 3600_000).toISOString(),
     });
     if (!error) {
-      await db.from("audit_log").insert({ actor: user, action: "janji", entity: "donation", entity_id: code, detail: { program: d.program, kind: d.kind, amount: d.amount ?? null, books: d.books ?? null, method } });
+      await db.from("audit_donasi").insert({ actor: user, action: "janji", entity: "donation", entity_id: code, detail: { program: d.program, kind: d.kind, amount: d.amount ?? null, books: d.books ?? null, method } });
       return json({ ok: true, code, token, total: d.kind === "dana" ? d.amount! + uniqueAdd : null, uniqueAdd }, 201);
     }
     if (error.code === "23505" && /idempotency/.test(error.message)) return json({ ok: false, error: "Janji ini sudah dibuat." }, 409);

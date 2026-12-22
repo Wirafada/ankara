@@ -15,6 +15,6 @@ export async function POST(req: Request) {
   if (!d || d.access_hash !== hashToken(p.data.t)) return Response.json({ ok: false }, { status: 404 });
   if (!["menunggu_bayar", "menunggu_verifikasi", "kedaluwarsa"].includes(d.status)) return Response.json({ ok: false, error: "Donasi ini sudah diproses." }, { status: 409 });
   const { error } = await db.from("donations").update({ proof, status: "menunggu_verifikasi", updated_at: new Date().toISOString() }).eq("id", d.id).in("status", ["menunggu_bayar", "menunggu_verifikasi", "kedaluwarsa"]);
-  if (!error) await db.from("audit_log").insert({ action: "unggah_bukti", entity: "donation", entity_id: p.data.kode, detail: {} });
+  if (!error) await db.from("audit_donasi").insert({ action: "unggah_bukti", entity: "donation", entity_id: p.data.kode, detail: {} });
   return Response.json({ ok: !error }, { status: error ? 500 : 200 });
 }

@@ -60,5 +60,5 @@ const baca = (await q("select * from ankara_board('baca','1970-01-01')")).rows[0
 ok(Number(baca.score) === 30, "baca dibatasi 30 per hari (45 → 30)");
 const all = (await q("select * from ankara_board('keseluruhan','1970-01-01')")).rows;
 ok(all.length === 2 && Number(all[0].score) > 0, "papan keseluruhan menggabungkan persentil");
-const logs = (await q("select count(*)::int n from audit_log")).rows[0].n; ok(logs >= 5, "setiap keputusan tercatat di log audit (" + logs + ")");
+const logs = (await q("select count(*)::int n from audit_donasi")).rows[0].n; ok(logs >= 5, "setiap keputusan tercatat di log audit (" + logs + ")");
 console.log(n, "uji selesai");
