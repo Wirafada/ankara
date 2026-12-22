@@ -1,0 +1,44 @@
+.badge {
+  position:fixed;
+  inset:calc(env(safe-area-inset-top) + 76px) 0 auto;
+  margin-inline:auto;
+  width:124px;
+  border-radius:50px;
+  background:#10232e;
+  border:1px solid #b69253;
+  pointer-events:none;
+  z-index:44;
+  opacity:0;
+  visibility:hidden;
+  contain:layout paint;
+}
+.badge svg{display:block;width:100%;height:auto}
+:global(html[data-flight]) .badge{visibility:visible;opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  :global(html:not(.lite):not([data-motion="kurang"])) {
+    .badge{transition:opacity .18s .65s,visibility 0s .84s}
+    .glide{transform-origin:129px 56px;transition:transform .36s cubic-bezier(.2,.7,.4,1.18)}
+    .feet{transform-origin:131px 68px;transition:transform .18s}
+    .tail{transform-origin:116px 60px;transition:transform .44s}
+    .wing,.far{transform-origin:131px 54px;transition:transform .25s .06s}
+    .wing{transform:rotate(-26deg) scale(.79,.82)}
+    .far{transform:scale(.22)}
+    .twig{transition:transform .22s ease-out}
+  }
+  :global(html[data-flight]:not(.lite):not([data-motion="kurang"])) {
+    .badge{transition:opacity .12s}
+    .twig{transform:translateY(45px)}
+    .glide{transform:translate(-3px,-3px) rotate(10deg);transition:none}
+    .feet{transform:rotate(68deg) scale(.6)}
+    .bob{animation:float .96s ease-in-out infinite alternate}
+    .tail{animation:plume .96s ease-in-out infinite alternate}
+    .wing{animation:beat .48s ease-in-out infinite}
+    .far{animation:beat .48s -.04s ease-in-out infinite}
+  }
+}
+@keyframes float{from{transform:translate(-2px,1px)}to{transform:translate(5px,-6px)}}
+@keyframes plume{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+@keyframes beat{
+  0%,100%{transform:rotate(13deg) scaleY(.80)}
+  48%{transform:rotate(-30deg) scaleY(-.52)}
+}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { MenuDrawer } from "./ui/SideNav";
 import { Preferences } from "./guest/Menu";
 import { NavigationIntent } from "./ui/NavLink";
+import Cenderawasih from "./ui/Cenderawasih";
 import Motion from "./ui/Motion";
 import AskBubble from "./ui/AskBubble";
 import SiteFooter from "./ui/SiteFooter";
@@ -36,6 +37,7 @@ export default function RootLayout({
     <html lang="id" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: bootScript }}/></head>
       <body>
+        <Cenderawasih/>
         {children}
         <SiteFooter/>
         <MenuDrawer controls={<Preferences/>}/>

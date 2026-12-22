@@ -6,7 +6,17 @@ import { useEffect, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
 import { useMessages } from "./locale";
 
+let pendingLinks = 0;
 function Feedback() {
+  useEffect(() => {
+    const root = document.documentElement.dataset;
+    pendingLinks++;
+    const timer = window.setTimeout(() => { root.flight = "nav"; }, 160);
+    return () => {
+      window.clearTimeout(timer);
+      if (--pendingLinks === 0 && root.flight === "nav") delete root.flight;
+    };
+  }, []);
   const text = useMessages().me.loading;
   return createPortal(
     <div data-nav-progress="" role="status"><span>{text}</span></div>,
