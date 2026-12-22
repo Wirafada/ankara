@@ -15,7 +15,7 @@
 .scrim::backdrop{background:rgba(10,12,18,.55)}
 .preferences{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .preferences select{width:100%;font-size:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px}
-.drawer{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);overflow-y:auto;background:var(--bg);color:var(--ink);padding:16px 14px 40px;border-right:1px solid var(--line);animation:slide .25s cubic-bezier(.2,.7,.2,1);font:15px/1.4 var(--font-isi)}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);overflow-y:auto;background:var(--bg);color:var(--ink);padding:16px 14px 40px;border-right:1px solid var(--line);;font:15px/1.4 var(--font-isi)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px}
 .top b{font:700 20px var(--font-judul);letter-spacing:.1em}
 .top button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -28,7 +28,11 @@
 .group em{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--aksen);color:#1b1e24}
 .group em[data-kind="!"]{background:#C9473A;color:#fff}
 @keyframes fade{from{opacity:0}}
-@keyframes slide{from{transform:translateX(-100%)}}
+html:has(.scrim[open]),body:has(.scrim[open]){overflow:hidden}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :global(html:not(.lite)):not([data-motion="kurang"]) .scrim[open] .drawer{animation:slide .11s ease-out}
+}
+@keyframes slide{from{transform:translateX(-10px);opacity:.9}}
 @media(prefers-reduced-motion:reduce){.scrim,.drawer{animation:none}}
 
 .drawer{overscroll-behavior:contain;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}

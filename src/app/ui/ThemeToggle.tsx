@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useId, useSyncExternalStore } from "react";
 import { setPrefs, usePrefs } from "./prefs";
 import { useMessages } from "./locale";
 import css from "./toggle.module.css";
@@ -24,6 +24,7 @@ export function useDark() {
 
 /** Sakelar terang/gelap: siang dengan matahari, malam dengan bulan dan bintang, di atas lanskap gunung, sawah dan laut. */
 export default function ThemeToggle() {
+  const uid = useId();
   const dark = useDark();
   const m = useMessages();
   const label = m.shell.theme + ": " + (dark ? m.regional.modes.gelap : m.regional.modes.terang);
@@ -33,17 +34,17 @@ export default function ThemeToggle() {
       onClick={() => setPrefs({ mode: dark ? "terang" : "gelap" })}>
       <svg viewBox="0 0 88 40" aria-hidden="true" className={css.scene}>
         <defs>
-          <linearGradient id="tg-day" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={uid + "-day"} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#8EC8EE"/><stop offset="1" stopColor="#FBE3A6"/>
           </linearGradient>
-          <linearGradient id="tg-night" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={uid + "-night"} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#141C3A"/><stop offset="1" stopColor="#4A3466"/>
           </linearGradient>
-          <clipPath id="tg-pill"><rect width="88" height="40" rx="20"/></clipPath>
+          <clipPath id={uid + "-pill"}><rect width="88" height="40" rx="20"/></clipPath>
         </defs>
-        <g clipPath="url(#tg-pill)">
-          <rect width="88" height="40" fill="url(#tg-day)"/>
-          <rect width="88" height="40" fill="url(#tg-night)" className={css.night}/>
+        <g clipPath={`url(#${uid}-pill)`}>
+          <rect width="88" height="40" fill={`url(#${uid}-day)`}/>
+          <rect width="88" height="40" fill={`url(#${uid}-night)`} className={css.night}/>
           <g className={css.stars} fill="#FFF7D6">
             <circle cx="14" cy="9" r="1"/><circle cx="26" cy="5" r=".8"/><circle cx="36" cy="12" r="1.1"/>
             <circle cx="22" cy="15" r=".7"/><circle cx="46" cy="7" r=".8"/>

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { MenuDrawer } from "./ui/SideNav";
+import { Preferences } from "./guest/Menu";
 import Motion from "./ui/Motion";
 import AskBubble from "./ui/AskBubble";
 import SiteFooter from "./ui/SiteFooter";
@@ -35,6 +37,7 @@ export default function RootLayout({
       <body>
         {children}
         <SiteFooter/>
+        <MenuDrawer controls={<Preferences/>}/>
         <Motion/>
         <Fonts/>
         <DualScript/>

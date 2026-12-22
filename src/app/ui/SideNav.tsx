@@ -5,8 +5,8 @@
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import {
   Award, BookMarked, BookOpen, Building2, NotebookPen, Crosshair, LayoutTemplate, Megaphone, ScrollText, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
   MessageCircleQuestion, PawPrint, PenLine, Settings, ShieldCheck, Trees, UserRound, Users, X,
@@ -59,21 +59,56 @@ const RAIL = ["/", "/sekitar", "/peta", "/data", "/isu/karhutla", "/bidang/ekono
 
 const on = (path: string, href: string) => href === "/" ? path === "/" : path === href || path.startsWith(href.split("#")[0] + "/") || path === href.split("#")[0];
 
-export default function SideNav({ controls }: { controls: React.ReactNode }) {
+const all = GROUPS.flatMap(g => g.items);
+let openMenu: (() => void) | undefined;
+
+export default function SideNav() {
   const t = useT("atlas");
   const path = usePathname() ?? "/";
-  const [open, setOpen] = useState(false);
+  return <>
+    <button aria-label={t("nav.menu")} type="button" className={css.open} aria-haspopup="dialog" aria-controls="menu-samping" onClick={e => { e.currentTarget.focus({ preventScroll: true }); openMenu?.(); }}>
+      <MenuIcon aria-hidden="true" size={20}/><span>{t("nav.menu")}</span>
+    </button>
+    <nav className={css.rail} aria-label={t("nav.rail")}>
+      {RAIL.map(href => { const it = all.find(i => i.href === href)!; return <Link prefetch={false} key={href} href={href} title={t(`nav.${it.key}`)}
+        aria-label={t(`nav.${it.key}`)} aria-current={on(path, href) ? "page" : undefined}><it.Icon aria-hidden="true" size={20}/>{it.badge === "!" && <i/>}</Link>; })}
+    </nav>
+  </>;
+}
+
+// Keep one dialog across route changes. Build its contents at idle, never
+// prefetch the full set of destinations just because the drawer is ready.
+export function MenuDrawer({ controls }: { controls: ReactNode }) {
+  const t = useT("atlas");
+  const path = usePathname() ?? "/";
   const panel = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
-    if (!open) return;
-    const btn = opener.current;
+    if (ready) return;
+    if (typeof window.requestIdleCallback === "function") {
+      const task = window.requestIdleCallback(() => setReady(true), { timeout: 1500 });
+      return () => window.cancelIdleCallback(task);
+    }
+    const timer = setTimeout(() => setReady(true), 400);
+    return () => clearTimeout(timer);
+  }, [ready]);
+
+  useLayoutEffect(() => {
+    openMenu = () => {
+      if (!ready) flushSync(() => setReady(true));
+      const dialog = panel.current;
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      dialog.querySelector("button")?.focus({ preventScroll: true });
+    };
+    return () => { openMenu = undefined; };
+  }, [ready]);
+
+  useLayoutEffect(() => { panel.current?.close(); }, [path]);
+
+  useEffect(() => {
     const dialog = panel.current;
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    const bodyOverflow = document.body.style.overflow;
-    dialog?.showModal();
-    dialog?.querySelector("button")?.focus({ preventScroll: true });
     const wrapFocus = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || !dialog) return;
       const nodes = Array.from(dialog.querySelectorAll<HTMLElement>(
@@ -86,42 +121,26 @@ export default function SideNav({ controls }: { controls: React.ReactNode }) {
       }
     };
     dialog?.addEventListener("keydown", wrapFocus);
-    root.style.overflow = document.body.style.overflow = "hidden";
-    return () => {
-      dialog?.removeEventListener("keydown", wrapFocus);
-      dialog?.close();
-      root.style.overflow = previous;
-      document.body.style.overflow = bodyOverflow;
-      btn?.focus({ preventScroll: true });
-    };
-  }, [open]);
-  useEffect(() => { queueMicrotask(() => setOpen(false)); }, [path]);
-  const all = GROUPS.flatMap(g => g.items);
-  return <>
-    <button aria-label={t("nav.menu")} ref={opener} type="button" className={css.open} aria-expanded={open} aria-controls="menu-samping" onClick={() => setOpen(true)}>
-      <MenuIcon aria-hidden="true" size={20}/><span>{t("nav.menu")}</span>
-    </button>
-    <nav className={css.rail} aria-label={t("nav.rail")}>
-      {RAIL.map(href => { const it = all.find(i => i.href === href)!; return <Link prefetch={false} key={href} href={href} title={t(`nav.${it.key}`)}
-        aria-label={t(`nav.${it.key}`)} aria-current={on(path, href) ? "page" : undefined}><it.Icon aria-hidden="true" size={20}/>{it.badge === "!" && <i/>}</Link>; })}
-    </nav>
-    {open && createPortal(<dialog ref={panel} className={css.scrim} onCancel={() => setOpen(false)}
-      onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}
+    return () => dialog?.removeEventListener("keydown", wrapFocus);
+  }, [ready]);
+
+  if (!ready) return null;
+  return <dialog ref={panel} className={css.scrim}
+      onClick={e => { if (e.target === e.currentTarget) panel.current?.close(); }}
       id="menu-samping" aria-label={t("nav.menu")}>
       <div tabIndex={-1} className={css.drawer}>
         <div className={css.top}>
           <b>ANKARA</b>
-          <button type="button" onClick={() => setOpen(false)} aria-label={t("nav.close")}><X aria-hidden="true" size={20}/></button>
+          <button type="button" onClick={() => panel.current?.close()} aria-label={t("nav.close")}><X aria-hidden="true" size={20}/></button>
         </div>
         <div className={css.preferences}>{controls}</div>
         {GROUPS.map(g => <div key={g.key} className={css.group}>
           <small>{t(`nav.g.${g.key}`)}</small>
-          {g.items.map(it => <Link prefetch={false} key={it.href} href={it.href} aria-current={on(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+          {g.items.map(it => <Link prefetch={false} key={it.href} href={it.href} aria-current={on(path, it.href) ? "page" : undefined} onNavigate={() => panel.current?.close()}>
             <it.Icon aria-hidden="true" size={19}/><span>{t(`nav.${it.key}`)}</span>
             {it.badge && <em data-kind={it.badge}>{it.badge === "new" ? t("nav.new") : it.badge === "demo" ? "demo" : "!"}</em>}
           </Link>)}
         </div>)}
       </div>
-    </dialog>, document.body)}
-  </>;
+    </dialog>;
 }
