@@ -363,7 +363,8 @@
     "mobile": "Bottom navigation",
     "skip": "Skip to content",
     "guest": "Guest",
-    "settings": "Settings"
+    "settings": "Settings",
+    "back": "Back"
   },
   "landing": {
     "tag": "Nusantara Health Numbers",

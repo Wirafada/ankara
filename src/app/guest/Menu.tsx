@@ -9,6 +9,7 @@ import { displayName, useAccount } from "../ui/account";
 import styles from "./space.module.css";
 import nav from "../ui/nav.module.css";
 import SideNav from "../ui/SideNav";
+import BackButton from "../ui/BackButton";
 
 const links = [
   { href: "/", key: "home", Icon: House },
@@ -37,6 +38,7 @@ export default function Menu() {
     <a className={nav.skip} href="#isi">{s.skip}</a>
     <header data-shell="" className={`${styles.menu} ${nav.bar}`}>
       <SideNav/>
+      <BackButton label={s.back}/>
       <Link prefetch={false} href="/" className={nav.brand} aria-label="ANKARA">
         <span className={nav.mark} aria-hidden="true"/>
         <span className={nav.word}>ANKARA</span>
