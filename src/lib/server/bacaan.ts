@@ -16,11 +16,11 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
 type Row = Record<string, string | null | undefined>;
 
-async function fromSupabase(): Promise<Article[]> {
+export async function fromSupabase(signal:AbortSignal = AbortSignal.timeout(6000)): Promise<Article[]> {
   try {
     const { data, error } = await getServerSupabaseClient().from("articles")
       .select("id,kind,title,url,summary,region,aspect,label,image_url,image_credit,discussion_url,author,published_at,type")
-      .eq("status", "published").order("published_at", { ascending: false }).limit(200);
+      .eq("status", "published").order("published_at", { ascending: false }).limit(200).abortSignal(signal);
     if (error || !data) return [];
     return (data as Row[]).flatMap(r => { const url = okUrl(r.url); return url && r.title ? [{
       id: "db-" + r.id, kind: (r.kind === "penulis" ? "penulis" : "katalog") as Article["kind"], title: r.title, url, host: host(url), source: sourceOf(host(url)),
