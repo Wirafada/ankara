@@ -9,7 +9,9 @@ import k from "../../../messages/kurasi.json";
 import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
 import {money, regions} from "../donasi/ledger";
-import { useEffect, useState } from "react";
+import { takeQuestion } from "../ui/question";
+import { useAssistant } from "../ui/useAssistant";
+import { useEffect, useRef, useState } from "react";
 import { useMessages, useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import base from "../daerah/regional.module.css";
@@ -58,23 +60,46 @@ type Turn = { id: number; q: string; deep: boolean };
 const HKEY = "ankara.ask.v1";
 
 /** Jawaban model: bukti dari data terukur + Ruang baca, dirangkum Gemini dengan kutipan [n·label]. */
+function Directory({q}:{q:string}){
+  const copy=useAssistant();
+  const links = [
+    ["Satu Data Indonesia","https://data.go.id/"],
+    ["BPS · Statistik Indonesia","https://www.bps.go.id/assets/publication/2026/02/27/a43f03f45543dc4e9942f44c/statistik-indonesia-2026.html"]
+  ];
+  if(/banjir|gempa|bencana|longsor|risiko|karhutla|flood/i.test(q))links.unshift(["BNPB · InaRISK","https://inarisk.bnpb.go.id/"]);
+  if(/cuaca|iklim|hujan|suhu|weather|gempa/i.test(q))links.unshift(["BMKG","https://www.bmkg.go.id/"]);
+  return <section><p>{copy.next}</p><div className={r.chips}>
+    {links.map(([title,href])=><a key={href} className={r.chip} href={href} target="_blank" rel="noopener noreferrer">{title} ↗</a>)}
+  </div></section>;
+}
+
 function Model({ q, deep }: { q: string; deep: boolean }) {
   const t = useT("atlas");
+  const copy = useAssistant();
+  const [attempt,retry] = useState(0);
+  const [stopped,stop] = useState(false);
   const [res, set] = useState<{ engine: string; text: string | null; sources: Src[] } | null>();
   useEffect(() => {
+    if(stopped)return;
     const ctrl = new AbortController();
-    fetch("/api/tanya", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ q: q.slice(0, 300), deep }) })
-      .then(x => x.ok ? x.json() : Promise.reject()).then(set).catch(() => { if (!ctrl.signal.aborted) set(null); });
-    return () => ctrl.abort();
-  }, [q, deep]);
-  if (res === undefined) return <p className={r.engine}><Sparkles size={14} aria-hidden="true"/>{deep ? t("ask.researching") : t("ask.thinking")}</p>;
-  if (res === null) return <p>{t("ask.error")}</p>;
-  if (!res.sources.length) return <p>{t("ask.noSource")}</p>;
+    const timer = setTimeout(()=>{ctrl.abort();set(null);},deep?33000:23000);
+    fetch("/api/tanya", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ q, deep }) })
+      .then(x => x.ok ? x.json() : Promise.reject()).then(data=>{
+        if(!Array.isArray(data?.sources))throw Error();
+        if(!ctrl.signal.aborted)set(data);
+      }).catch(() => { if (!ctrl.signal.aborted) set(null); }).finally(()=>clearTimeout(timer));
+    return () => {clearTimeout(timer);ctrl.abort();};
+  }, [q, deep, attempt, stopped]);
+  if(stopped||res===null)return <div>{stopped?copy.cancel:t("ask.error")} <button className={r.chip} onClick={()=>{set(undefined);stop(false);retry(n=>n+1);}}>{copy.retry}</button></div>;
+  if (res === undefined) return <div><p className={r.engine}><Sparkles size={14} aria-hidden="true"/>{deep ? t("ask.researching") : t("ask.thinking")}</p><button className={r.chip} onClick={()=>stop(true)}>{copy.stop}</button></div>;
+  if (!res.sources.length) return <><p>{t("ask.noSource")} {copy.help}</p><Directory q={q}/></>;
   return <div className={r.turnA}>
     <span className={r.engine}><Sparkles size={14} aria-hidden="true"/>{res.engine === "ai" ? t("ask.byModel") : t("ask.byIndex")}</span>
     {res.text ? <p className={r.answer}>{res.text}</p> : <p>{t("ask.fallback")}</p>}
+    <p>{copy.limit} {deep && copy.deep}</p>
     <div className={r.srcGrid}>{res.sources.map(s => <a key={s.n} className={r.srcCard} href={s.id ? "/baca/" + s.id : s.url} target={s.id ? undefined : "_blank"} rel="noopener noreferrer">
-      <span className={r.grade} style={{ background: GRADE_COLOR[s.label] }}>{s.n}</span><span><b>{s.title.slice(0, 110)}</b><br/><small>{s.kind === "data" ? t("ask.official") : s.source} · {s.label}</small></span></a>)}</div>
+      <span className={r.grade} style={{ background: GRADE_COLOR[s.label] }}>{s.n}</span><span><b>{s.title}</b><br/><small>{s.kind === "data" ? t("ask.official") : s.source} · {s.label}</small></span></a>)}</div>
+    {deep&&<Directory q={q}/>}
   </div>;
 }
 
@@ -82,8 +107,8 @@ function Local({ query, run }: { query: string; run: (v: string) => void }) {
   const t = useT("ask");
   const result = lookup(query);
   if (parseTask(query)) return <Monitor query={query} run={run}/>;
-  if (/^(pantau|periksa)\b/i.test(query)) return <p>{k.explain}</p>;
-  if (/\b(dana|donasi|saldo)\b/i.test(query)) return <Funds query={query}/>;
+  if (/^pantau\b/i.test(query)) return <p>{k.explain}</p>;
+  if (/^(dana|donasi|saldo)\b/i.test(query)) return <Funds query={query}/>;
   if (!result || !result.records.length) return null;
   return <section>
     <h2 style={{ fontSize: 18 }}>{t("found", {count:result.records.length})}</h2>
@@ -95,26 +120,37 @@ function Local({ query, run }: { query: string; run: (v: string) => void }) {
     </div>)}</dl>
   </section>;
 }
-const localOnly = (q: string) => Boolean(parseTask(q)) || /^(pantau|periksa)\b/i.test(q) || /\b(dana|donasi|saldo)\b/i.test(q);
+const localOnly = (q: string) => Boolean(parseTask(q)) || /^pantau\b/i.test(q) || /^(dana|donasi|saldo)\b/i.test(q);
 
 export default function Ask() {
   const {mode} = usePrefs();
   const at = useT("atlas"), t = useT("ask");
   const { state } = useGuest();
+  const copy = useAssistant();
+  const historyPanel=useRef<HTMLDetailsElement>(null);
+  const latest=useRef<HTMLDivElement>(null);
+  const serial=useRef(0);
   const [input, setInput] = useState("");
   const [deep, setDeep] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [past, setPast] = useState<string[]>([]);
+  useEffect(()=>{
+    if(turns.length) latest.current?.scrollIntoView({block:"start",behavior:"instant"});
+  },[turns]);
   const [hour, setHour] = useState(9);
   useEffect(() => {
-    queueMicrotask(() => { setHour(new Date().getHours()); try { setPast(JSON.parse(localStorage.getItem(HKEY) || "[]")); } catch { /* kosong */ } });
+    queueMicrotask(() => { setHour(new Date().getHours()); try { const list:unknown=JSON.parse(localStorage.getItem(HKEY) || "[]");if(Array.isArray(list))setPast([...new Set(list.filter(x=>typeof x==="string"&&x.trim().length>=2&&x.length<=300))].slice(0,30)); } catch { /* kosong */ } });
+    const draft = takeQuestion();
+    if(draft){queueMicrotask(()=>setInput(draft));return;}
     const q = new URLSearchParams(location.search).get("q")?.slice(0, 300);
     if (q) queueMicrotask(() => run(q));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   function run(value: string) {
     const q = value.trim();
-    if (!q) return;
-    setTurns(prev => [...prev, { id: Date.now(), q, deep }]);
+    if (q.length<2 || q.length>300) return;
+    if(historyPanel.current)historyPanel.current.open=false;
+    const id=++serial.current;
+    setTurns(prev => [...prev, { id, q, deep }]);
     setInput("");
     setPast(prev => { const next = [q, ...prev.filter(x => x !== q)].slice(0, 30); try { localStorage.setItem(HKEY, JSON.stringify(next)); } catch { /* penuh */ } return next; });
     record("ask"); void track("ask", {ref:"", title:q.slice(0,300), url:"/chat", meta:{type:"ask"}});
@@ -130,33 +166,34 @@ export default function Ask() {
       <Menu/>
       <div className={r.ask}>
         <aside className={r.askSide} aria-label={at("ask.history")}>
-          <button className={r.newChat} onClick={() => setTurns([])}><MessageSquarePlus size={18} aria-hidden="true"/>{at("ask.new")}</button>
-          <h2><History size={13} aria-hidden="true"/> {at("ask.history")}</h2>
+          <button className={r.newChat} onClick={() => {setTurns([]);setInput("");setDeep(false);if(historyPanel.current)historyPanel.current.open=false; document.getElementById("question")?.focus();}}><MessageSquarePlus size={18} aria-hidden="true"/>{at("ask.new")}</button>
+          <details ref={historyPanel} ><summary><History size={15} aria-hidden="true"/> {at("ask.history")} ({past.length})</summary>
           {past.length ? <ul>{past.map(q => <li key={q}><button onClick={() => run(q)} title={q}>{q}</button></li>)}</ul> : <p className={base.muted} style={{ fontSize: 13.5 }}>{at("ask.noHistory")}</p>}
           <h2>{at("ask.tools")}</h2>
           <ul><li><Link prefetch={false} href="/kurasi" className={r.chip} style={{ width: "100%" }}><FileSearch size={15} aria-hidden="true"/>{k.desk}</Link></li></ul>
-          <p className={base.muted} style={{ fontSize: 12.5 }}>{t("scope", {count})}</p>
+          <p className={base.muted} style={{ fontSize: 12.5 }}>{copy.scope.replace("{count}",String(count))}</p></details>
         </aside>
         <div className={r.askMain}>
           <div className={r.askScroll} aria-live="polite">
             {!turns.length ? <>
-              <div className={r.greet}><div className={r.orb} aria-hidden="true"/><small>{greet}</small><h1>{at("ask.headline")}</h1><p className={base.muted}>{t("intro")}</p></div>
+              <div className={r.greet}><div className={r.orb} aria-hidden="true"/><small>{greet}</small><h1>{at("ask.headline")}</h1><p className={base.muted}>{copy.intro}</p></div>
               <div className={r.suggest}>{cards.map(c => <button key={c.b} onClick={() => run(c.s)}><c.Icon size={20} aria-hidden="true"/><b>{c.b}</b><span>{c.s}</span></button>)}</div>
-              <div className={r.chips} style={{ justifyContent: "center" }}>{([t("second"), t("third"), t("fourth"), k.history] as string[]).map(q => <button key={q} className={r.chip} onClick={() => run(q)}>{q}</button>)}</div>
-            </> : turns.map(x => <div key={x.id} style={{ display: "grid", gap: 12 }}>
+              <div className={r.chips} style={{ justifyContent: "center" }}>{([t("second"), t("third"), t("fourth"), k.history, copy.comparison, copy.more] as string[]).map(q => <button key={q} className={r.chip} onClick={() => run(q)}>{q}</button>)}</div>
+            </> : turns.map(x => <div ref={x===turns.at(-1)?latest:null} className={r.turn} key={x.id} style={{ display: "grid", gap: 12 }}>
               <p className={r.turnQ}>{x.q}</p>
               <Local query={x.q} run={run}/>
               {!localOnly(x.q) && <Model q={x.q} deep={x.deep}/>}
             </div>)}
           </div>
+          {turns.length>0&&<div className={r.chips}>{[copy.comparison,copy.more].map(q=><button key={q} className={r.chip} onClick={()=>run(q)}>{q}</button>)}</div>}
           <form className={r.composer} onSubmit={e => { e.preventDefault(); run(input); }}>
             <label htmlFor="question" className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{t("label")}</label>
             <textarea id="question" rows={2} value={input} maxLength={300} placeholder={t("placeholder")} onChange={e => setInput(e.target.value)}
-              onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(input); } }}/>
+              onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); run(input); } }}/>
             <div className={r.composerBar}>
               <button type="button" className={r.chip} aria-pressed={deep} onClick={() => setDeep(!deep)}><Sparkles size={15} aria-hidden="true"/>{at("ask.deep")}</button>
               <Link prefetch={false} href="/baca" className={r.chip}><Newspaper size={15} aria-hidden="true"/>{at("read.title")}</Link>
-              <button className={r.send} disabled={!input.trim()} aria-label={t("submit")}><ArrowUp size={20}/></button>
+              <button className={r.send} disabled={input.trim().length<2} aria-label={t("submit")}><ArrowUp size={20}/></button>
             </div>
           </form>
         </div>
