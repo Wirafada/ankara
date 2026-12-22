@@ -174,6 +174,13 @@ export default function Settings() {
 
       <section className={css.card} aria-labelledby="st-a11y">
         <h2 id="st-a11y">{t.a11y}</h2>
+        <div className={css.switchRow}>
+          <label htmlFor="render-mode"><b>{t.renderMode[0]}</b></label>
+          <select id="render-mode" value={p.render} style={{ minHeight: 44, color: "var(--ink)", background: "var(--surface)" }}
+            onChange={e => set({ render: e.target.value as Prefs["render"] })}>
+            {["auto", "lite", "full"].map((v, i) => <option key={v} value={v}>{t.renderMode[i + 1]}</option>)}
+          </select>
+        </div>
         <Switch on={p.motion} label={t.motion} sub={t.motionSub} onChange={v => set({ motion: v })}/>
         <Switch on={p.contrast} label={t.contrast} sub={t.contrastSub} onChange={v => set({ contrast: v })}/>
       </section>

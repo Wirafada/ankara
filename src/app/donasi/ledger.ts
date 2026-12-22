@@ -9,7 +9,7 @@ export const input=z.object({
 });
 export type Entry=Omit<z.infer<typeof input>,"reference">&{id:string;media:string;decided_at:string};
 export type Review=Entry&{reference:string;suggestion:number|null};
-export function totals(rows:Entry[]){
+export function totals(rows:Pick<Entry, "amount" | "category">[]){
   let received=0,spent=0;
   for(const row of rows){
     if(!Number.isSafeInteger(row.amount)||row.amount<=0) throw Error();
