@@ -3,7 +3,7 @@
  * Menu samping (desain "dengan menu samping"): rel ikon di layar lebar + laci berkelompok di semua ukuran.
  * Laci dibuka dengan tombol Menu di header; Esc atau klik latar menutupnya.
  */
-import Link from "next/link";
+import Link from "./NavLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";

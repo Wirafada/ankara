@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "../ui/NavLink";
 import { usePathname } from "next/navigation";
 import { Languages, BookOpen, HandHeart, House, Map, MessageCircleQuestion, PenLine, Settings, UserRound } from "lucide-react";
 import { useGuest } from "./session";
