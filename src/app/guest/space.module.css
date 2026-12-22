@@ -20,3 +20,11 @@
 .space time{font-variant-numeric:tabular-nums;color:var(--muted)}
 .space :is(p,small){line-height:1.65}
 @media(max-width:580px){.menu.menu{gap:6px 12px}.menu strong{width:100%}.space .row{gap:8px}}
+.space :is(input,select,textarea){font-size:max(1rem,16px)}
+.space form button[type=submit]{min-height:44px}
+.space :is(section,article,form){max-width:100%}
+.space :is(a,summary){min-height:44px}
+@media(max-width:479px){
+  .space form button[type=submit]{width:100%}
+  .space section{padding:16px}
+}

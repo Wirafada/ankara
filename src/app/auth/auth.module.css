@@ -1,4 +1,4 @@
-.wrap{display:grid;place-items:center;min-height:min(70vh,640px)}
+.wrap{display:grid;place-items:center;min-height:min(70svh,640px)}
 .card{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px;
   box-shadow:0 24px 60px rgba(15,20,28,.08)}
 .card h1{font-size:clamp(28px,3vw,36px)!important}

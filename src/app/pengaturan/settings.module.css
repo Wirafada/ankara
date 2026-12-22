@@ -81,3 +81,6 @@ html[dir=rtl] .switch[aria-checked=true] span{transform:translateX(-24px)}
 @media (max-width:640px){.modes{gap:8px}.modeLabel{font-size:12px}.card{padding:16px}}
 .card small,.foot small,.aksaraHero small{text-transform:none;letter-spacing:0}
 .head{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
+.switch.switch{height:44px;min-height:44px;background-clip:padding-box;border-block:6px solid transparent}
+.switchRow{flex-wrap:wrap;overflow-wrap:anywhere}
+.switchRow>span{min-width:0}

@@ -70,6 +70,16 @@ export default function Menu() {
         </Link>
       </div>
     </header>
+    <BottomNav/>
+    {error && <p role="alert">{m.guest.blocked}</p>}
+    <span id="isi" className={nav.anchor}/>
+  </>;
+}
+
+export function BottomNav() {
+  const s = useMessages().shell;
+  const path = usePathname() ?? "/";
+  return (
     <nav data-shell="" aria-label={s.mobile} className={nav.dock}>
       {mobile.map(key => {
         const { href, Icon } = links.find(l => l.key === key)!;
@@ -80,7 +90,5 @@ export default function Menu() {
         </Link>;
       })}
     </nav>
-    {error && <p role="alert">{m.guest.blocked}</p>}
-    <span id="isi" className={nav.anchor}/>
-  </>;
+  );
 }

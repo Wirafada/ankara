@@ -1,4 +1,5 @@
 "use client";
+import { BottomNav } from "../../guest/Menu";
 import {setPrefs,usePrefs} from "../../ui/prefs";
 import {useEffect,useRef,useState} from "react";
 import {useGuest,update} from "../../guest/session";
@@ -113,7 +114,7 @@ export default function Sketch({offline=false}:{offline?:boolean}){
  const {mode:pref}=usePrefs();
  const mode=offline?(dark===null?"sistem":dark?"gelap":"terang"):pref;
  return <main className="sketch" data-mode={mode} lang={locale} onPointerMove={e=>{
- if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(e.pointerType!=="mouse"||!matchMedia("(hover: hover) and (pointer: fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const el=e.currentTarget;el.style.setProperty("--px",e.clientX+"px");el.style.setProperty("--py",e.clientY+"px");
  }}>
  <div className="frame">
@@ -137,6 +138,6 @@ export default function Sketch({offline=false}:{offline?:boolean}){
  <details><summary>{t.detail}</summary>{[t.parts,t.train,t.left].map((v,i)=><div key={v} className="between">{v}<b>{rupiah([5000000,2400000,11000000][i])}</b></div>)}</details>
  <details><summary>{t.news} · 1</summary><p>{t.update}</p></details></section>
  <Wall t={t} locale={locale}/></div></div>
- {!offline&&<a href="/donasi">← {t.back}</a>}
+ {!offline&&<><a href="/donasi">← {t.back}</a><BottomNav/></>}
  </div></main>;
 }
