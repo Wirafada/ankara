@@ -8,7 +8,7 @@ import {parseTask} from "@/lib/curation";
 import k from "../../../messages/kurasi.json";
 import Menu from "../guest/Menu";
 import { record, useGuest } from "../guest/session";
-import {money, regions, totals, type Entry} from "../donasi/ledger";
+import {money, regions} from "../donasi/ledger";
 import { useEffect, useState } from "react";
 import { useMessages, useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
@@ -22,28 +22,32 @@ function Funds({query}:{query:string}) {
   const area = regions.find(r => new RegExp("^(dana|donasi|saldo) ("+
     (r==="DKI Jakarta"?"(dki )?jakarta":r==="Jawa Barat"?"jabar|jawa barat":"kalteng|kalimantan tengah")+
     ")\\??$","i").test(query));
-  const [rows,setRows]=useState<Entry[]|null>();
+  type Summary = {region:string; latest:string|null; totals:number[]};
+  const [summary,setSummary]=useState<Summary|null>();
   const t=useT("ask"), tr=useT("fund");
   const f=useMessages().fund;
   useEffect(()=>{
     if(!area)return;
     const ctrl=new AbortController();
-    fetch("/api/dana",{signal:ctrl.signal,cache:"no-store"})
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    let active = true;
+    fetch("/api/dana?area="+encodeURIComponent(area),{signal:ctrl.signal,cache:"no-store"})
       .then(async res=>{
         if(!res.ok)throw Error();
-        const data:Entry[]=(await res.json()).rows;
-        const selected=data.filter(r=>r.region===area);
-        totals(selected);
-        if(!ctrl.signal.aborted)setRows(selected);
-      }).catch(()=>{if(!ctrl.signal.aborted)setRows(null);});
-    return ()=>ctrl.abort();
+        const data:Summary=await res.json();
+        if(data.region!==area || !Array.isArray(data.totals) || data.totals.length!==3 ||
+          !data.totals.every(n=>Number.isSafeInteger(n) && n>=0) ||
+          data.totals[0]-data.totals[1]!==data.totals[2]) throw Error();
+        if(active)setSummary(data);
+      }).catch(()=>{if(active)setSummary(null);}).finally(()=>clearTimeout(timer));
+    return ()=>{active=false;clearTimeout(timer);ctrl.abort();};
   },[area]);
   if(!area)return <p>{t("fundHelp")}</p>;
-  if(!rows?.length)return <p>{area} · {rows===undefined?f.loading:rows===null?f.unavailable:f.empty}</p>;
-  const [income,cost,balance]=totals(rows).map(n=>money.format(n));
+  if(!summary?.latest)return <p>{area} · {summary===undefined?f.loading:summary===null?f.unavailable:f.empty}</p>;
+  const [income,cost,balance]=summary.totals.map(n=>money.format(n));
   return <section><h2>{f.status}</h2>
     <p>{tr("summary",{area,income,cost,balance})}</p>
-    <a href={"/donasi#d-"+rows[0].id}>{f.history} ↗</a>
+    <a href={"/donasi#d-"+summary.latest}>{f.history} ↗</a>
   </section>;
 }
 

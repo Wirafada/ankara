@@ -45,7 +45,7 @@ export default function DataView() {
     <div className={css.head}><div><span className={css.tag}>{t("data.tag")}</span><h1>{t("data.title")}</h1><p className={css.muted}>{t("data.lead")}</p></div></div>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
       <label className={css.pill} style={{ cursor: "default" }}>{t("data.scope")}
-        <select value={scope} onChange={e => { setScope(e.target.value); setHov(-1); }} style={{ font: "inherit", border: 0, background: "none", color: "inherit", minHeight: 40 }}>
+        <select value={scope} onChange={e => { setScope(e.target.value); setHov(-1); }} style={{ font: "inherit", border: 0, background: "none", color: "inherit", minHeight: 44 }}>
           <option value="nasional">{t("data.national")}</option>
           {provinces.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
         </select></label>
@@ -73,8 +73,8 @@ export default function DataView() {
         <div className={css.legend} style={{ marginBottom: 8 }}>{data.map(d => <span key={d.k}><i style={{ background: d.c, height: 4 }}/>{d.label}</span>)}</div>
         {!table ? <div style={{ position: "relative" }}>
           <svg viewBox="0 0 900 290" role="img" aria-label={t("data.chartAria")} style={{ width: "100%", height: "auto", display: "block" }}
-            onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); const vx = (e.clientX - r.left) / r.width * 900; setHov(Math.max(0, Math.min(N - 1, Math.round((vx - 44) / 800 * (N - 1))))); }}
-            onMouseLeave={() => setHov(-1)}>
+            onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); const vx = (e.clientX - r.left) / r.width * 900; setHov(Math.max(0, Math.min(N - 1, Math.round((vx - 44) / 800 * (N - 1))))); }}
+            onPointerLeave={e => { if (e.pointerType === "mouse") setHov(-1); }}>
             {[0, 25, 50, 75, 100].map(v => <g key={v}><line x1="44" x2="844" y1={Y(v)} y2={Y(v)} stroke="var(--line)"/>
               <text x="36" y={Y(v) + 4} textAnchor="end" style={{ font: "11px var(--font-isi)", fill: "var(--muted)" }}>{v}</text></g>)}
             {Array.from({ length: N }, (_, i) => i).filter(i => N !== 30 || i % 5 === 0).map(i => <text key={i} x={X(i)} y="276" textAnchor="middle" style={{ font: "11px var(--font-isi)", fill: "var(--muted)" }}>{N === 12 ? MONTHS[i] : i + 1}</text>)}
@@ -88,7 +88,7 @@ export default function DataView() {
           </svg>
           {hov >= 0 && <div className={css.panel} role="status" style={{ position: "absolute", top: 4, left: `min(${X(hov) / 9 + 2}%, 70%)`, padding: "8px 12px", pointerEvents: "none", boxShadow: "0 8px 24px -14px #000" }}>
             <b>{xl(hov)}</b>{data.map(d => <div key={d.k} style={{ display: "flex", gap: 8, alignItems: "center" }}><i style={{ width: 10, height: 10, borderRadius: 3, background: d.c }}/>{d.label}: <b>{d.vals[hov]}</b></div>)}</div>}
-        </div> : <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontVariantNumeric: "tabular-nums" }}>
+        </div> : <div tabIndex={0} role="region" aria-label={t("data.showTable")} style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontVariantNumeric: "tabular-nums" }}>
           <thead><tr><th style={{ textAlign: "left", padding: 8 }}>{t("data.when")}</th>{data.map(d => <th key={d.k} style={{ textAlign: "right", padding: 8 }}>{d.label}</th>)}</tr></thead>
           <tbody>{data[0].vals.map((_, i) => <tr key={i} style={{ borderTop: "1px solid var(--line)" }}><td style={{ padding: 8 }}>{xl(i)}</td>{data.map(d => <td key={d.k} style={{ textAlign: "right", padding: 8 }}>{d.vals[i]}</td>)}</tr>)}</tbody>
         </table></div>}
@@ -100,7 +100,7 @@ export default function DataView() {
       <div className={css.head}><div><span className={css.tag}>{t("data.moversTag")}</span><h2 id="bergerak">{t("data.moversTitle")} <Sample/></h2></div></div>
       <div className={css.three}>{movers.map(({ p, d }, i) => { const a = ASPECTS[i % 6]; const v = health(p.slug, a.key);
         return <Link prefetch={false} key={p.slug} href={"/daerah/" + p.slug} className={css.card}>
-          <div className={css.cardTop}><b>{p.name}</b><span style={{ color: d < 0 ? STATUS_COLOR[4] : STATUS_COLOR[0], fontWeight: 800 }}>{d > 0 ? "▲" : "▼"} {Math.abs(d)}</span></div>
+          <div className={css.cardTop}><b>{p.name}</b><span style={{ color: `color-mix(in srgb, var(--ink) 75%, ${d < 0 ? STATUS_COLOR[4] : STATUS_COLOR[0]})`, fontWeight: 800 }}>{d > 0 ? "▲" : "▼"} {Math.abs(d)}</span></div>
           <small className={css.muted}>{a.label} · {v}/100</small><Mini vals={series(i * 9 + 5, 12, v, 12)} color={a.scene[1]}/></Link>; })}</div>
     </section>
   </main>;
