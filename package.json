@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "test:db": "node supabase/tests/008_donasi.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.145",
@@ -47,6 +48,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/leaflet": "^1.9.23",
     "@types/mapbox-gl": "^3.4.1",

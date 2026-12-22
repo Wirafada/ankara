@@ -1,86 +1,85 @@
 "use client";
-import {useEffect,useState} from "react";
+/** Aksi ANKARA: program donasi uang & buku, rekap terverifikasi, cara dana dijaga, penyaluran berfoto, pendukung terbaru,
+ *  lalu laporan kas kampanye wilayah (sistem lama) di bawahnya. Semua angka berasal dari catatan yang sudah diverifikasi. */
 import Link from "next/link";
-import {useMessages,useT} from "../ui/locale";
-import id from "../../../messages/id.json";
-import Campaign,{Landscape,type Partner} from "./Campaign";
-import cover from "./campaign.module.css";
-import Space from "../guest/Space";
-import {record} from "../guest/session";
-import css from "../guest/space.module.css";
-import {type Entry,money,regions,totals} from "./ledger";
+import { ArrowRight, BookOpen, Camera, HandCoins, ShieldCheck, Users } from "lucide-react";
+import Menu from "../guest/Menu";
+import { usePrefs } from "../ui/prefs";
+import "../../../public/aset/tema/theme.css";
+import base from "../daerah/regional.module.css";
+import space from "../guest/space.module.css";
+import { rupiah } from "@/lib/donasi";
+import { BookArt, Bar, EMPTY, ProgramArt, STATUS_PROG, usePublic } from "./kit";
+import Ledger from "./Ledger";
+import Gallery from "./penyaluran/Gallery";
+import a from "./aksi.module.css";
 
-type Report={rows:Entry[]|null;partner:Partner|null};
-export default function Funds(){
-  const messages=useMessages(),f=messages.fund,t=useT("fund");
-  const [report,set]=useState<Report>();
-  const [region,setRegion]=useState<string>(regions[0]);
-  const [income,setIncome]=useState("100000");
-  const [cost,setCost]=useState("25000");
-  function choose(i:number){
-    history.replaceState(null,"","#"+id.campaign.items[i].slug);window.dispatchEvent(new HashChangeEvent("hashchange"));
-    setRegion(regions[i]);
-  }
-  useEffect(()=>{
-    const ctrl=new AbortController();
-    fetch("/api/dana",{signal:ctrl.signal,cache:"no-store"}).then(r=>r.json()).then((v:Report)=>{
-      set(v);
-    }).catch(()=>{if(!ctrl.signal.aborted)set({rows:null,partner:null});});
-    return ()=>ctrl.abort();
-  },[]);
-  useEffect(()=>{
-    function sync(){
-      const hash=location.hash.slice(1);
-      const i=id.campaign.items.findIndex(a=>a.slug===hash);
-      const area=report?.rows?.find(r=>"d-"+r.id===hash)?.region;
-      const selected=area??regions[i]??regions[0];
-      setRegion(selected);
-      if(!area)record("campaign",{region:selected});
-    }
-    if(report)sync();
-    window.addEventListener("hashchange",sync);
-    return ()=>window.removeEventListener("hashchange",sync);
-  },[report]);
-  useEffect(()=>{
-    const id=window.location.hash.slice(1);
-    if(id.startsWith("d-"))document.getElementById(id)?.scrollIntoView();
-  },[report,region]);
-  const index=regions.findIndex(r=>r===region);
-  const rows=report?.rows?.filter(r=>r.region===region);
-  const amounts=rows ? totals(rows).map(n=>money.format(n)) : [];
-  const valid=[income,cost].every(s=>/^\d{1,10}$/.test(s));
-  return <Space>
-    <small>{f.tag}</small><h1>{messages.campaign.title}</h1><p>{messages.campaign.intro}</p>
-    <div className={cover.covers} role="list" aria-label={messages.campaign.title}>{messages.campaign.items.map((it,i)=><button role="listitem" key={it.slug} className={cover.coverCard} aria-pressed={index===i} onClick={()=>choose(i)}>
-      <span className={cover.coverArt}><Landscape index={i}/><em>{regions[i]}</em></span>
-      <b>{it.title}</b><small>{it.lead}</small></button>)}</div>
-    <Campaign key={region} index={index} choose={choose} rows={rows} loading={!report} partner={report?.partner?.region===region?report.partner:null}/>
-    <section>
-      <h2>{f.status}</h2>
-      <label>{f.area}<select value={region} onChange={e=>{choose(e.target.selectedIndex);record("region",{region:e.target.value});}}>
-        {regions.map(r=><option key={r}>{r}</option>)}</select></label>
-      {!report?<p>{f.loading}</p>:!rows?<p>{f.unavailable}</p>:!rows.length?<p>{f.empty}</p>:<>
-        <p>{t("summary",{area:region,income:amounts[0],cost:amounts[1],balance:amounts[2]})}</p>
-        <dl>{amounts.map((value,i)=><div key={i}><dt>{f.total[i]}</dt><dd>{value}</dd></div>)}</dl>
-        <h2>{f.history}</h2>
-        {rows.map(r=><article id={"d-"+r.id} key={r.id}>
-          <small>{r.occurred} · {f.classes[r.category]}</small>
-          <h2>{money.format(r.amount)}</h2><p>{r.description}</p>
-          <p>{f.evidence} · {r.media==="image/jpeg"?f.image:f.video} · {r.decided_at.slice(0,10)}</p>
-          <a href={"#d-"+r.id}>{f.link} ↗</a>
-        </article>)}
-        <a href="/api/dana">{f.publicLink}</a>
-      </>}
-      <p>{f.notice}</p><p>{f.staffOnly} {f.unlinked}</p>
-      <Link href="/">{f.more} →</Link>
-    </section>
-    <section><h2>{f.test}</h2><p>{f.simulation}</p>
-      <div className={css.row}>
-        <label>{f.simIn}<input inputMode="numeric" maxLength={10} value={income} onChange={e=>setIncome(e.target.value)}/></label>
-        <label>{f.simOut}<input inputMode="numeric" maxLength={10} value={cost} onChange={e=>setCost(e.target.value)}/></label>
+export default function Aksi() {
+  const { mode } = usePrefs();
+  const d = usePublic();
+  const all = d ? Object.values(d.totals).reduce((s, t) => ({ money: s.money + t.money, books: s.books + t.books, donors: s.donors + t.donors, out: s.out + t.outMoney }), { money: 0, books: 0, donors: 0, out: 0 }) : null;
+  const open = d?.programs.some(p => p.status === "buka") && (d?.channels.length ?? 0) > 0;
+  return <main className={base.page} data-mode={mode}>
+    <Menu/>
+    <div className="ankara-home"><div className={a.wrap}>
+      <section className={a.hero}>
+        <BookArt/>
+        <div className={a.heroBody}>
+          <small style={{ fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase" }}>Aksi ANKARA</small>
+          <h1>Ubah angka jadi aksi yang bisa diperiksa.</h1>
+          <p>Donasi uang dan buku untuk program lingkungan dan taman baca. Setiap rupiah dicocokkan dengan mutasi rekening oleh dua orang berbeda, dan setiap penyaluran tampil lengkap dengan foto dari penyelenggara.</p>
+          <div className={a.row}><Link className={`${a.btn} ${a.btnGreen}`} href="/donasi/beri">Donasi sekarang <ArrowRight size={18}/></Link><Link className={`${a.btn} ${a.ghost}`} style={{ color: "#fff", borderColor: "#fff8" }} href="/donasi/penyaluran">Lihat penyaluran</Link></div>
+        </div>
+      </section>
+      <div className={a.stats} aria-live="polite">
+        {[[HandCoins, all ? rupiah(all.money) : "…", "dana terverifikasi"], [Camera, all ? rupiah(all.out) : "…", "sudah disalurkan"], [BookOpen, all ? all.books.toLocaleString("id-ID") : "…", "buku diterima"], [Users, all ? all.donors.toLocaleString("id-ID") : "…", "donatur"]].map(([I, v, l]) => {
+          const Icon = I as typeof HandCoins;
+          return <div key={l as string} className={a.stat}><Icon size={18} color="#1F7A4D"/><b>{v as string}</b><small>{l as string}</small></div>;
+        })}
       </div>
-      <output>{!valid?f.invalid:Number(cost)>Number(income)?f.overspend:f.balance+" · "+money.format(Number(income)-Number(cost))}</output>
-    </section>
-    <footer><Link href="/donasi/admin">{f.admin} →</Link></footer>
-  </Space>;
+      {d === null && <p className={a.warn} style={{ marginTop: 16 }}>Data donasi belum bisa dimuat. Angka tidak ditampilkan supaya tidak menyesatkan.</p>}
+      {d && !open && <p className={a.note} style={{ marginTop: 16 }}>Pembayaran belum dibuka: program masih <b>pratinjau</b> atau rekening resmi belum diaktifkan oleh dua pengurus. Kamu tetap bisa melihat program dan laporan.</p>}
+
+      <section className={a.sec} aria-labelledby="program">
+        <h2 id="program">Program</h2><p className={a.lead}>Pilih program. Angka di kartu hanya dari donasi yang sudah diverifikasi.</p>
+        <div className={a.grid}>{(d?.programs ?? []).map(p => { const t = d!.totals[p.slug] ?? EMPTY; return <article key={p.slug} className={a.card}>
+          <div className={a.art}><ProgramArt p={p}/><span className={`${a.badge} ${p.status === "buka" ? a.badgeOpen : ""}`}>{STATUS_PROG[p.status]} · {p.region}</span></div>
+          <div className={a.cardBody}>
+            <h3>{p.title}</h3><p>{p.lead}</p>
+            {p.kind !== "buku" && <><Bar value={t.money} max={p.target_amount} label={`Progres dana ${p.title}`}/><small><b>{rupiah(t.money)}</b>{p.target_amount ? ` dari ${rupiah(p.target_amount)}` : " terkumpul"} · {t.donors} donatur</small></>}
+            {p.kind !== "dana" && <><Bar value={t.books} max={p.target_books} label={`Progres buku ${p.title}`}/><small><b>{t.books.toLocaleString("id-ID")} buku</b>{p.target_books ? ` dari ${p.target_books.toLocaleString("id-ID")}` : " diterima"}</small></>}
+            <small>Disalurkan: {rupiah(t.outMoney)}{p.kind !== "dana" ? ` · ${t.outBooks} buku` : ""}{t.pending ? ` · ${t.pending} menunggu verifikasi` : ""}</small>
+            <div className={a.row} style={{ marginTop: 4 }}>
+              <Link className={`${a.btn} ${a.btnGreen}`} href={"/donasi/beri?program=" + p.slug} aria-disabled={p.status !== "buka"}>{p.kind === "buku" ? "Sumbang buku" : "Donasi"}</Link>
+              <Link className={`${a.btn} ${a.ghost}`} href={"/donasi/penyaluran?program=" + p.slug}>Laporan</Link>
+            </div>
+          </div></article>; })}</div>
+      </section>
+
+      <section className={a.sec} aria-labelledby="jaga">
+        <h2 id="jaga"><ShieldCheck size={22} style={{ verticalAlign: "-3px" }}/> Bagaimana donasimu dijaga</h2>
+        <ol className={a.steps}>
+          <li><b>Janji donasi</b><small>Kamu mendapat kode AK-XXXXXX dan nominal transfer dengan kode unik 3 digit.</small></li>
+          <li><b>Transfer & bukti</b><small>Hanya ke rekening/QRIS resmi yang diaktifkan dua pengurus berbeda. Unggah bukti di halaman status.</small></li>
+          <li><b>Verifikasi</b><small>Pengurus mencocokkan mutasi. Catatan manual wajib diverifikasi orang lain. Semua tercatat di log audit.</small></li>
+          <li><b>Penyaluran berfoto</b><small>Penyelenggara mengunggah foto & nota; pemeriksa menyetujui. Tidak bisa melebihi dana yang terverifikasi.</small></li>
+        </ol>
+      </section>
+
+      <section className={a.sec} aria-labelledby="salur">
+        <h2 id="salur">Penyaluran terbaru</h2><p className={a.lead}>Foto dari penyelenggara saat dana dicairkan dan bantuan diserahkan.</p>
+        <Gallery limit={3}/>
+        <p style={{ marginTop: 10 }}><Link href="/donasi/penyaluran">Semua laporan penyaluran →</Link></p>
+      </section>
+
+      {!!d?.recent.length && <section className={a.sec} aria-labelledby="pendukung">
+        <h2 id="pendukung">Pendukung terbaru</h2>
+        <div className={a.people}>{d.recent.map((r, i) => <div key={i} className={a.person}><span className={a.av} aria-hidden="true">{r.name.slice(0, 1)}</span>
+          <span><b>{r.name}</b> · {r.kind === "buku" ? `${r.books ?? ""} buku` : "donasi"} · {d.programs.find(p => p.slug === r.program)?.title}{r.message && <><br/><i>“{r.message}”</i></>}</span></div>)}</div>
+      </section>}
+
+      <section className={a.sec}><p className={a.row} style={{ gap: 14 }}><Link href="/donasi/status">Cek status donasi →</Link><Link href="/penghargaan">Papan penghargaan →</Link><Link href="/donasi/kelola">Konsol pengurus →</Link></p></section>
+    </div></div>
+    <div className={space.space} style={{ marginTop: 40 }}><Ledger/></div>
+  </main>;
 }
