@@ -29,35 +29,31 @@
 .account:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--aksen) 55%,transparent);transform:translateY(-1px)}
 .who{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.dock.dock{display:none}
 
-@media(max-width:1440px){.links a{padding:8px 9px}.links a svg{display:none}}
-@media(min-width:861px) and (max-width:1080px){.word{display:none}}
-@media(max-width:400px){.word{display:none}}
-@media(max-width:860px){
-  .links{display:none!important}
-  .bar.bar{margin-bottom:18px;padding-top:10px;padding-bottom:10px}
-  .dock.dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:45;left:10px;right:10px;
-    bottom:calc(10px + env(safe-area-inset-bottom));margin:0!important;padding:6px;border-radius:24px;
-    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,20,28,.18)}
-  .dock a{flex-direction:column;gap:2px;justify-content:center;min-height:54px!important;font-size:11px!important;
-    text-decoration:none!important;color:var(--muted)!important;border-radius:18px;transition:none}
-  .dock a[aria-current=page]{color:var(--ink)!important;font-weight:700!important}
-  .icon{display:grid;place-items:center;width:40px;height:28px;border-radius:14px;transition:transform .25s}
-  .dock a[aria-current=page] .icon{background:var(--aksen)}
-  .dock a[data-center] .icon{width:54px;height:54px;border-radius:50%;margin-top:-26px;background:var(--ink);color:var(--bg);
-    box-shadow:0 0 0 6px var(--bg),0 8px 20px rgba(15,20,28,.25)}
-  .dock a[data-center][aria-current=page] .icon{background:var(--aksen);color:#1b1e24}
-  .dock a:active .icon{transform:scale(.9)}
+.bar.bar{padding:calc(6px + env(safe-area-inset-top)) max(4vw,(100vw - 1140px)/2) 6px;gap:8px;margin-bottom:18px;background:var(--bg)}
+.brand.brand,.account.account,.gear.gear,.links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--ink)}
+.account.account{padding:0 10px}
+.word{font-size:clamp(1rem,4vw,1.25rem)}
+.links,.gear.gear,.who,.preferences{display:none}
+.dock.dock{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;
+  padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));
+  height:var(--dock-height);background:var(--surface);border-top:1px solid var(--line)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:44px;font:600 .6875rem/1.1 var(--font-isi);text-align:center;text-decoration:none;color:var(--ink)}
+.dock a>span:last-child{max-width:100%;overflow-wrap:anywhere}
+.icon{display:grid;place-items:center;width:42px;height:27px;border-radius:16px}
+.dock a[aria-current=page] .icon{background:var(--aksen);color:#1b1e24}
+.dock a[data-center] .icon{width:44px;height:36px;background:var(--ink);color:var(--bg);border-radius:20px}
+.dock a[data-center][aria-current=page] .icon{background:var(--aksen);color:#1b1e24}
+@media(min-width:768px){.dock a{font-size:.875rem}}
+@media(min-width:1024px){
+  .dock.dock{display:none}
+  .preferences,.gear.gear,.links{display:flex;gap:8px;align-items:center}
+  .gear.gear{border:1px solid var(--line);border-radius:50%}
+  .links{flex:1;justify-content:safe center}
+  .links a{padding:6px 8px}
+  .links a svg,.word{display:none}
+  .pick select{width:90px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px}
+  .bar.bar{margin-bottom:32px;padding-block:12px}
 }
-@media(max-width:520px){.word{font-size:17px}.mark{width:28px;height:28px}.who{display:none}.account.account{padding:9px}}
-
-.gear.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface);flex:none}
-.gear[aria-current=page]{background:var(--aksen);border-color:var(--aksen);color:#1b1e24}
-.gear:hover{transform:rotate(30deg)}
-/* Tombol Menu (menu samping) menambah satu elemen di header ponsel. */
-@media(max-width:520px){.pick select{width:58px;padding-right:4px!important;text-overflow:clip}.tools{gap:5px}.gear.gear{display:none}}
-
-:global(html.lite) .bar.bar{background:var(--bg)}
-:global(html.lite) .dock.dock{background:var(--surface)}
+@media(min-width:1280px){.word,.who{display:block}}
+@media(min-width:1440px){.links a svg{display:block}}

@@ -87,7 +87,7 @@ export default function Motion() {
     }
     function leave() { shown = false; if (el) delete el.dataset.on; }
     function down(e: PointerEvent) {
-      if (paused()) return;
+      if (e.pointerType !== "mouse" || !fine.matches || paused()) return;
       if (el) el.dataset.press = "";
       const dot = document.createElement("span");
       dot.className = "ankara-ripple";
