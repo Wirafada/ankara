@@ -30,11 +30,22 @@ const BOARDS: { key: Key; name: string; icon: typeof Crown; unit: (n: number) =>
 const PERIODS = [["7", "7 hari"], ["30", "30 hari"], ["semua", "Sepanjang waktu"]] as const;
 const PRIV = [["nama", "Tampilkan nama", "Nama profilmu tampil di papan."], ["anonim", "Anonim", "Tampil sebagai \"Anonim #XXXX\"."], ["sembunyi", "Sembunyikan", "Tidak tampil di papan publik; poin tetap tercatat."]] as const;
 const MEDAL = ["#D4A24C", "#A7A29A", "#B8743A"];
+/** Data contoh HANYA untuk melihat desain papan: dibuat di peramban, tidak disimpan ke database, selalu diberi label. */
+const SAMPLE_BASE: Record<Key, number[]> = {
+  keseluruhan: [912, 845, 790, 702, 655, 590, 541, 488, 430, 377, 318, 260],
+  dana: [2500000, 1750000, 1000000, 850000, 500000, 350000, 250000, 200000, 150000, 100000, 75000, 50000],
+  buku: [64, 41, 30, 25, 18, 15, 12, 10, 8, 6, 4, 2],
+  tulis: [742, 615, 498, 433, 380, 312, 260, 201, 164, 120, 96, 61],
+  iklan: [3210, 2480, 1904, 1530, 1102, 870, 640, 512, 388, 240, 150, 92],
+  baca: [412, 388, 341, 300, 276, 240, 199, 172, 140, 98, 64, 30],
+  kontribusi: [118, 96, 84, 70, 61, 52, 44, 37, 29, 21, 14, 8],
+};
+const sample = (k: Key): Row[] => SAMPLE_BASE[k].map((score, i) => ({ name: `Peserta contoh ${String.fromCharCode(65 + i)}`, avatar: null, verified: k === "tulis" && i < 3, score, parts: {} }));
 async function token() { try { const { createClient } = await import("@/lib/supabase"); return (await createClient().auth.getSession()).data.session?.access_token ?? null; } catch { return null; } }
 
 function Avatar({ r, size = 44 }: { r: Row; size?: number }) {
   return r.avatar ? <img src={r.avatar} alt="" width={size} height={size} style={{ borderRadius: "50%", objectFit: "cover" }}/>
-    : <span aria-hidden style={{ width: size, height: size, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--line)", fontWeight: 700 }}>{r.name.replace(/[^A-Za-z]/g, "").slice(0, 1).toUpperCase() || "?"}</span>;
+    : <span aria-hidden style={{ width: size, height: size, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--line)", fontWeight: 700 }}>{(r.name.trim().split(/\s+/).pop() ?? "?").slice(0, 1).toUpperCase()}</span>;
 }
 
 export default function AwardView() {
@@ -44,6 +55,7 @@ export default function AwardView() {
   const [rows, setRows] = useState<Row[] | null | undefined>();
   const [me, setMe] = useState<{ leaderboard_name: string; score: number; parts: Record<string, number> } | null>(null);
   const [saving, setSaving] = useState(false), [msg, setMsg] = useState("");
+  const [demo, setDemo] = useState(false);
   const b = BOARDS.find(x => x.key === board)!;
 
   useEffect(() => {
@@ -66,7 +78,8 @@ export default function AwardView() {
     if (r.ok) void loadMe();
   }
 
-  const top = rows?.slice(0, 3) ?? [], rest = rows?.slice(3) ?? [];
+  const shown = demo ? sample(board) : rows;
+  const top = shown?.slice(0, 3) ?? [], rest = shown?.slice(3) ?? [];
   return <main data-mode={mode} className={css.page}>
     <Menu/>
     <header className={css.hero} style={{ background: "linear-gradient(150deg,#1F3F6E,#2C5E9E)", minHeight: 220 }}>
@@ -79,12 +92,15 @@ export default function AwardView() {
         style={x.key === board ? { outline: "2px solid var(--accent, #2C5E9E)" } : undefined}><I size={18}/><b>{x.name}</b><small className={css.muted}>{x.from}</small></button>; })}
     </div>
     <div role="radiogroup" aria-label="Periode" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
-      {PERIODS.map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={period === k} onClick={() => setPeriod(k)} className={css.card} style={{ minHeight: 40, padding: "6px 14px", ...(period === k ? { outline: "2px solid var(--accent, #2C5E9E)" } : {}) }}>{l}</button>)}
+      {PERIODS.map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={period === k} onClick={() => setPeriod(k)} className={css.card} style={{ minHeight: 44, padding: "6px 14px", ...(period === k ? { outline: "2px solid var(--accent, #2C5E9E)" } : {}) }}>{l}</button>)}
+      <button type="button" aria-pressed={demo} onClick={() => setDemo(v => !v)} className={css.card} style={{ minHeight: 44, padding: "6px 14px", marginLeft: "auto", ...(demo ? { outline: "2px dashed #D0812B" } : {}) }}>{demo ? "Sembunyikan data contoh" : "Lihat dengan data contoh"}</button>
     </div>
+    {demo && <p role="status" style={{ marginTop: 12, padding: "10px 14px", borderRadius: 12, border: "1.5px dashed #D0812B", background: "color-mix(in srgb,#D0812B 12%,transparent)", color: "var(--ink)", fontWeight: 600 }}>
+      DATA CONTOH untuk melihat desain papan. Nama dan angka di bawah bukan peringkat nyata, tidak tersimpan di database, dan hilang saat tombol dimatikan.</p>}
 
-    {rows === undefined && <p className={css.section}>Memuat papan…</p>}
-    {rows === null && <p className={`${css.section} ${css.panel}`}>Papan belum bisa dimuat. Coba lagi beberapa saat lagi.</p>}
-    {rows && !rows.length && <section className={`${css.section} ${css.panel}`}><h2>Belum ada peringkat</h2><p className={css.muted}>Papan ini terisi setelah ada {b.from} dalam periode ini. Tidak ada data contoh yang ditampilkan.</p>
+    {!demo && rows === undefined && <p className={css.section}>Memuat papan…</p>}
+    {!demo && rows === null && <p className={`${css.section} ${css.panel}`}>Papan belum bisa dimuat. Coba lagi beberapa saat lagi.</p>}
+    {!demo && rows && !rows.length && <section className={`${css.section} ${css.panel}`}><h2>Belum ada peringkat</h2><p className={css.muted}>Papan ini terisi setelah ada {b.from} dalam periode ini. Tekan tombol “Lihat dengan data contoh” untuk melihat tampilannya.</p>
       <p><Link href={board === "dana" || board === "buku" ? "/donasi" : board === "tulis" || board === "iklan" ? "/tulis" : board === "baca" ? "/baca" : "/kontribusi"}>Mulai ikut serta →</Link></p></section>}
 
     {!!top.length && <section className={css.section} aria-label="Tiga teratas" style={{ display: "grid", gridTemplateColumns: `repeat(${top.length},minmax(0,1fr))`, gap: 14, alignItems: "end" }}>

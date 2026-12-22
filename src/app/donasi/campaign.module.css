@@ -30,3 +30,8 @@
 .covers .coverCard{padding:0 0 14px!important;border-radius:20px!important;align-content:start;min-height:0!important}
 .covers .coverCard small{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
 .covers .coverArt{width:100%}
+
+/* Kartu terpilih: tetap pakai warna permukaan tema agar teks terbaca di semua palet (menimpa aturan tombol global regional.module.css). */
+.covers .coverCard[aria-pressed=true]{background:var(--surface)!important;color:var(--ink)!important;font-weight:inherit!important}
+.covers .coverCard[aria-pressed=true] small{color:var(--muted)!important}
+.covers .coverCard:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
