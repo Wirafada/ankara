@@ -1267,7 +1267,14 @@
       "chainTag": "Chain",
       "chain": "Above and below",
       "above": "Above",
-      "below": "Below ({n})"
+      "below": "Below ({n})",
+      "now": "in office",
+      "vpOf": "Vice president: {names}",
+      "historyTag": "History",
+      "history": "{role} over the years",
+      "historyPending": "Previous office holders (name + term) are awaiting team data.",
+      "presidents": "Presidents of Indonesia over the years",
+      "presProfile": "President's profile"
     },
     "read": {
       "tag": "Reading room",
