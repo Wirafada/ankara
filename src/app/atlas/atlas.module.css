@@ -1,5 +1,5 @@
 /* Beranda, peta interaktif, halaman bidang, profil daerah & satwa. Warna dari tema (theme.css + themes.css). */
-.page{min-height:100vh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 64px;font:16px/1.55 var(--font-isi)}
+.page{min-height:100dvh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 64px;font:16px/1.55 var(--font-isi)}
 .page h1,.page h2,.page h3{font-family:var(--font-judul);font-weight:600;line-height:1.2;margin:0}
 .page h1{font-size:clamp(30px,4vw,50px)}
 .page h2{font-size:clamp(21px,2.2vw,28px)}
@@ -178,3 +178,29 @@
 
 label.pill{max-width:100%;flex-wrap:wrap;white-space:normal}
 label.pill select{min-width:0;max-width:100%}
+
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.page,.card,.panel,.hello>*{min-width:0;overflow-wrap:anywhere}
+.tabs{flex-wrap:wrap;gap:8px;overflow:visible}
+.tabs .pill{white-space:normal;text-align:start}
+.pill select{min-height:44px!important}
+.carousel{display:grid;height:auto;min-height:18rem;align-items:stretch;isolation:isolate}
+.carousel .slide{position:relative;inset:auto;margin:0;grid-area:1/1;justify-self:center;width:min(560px,86%);height:auto;min-height:17rem;gap:16px;padding:clamp(14px,3vw,24px);overflow-wrap:anywhere}
+.slide h3,.slide small,.slideTop{position:relative;color:white!important;opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(#0005,#000a);pointer-events:none}
+.dots{gap:8px;flex-wrap:wrap}
+.dots button:not(.arrow){min-width:44px;height:44px;background:transparent;display:grid;place-items:center}
+.dots button:not(.arrow)::after{content:"";width:10px;height:10px;border-radius:10px;background:var(--muted)}
+.dots button[aria-current=true]::after{width:24px;background:var(--ink)}
+.mapBox svg.map{touch-action:pan-y pinch-zoom}
+.tools,.crumbs,.levels{gap:8px}
+.crumbs button,.levels button{min-height:44px;min-width:44px}
+@media(max-width:767px){
+  .hello{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mapBox{display:flex;flex-direction:column;gap:8px;padding-block:8px}
+  .mapBox svg.map{min-height:10rem}
+  .mapBox .tools,.mapBox .crumbs,.mapBox .levels{position:static;align-self:center;max-width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .mapBox .crumbs{order:-1}
+  .levels button{padding-inline:8px}
+  .carousel .slide{width:94%}
+}

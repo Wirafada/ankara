@@ -15,7 +15,6 @@ import css from "./landing.module.css";
 import Home from "../atlas/Home";
 
 const regions = ["Kalimantan Tengah", "DKI Jakarta", "Jawa Barat"] as const;
-const animals = ["harimau", "orangutan", "cendrawasih", "badak", "komodo"] as const;
 const flowIcons = [Search, Gavel, HandHeart];
 
 function Count({ value }: { value: number }) {
@@ -56,7 +55,7 @@ function Scenery() {
   </svg>;
 }
 
-export default function Landing() {
+export default function Landing({ children }: { children: React.ReactNode }) {
   const { mode } = usePrefs();
   const m = useMessages();
   const l = m.landing;
@@ -79,10 +78,7 @@ export default function Landing() {
         <div data-loop="" className={css.art} role="img" aria-label={l.art}>
           <div className={css.halo}/>
           <div className={css.emblem}/>
-          {animals.map((a, i) => <span key={a} className={css.animal} style={{ "--i": i } as React.CSSProperties}>
-            <img className={css.light} src={`/aset/satwa/${a}-terang.png`} alt="" width={720} height={480} loading={i < 2 ? "eager" : "lazy"}/>
-            <img className={css.dark} src={`/aset/satwa/${a}-gelap.png`} alt="" width={720} height={480} loading="lazy"/>
-          </span>)}
+          {children}
         </div>
       </div>
 

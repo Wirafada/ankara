@@ -10,11 +10,23 @@ const visible="id,region,category,amount,occurred,description,media,decided_at";
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
 const fail=(status:number)=>reply({ok:false},status);
 
-export async function GET(){
+export async function GET(request: Request){
   await connection();
   const partner=null; // Demo only, even when provider credentials exist.
   try {
     const db=getServiceRoleSupabaseClient();
+    const area = new URL(request.url).searchParams.get("area");
+    if (area !== null) {
+      const region = regions.find(name => name === area);
+      if (!region) return fail(400);
+      // Refuse partial totals if PostgREST truncates the result.
+      const {data,error,count} = await db.from(table)
+        .select("id,category,amount", {count:"exact"})
+        .eq("status","approved").eq("region",region)
+        .order("decided_at",{ascending:false}).limit(1000);
+      if (error || !data || data.length !== count) return fail(503);
+      return reply({region, latest:data[0]?.id ?? null, totals:totals(data)});
+    }
     const {data,error,count}=await db.from(table).select(visible,{count:"exact"})
       .eq("status","approved").order("decided_at",{ascending:false}).limit(1000);
     if(error||!data||count!==data.length)throw Error();
