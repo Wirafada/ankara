@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "../ui/NavLink";
 import { usePathname } from "next/navigation";
 import { Languages, BookOpen, HandHeart, House, Map, MessageCircleQuestion, PenLine, Settings, UserRound } from "lucide-react";
 import { useGuest } from "./session";
@@ -30,23 +30,13 @@ export default function Menu() {
   const { state, error } = useGuest();
   const m = useMessages();
   const s = m.shell;
-  const choice = useLocaleChoice();
   const path = usePathname() ?? "/";
   const { user } = useAccount();
   const who = user ? displayName(user) : state.alias.trim() || s.guest;
-  const controls = <>
-        <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
-          <select aria-label={s.language} value={choice} onChange={e => setLocale(e.target.value as LocaleChoice)}>
-            <option value="auto">{m.settings.auto}</option>
-            {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
-          </select>
-        </label>
-        <ThemeToggle/>
-  </>;
   return <>
     <a className={nav.skip} href="#isi">{s.skip}</a>
     <header data-shell="" className={`${styles.menu} ${nav.bar}`}>
-      <SideNav controls={controls}/>
+      <SideNav/>
       <Link prefetch={false} href="/" className={nav.brand} aria-label="ANKARA">
         <span className={nav.mark} aria-hidden="true"/>
         <span className={nav.word}>ANKARA</span>
@@ -58,7 +48,7 @@ export default function Menu() {
           </Link>)}
       </nav>
       <div className={nav.tools}>
-        <div className={nav.preferences}>{controls}</div>
+        <div className={nav.preferences}><Preferences/></div>
         <Link prefetch={false} href="/pengaturan" className={nav.gear} aria-label={s.settings} title={s.settings}
           aria-current={path.startsWith("/pengaturan") ? "page" : undefined}>
           <Settings aria-hidden="true" size={19}/>
@@ -91,4 +81,19 @@ export function BottomNav() {
       })}
     </nav>
   );
+}
+
+export function Preferences() {
+  const m = useMessages();
+  const s = m.shell;
+  const choice = useLocaleChoice();
+  return <>
+        <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
+          <select aria-label={s.language} value={choice} onChange={e => setLocale(e.target.value as LocaleChoice)}>
+            <option value="auto">{m.settings.auto}</option>
+            {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
+          </select>
+        </label>
+        <ThemeToggle/>
+  </>;
 }
