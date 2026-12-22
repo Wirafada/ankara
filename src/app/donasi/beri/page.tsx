@@ -89,9 +89,10 @@ export default function Beri() {
 
           {d && step === 0 && <>
             <div className={a.field}>Program
-              <div className={a.methods} role="radiogroup" aria-label="Program">{d.programs.map(p => <button key={p.slug} type="button" role="radio" aria-checked={program === p.slug} className={a.method} onClick={() => setProgram(p.slug)} disabled={p.status !== "buka"}>
+              <div className={a.methods} role="radiogroup" aria-label="Program">{d.programs.map(p => <button key={p.slug} type="button" role="radio" aria-checked={program === p.slug} className={a.method} onClick={() => { setProgram(p.slug); setErr(""); }} data-closed={p.status !== "buka"}>
                 <span className={a.mIcon}>{p.kind === "buku" ? <BookOpen size={20}/> : <ShieldCheck size={20}/>}</span>
                 <span><b>{p.title}</b><br/><small className={a.lead} style={{ margin: 0 }}>{p.region} · {p.status === "buka" ? "dibuka" : p.status === "tutup" ? "ditutup" : "pratinjau, belum menerima donasi"}</small></span><span className={a.radio}/></button>)}</div></div>
+            {prog && prog.status !== "buka" && <p className={a.warn} role="status">Program ini masih {prog.status === "tutup" ? "ditutup" : "pratinjau"}: kamu bisa melihat alurnya, tetapi belum bisa membuat janji donasi sampai pengurus membukanya.</p>}
             {prog?.kind === "campuran" && <div className={a.chips} role="radiogroup" aria-label="Jenis donasi">
               <button type="button" role="radio" className={a.chip} aria-pressed={kind === "dana"} aria-checked={kind === "dana"} onClick={() => setKind("dana")}>Donasi uang (beli buku)</button>
               <button type="button" role="radio" className={a.chip} aria-pressed={kind === "buku"} aria-checked={kind === "buku"} onClick={() => setKind("buku")}>Sumbang buku fisik</button></div>}
