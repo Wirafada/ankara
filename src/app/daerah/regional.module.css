@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;700&display=swap");
-.page{min-height:100vh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 56px;font:16px/1.55 var(--font-isi)}
+.page{min-height:100dvh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 56px;font:16px/1.55 var(--font-isi)}
 .page header:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page nav:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page footer:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page dd:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .page header:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px}
 .page strong:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font:700 22px 'Cinzel Decorative',Georgia,serif;letter-spacing:.11em}

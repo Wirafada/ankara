@@ -71,8 +71,22 @@ export default function SideNav({ controls }: { controls: React.ReactNode }) {
     const previous = root.style.overflow;
     const bodyOverflow = document.body.style.overflow;
     dialog?.showModal();
+    dialog?.querySelector("button")?.focus({ preventScroll: true });
+    const wrapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !dialog) return;
+      const nodes = Array.from(dialog.querySelectorAll<HTMLElement>(
+        "a[href],button:not(:disabled),select:not(:disabled),[tabindex='0']"
+      )).filter(node => node.getClientRects().length);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!nodes.includes(document.activeElement as HTMLElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    };
+    dialog?.addEventListener("keydown", wrapFocus);
     root.style.overflow = document.body.style.overflow = "hidden";
     return () => {
+      dialog?.removeEventListener("keydown", wrapFocus);
       dialog?.close();
       root.style.overflow = previous;
       document.body.style.overflow = bodyOverflow;
@@ -92,7 +106,7 @@ export default function SideNav({ controls }: { controls: React.ReactNode }) {
     {open && createPortal(<dialog ref={panel} className={css.scrim} onCancel={() => setOpen(false)}
       onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}
       id="menu-samping" aria-label={t("nav.menu")}>
-      <div className={css.drawer}>
+      <div tabIndex={-1} className={css.drawer}>
         <div className={css.top}>
           <b>ANKARA</b>
           <button type="button" onClick={() => setOpen(false)} aria-label={t("nav.close")}><X aria-hidden="true" size={20}/></button>
