@@ -24,6 +24,7 @@ const schema = z.object({
   size: z.number().int().min(0).max(3).catch(1),
   font: z.enum(fonts).catch("nusantara"),
   motif: z.enum(motifs).catch("polos"),
+  render: z.enum(["auto", "lite", "full"]).catch("auto"),
   motion: z.boolean().catch(false),
   contrast: z.boolean().catch(false),
   /** Bahasa Jawa ditulis dengan aksara Jawa (bukan huruf Latin). */
@@ -118,6 +119,6 @@ export function setPrefs(patch: Partial<Prefs>) {
 }
 
 export function resetLook() {
-  const { mode, theme, accent, size, font, motif, motion, contrast, dual } = defaults;
-  setPrefs({ mode, theme, accent, size, font, motif, motion, contrast, dual });
+  const { mode, theme, accent, size, font, motif, render, motion, contrast, dual } = defaults;
+  setPrefs({ mode, theme, accent, size, font, motif, render, motion, contrast, dual });
 }

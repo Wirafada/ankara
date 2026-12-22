@@ -554,6 +554,7 @@
     "anon": "Standaard anoniem plaatsen",
     "anonSub": "Geldt voor nieuwe berichten en meldingen in Stemmen.",
     "a11y": "Toegankelijkheid",
+    "renderMode": ["Lichte modus", "Automatisch", "Licht", "Volledig"],
     "motion": "Minder beweging",
     "motionSub": "Schakelt beweging en overgangen uit.",
     "contrast": "Hoog contrast",

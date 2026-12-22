@@ -562,6 +562,7 @@
     "anon": "Post anonymously by default",
     "anonSub": "Applies to new posts and reports in Voices.",
     "a11y": "Accessibility",
+    "renderMode": ["Lite mode", "Automatic", "Lite", "Full"],
     "motion": "Reduce motion",
     "motionSub": "Turns off movement and transitions.",
     "contrast": "High contrast",
