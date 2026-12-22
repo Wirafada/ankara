@@ -57,3 +57,8 @@
 }
 @media(min-width:1280px){.word,.who{display:block}}
 @media(min-width:1440px){.links a svg{display:block}}
+/* Tombol kembali: selalu tampil (juga di ponsel), bulat 44px seperti tombol menu. */
+.back{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface,var(--bg));color:var(--ink);cursor:pointer;padding:0;font:inherit}
+.back:hover{border-color:var(--ink)}
+.back:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+:global([dir=rtl]) .back svg{transform:scaleX(-1)}
