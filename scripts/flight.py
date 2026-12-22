@@ -4,8 +4,11 @@ from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
-    for mode,width in [("full",360),("full",1440),("lite",320),("reduce",768)]:
-        page = browser.new_page(viewport={"width":width,"height":800},has_touch=width<1000,
+    for mode,width,height in [
+        ("full",360,800),("full",1440,900),("lite",320,568),
+        ("reduce",768,1024),("full",844,390),("full",1920,1080),
+    ]:
+        page = browser.new_page(viewport={"width":width,"height":height},has_touch=width<1000,
             reduced_motion="reduce" if mode=="reduce" else "no-preference")
         page.set_default_timeout(7000)
         page.route("https://**",lambda route:route.abort())
@@ -23,6 +26,18 @@ with sync_playwright() as pw:
         page.wait_for_timeout(300)
         active = bird.evaluate("el=>el.getAnimations({subtree:true}).filter(a=>a instanceof CSSAnimation).length")
         assert (active>0)==(mode=="full"), (active,mode)
+        def centered():
+            rect = bird.bounding_box()
+            assert abs(rect["x"]+rect["width"]/2-width/2)<1
+            assert abs(rect["y"]+rect["height"]/2-height/2)<1
+            expect(bird).to_have_css("background-color","rgba(0, 0, 0, 0)")
+            expect(bird).to_have_css("border-top-width","0px")
+            assert bird.evaluate("""node => {
+                const color = getComputedStyle(node).color
+                return [...node.querySelectorAll("path,circle")].every(el =>
+                    [getComputedStyle(el).fill,getComputedStyle(el).stroke].every(x=>x==="none"||x===color))
+            }""")
+        centered()
         assert held
         page.unroute("**/data?*")
         for request in held:
@@ -31,6 +46,7 @@ with sync_playwright() as pw:
         expect(page.locator("main:visible h1")).to_be_visible()
         if mode=="full":
             expect(bird).to_be_visible()
+            centered()
         expect(bird).to_be_hidden()
         page.wait_for_function("document.querySelector('[data-bird]').getAnimations({subtree:true}).length===0")
         assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")
