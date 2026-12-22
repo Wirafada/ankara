@@ -241,7 +241,12 @@ export async function getEntryCreator(entryId: string): Promise<string | null> {
     .eq('id', entryId)
     .single();
 
-  if (entryError || !entry || !entry.run_id) {
+  if (entryError || !entry) {
+    return null;
+  }
+
+  if (!entry.run_id) {
+    console.warn(`[MODERATION] Entry ${entryId} has no run_id - manual entry without creator tracking`);
     return null;
   }
 
@@ -265,7 +270,11 @@ export async function validateFourEyes(
   const creatorId = await getEntryCreator(entryId);
 
   if (!creatorId) {
-    return { valid: true };
+    return {
+      valid: false,
+      reason: 'Cannot approve entry: creator cannot be verified (manual entry without run_id). Four-eyes principle requires traceable authorship.',
+      creator_id: undefined,
+    };
   }
 
   if (creatorId === moderatorId) {

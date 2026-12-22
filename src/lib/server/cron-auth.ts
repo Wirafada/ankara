@@ -4,18 +4,13 @@ export function verifyCronAuth(request: NextRequest): NextResponse | null {
   const authHeader = request.headers.get('authorization');
   const cronSecret = process.env.CRON_SECRET;
 
-  if (process.env.NODE_ENV === 'development') {
-    console.log('[CRON_AUTH] ⚠️ Development mode - skipping auth check');
-    return null;
-  }
-
   if (!cronSecret) {
     console.error('[CRON_AUTH] ❌ CRON_SECRET not configured');
     return NextResponse.json(
       {
         error: 'Server configuration error',
         code: 'CRON_SECRET_MISSING',
-        hint: 'CRON_SECRET environment variable must be set in production',
+        hint: 'CRON_SECRET environment variable must be set (use "dev-test-secret" for local dev)',
       },
       { status: 500 }
     );
