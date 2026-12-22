@@ -10,6 +10,7 @@ import "../../../public/aset/tema/theme.css";
 import { GRADE_COLOR, IUCN, IUCN_LEVEL, STATUS_COLOR, animalById, provinces } from "./data";
 import { FIRE } from "./more";
 import { AnimalArt, Sample, Scene, Status } from "./ui";
+import FireTable from "./FireTable";
 import css from "./atlas.module.css";
 
 type Pt = [number, number];
@@ -106,6 +107,11 @@ export default function FireView() {
             <span><span className={css.tag}>{w.k}</span><b>{w.v}</b></span><Status level={w.s}/></div>)}
         </div>
       </div>
+    </section>
+
+    <section className={css.section} aria-labelledby="tabel-api">
+      <div className={css.head}><div><span className={css.tag}>{t("fire.tableTag")}</span><h2 id="tabel-api">{t("fire.tableTitle")}</h2><p className={css.muted}>{t("fire.tableLead")}</p></div></div>
+      <FireTable/>
     </section>
 
     <section className={css.section} aria-labelledby="korban">

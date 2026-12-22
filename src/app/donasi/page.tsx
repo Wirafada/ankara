@@ -3,7 +3,8 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useMessages,useT} from "../ui/locale";
 import id from "../../../messages/id.json";
-import Campaign,{type Partner} from "./Campaign";
+import Campaign,{Landscape,type Partner} from "./Campaign";
+import cover from "./campaign.module.css";
 import Space from "../guest/Space";
 import {record} from "../guest/session";
 import css from "../guest/space.module.css";
@@ -17,7 +18,7 @@ export default function Funds(){
   const [income,setIncome]=useState("100000");
   const [cost,setCost]=useState("25000");
   function choose(i:number){
-    location.hash=id.campaign.items[i].slug;
+    history.replaceState(null,"","#"+id.campaign.items[i].slug);window.dispatchEvent(new HashChangeEvent("hashchange"));
     setRegion(regions[i]);
   }
   useEffect(()=>{
@@ -50,6 +51,9 @@ export default function Funds(){
   const valid=[income,cost].every(s=>/^\d{1,10}$/.test(s));
   return <Space>
     <small>{f.tag}</small><h1>{messages.campaign.title}</h1><p>{messages.campaign.intro}</p>
+    <div className={cover.covers} role="list" aria-label={messages.campaign.title}>{messages.campaign.items.map((it,i)=><button role="listitem" key={it.slug} className={cover.coverCard} aria-pressed={index===i} onClick={()=>choose(i)}>
+      <span className={cover.coverArt}><Landscape index={i}/><em>{regions[i]}</em></span>
+      <b>{it.title}</b><small>{it.lead}</small></button>)}</div>
     <Campaign key={region} index={index} choose={choose} rows={rows} loading={!report} partner={report?.partner?.region===region?report.partner:null}/>
     <section>
       <h2>{f.status}</h2>

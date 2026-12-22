@@ -13,7 +13,9 @@ import { useEffect, useState } from "react";
 import { useMessages, useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import base from "../daerah/regional.module.css";
-import styles from "./chat.module.css";
+import r from "../atlas/read.module.css";
+import { GRADE_COLOR } from "../atlas/data";
+import { ArrowUp, Database, FileSearch, History, MessageSquarePlus, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
 import { count, lookup } from "./search";
 
 const format = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2});
@@ -51,63 +53,112 @@ function Funds({query}:{query:string}) {
   </section>;
 }
 
+type Src = { n: number; title: string; url: string; label: "A" | "B" | "C" | "D"; kind: string; id?: string; source?: string };
+type Turn = { id: number; q: string; deep: boolean };
+const HKEY = "ankara.ask.v1";
+
+/** Jawaban model: bukti dari data terukur + Ruang baca, dirangkum Gemini dengan kutipan [n·label]. */
+function Model({ q, deep }: { q: string; deep: boolean }) {
+  const t = useT("atlas");
+  const [res, set] = useState<{ engine: string; text: string | null; sources: Src[] } | null>();
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("/api/tanya", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ q: q.slice(0, 300), deep }) })
+      .then(x => x.ok ? x.json() : Promise.reject()).then(set).catch(() => { if (!ctrl.signal.aborted) set(null); });
+    return () => ctrl.abort();
+  }, [q, deep]);
+  if (res === undefined) return <p className={r.engine}><Sparkles size={14} aria-hidden="true"/>{deep ? t("ask.researching") : t("ask.thinking")}</p>;
+  if (res === null) return <p>{t("ask.error")}</p>;
+  if (!res.sources.length) return <p>{t("ask.noSource")}</p>;
+  return <div className={r.turnA}>
+    <span className={r.engine}><Sparkles size={14} aria-hidden="true"/>{res.engine === "ai" ? t("ask.byModel") : t("ask.byIndex")}</span>
+    {res.text ? <p className={r.answer}>{res.text}</p> : <p>{t("ask.fallback")}</p>}
+    <div className={r.srcGrid}>{res.sources.map(s => <a key={s.n} className={r.srcCard} href={s.id ? "/baca/" + s.id : s.url} target={s.id ? undefined : "_blank"} rel="noopener noreferrer">
+      <span className={r.grade} style={{ background: GRADE_COLOR[s.label] }}>{s.n}</span><span><b>{s.title.slice(0, 110)}</b><br/><small>{s.kind === "data" ? t("ask.official") : s.source} · {s.label}</small></span></a>)}</div>
+  </div>;
+}
+
+function Local({ query, run }: { query: string; run: (v: string) => void }) {
+  const t = useT("ask");
+  const result = lookup(query);
+  if (parseTask(query)) return <Monitor query={query} run={run}/>;
+  if (/^(pantau|periksa)\b/i.test(query)) return <p>{k.explain}</p>;
+  if (/\b(dana|donasi|saldo)\b/i.test(query)) return <Funds query={query}/>;
+  if (!result || !result.records.length) return null;
+  return <section>
+    <h2 style={{ fontSize: 18 }}>{t("found", {count:result.records.length})}</h2>
+    <p>{t(result.kind)}</p>
+    <dl>{result.records.map(row => <div key={row.id}>
+      <dt>{row.region} · {row.period} · {row.indicator}</dt>
+      <dd>{format.format(row.value)} {row.unit}{" "}
+        <a onClick={()=>record("source")} href={row.url} rel="noopener noreferrer" target="_blank" aria-label={[t("source"),row.region,row.period].join(" · ")}>{t("source")} ↗</a></dd>
+    </div>)}</dl>
+  </section>;
+}
+const localOnly = (q: string) => Boolean(parseTask(q)) || /^(pantau|periksa)\b/i.test(q) || /\b(dana|donasi|saldo)\b/i.test(q);
+
 export default function Ask() {
   const {mode} = usePrefs();
+  const at = useT("atlas"), t = useT("ask");
+  const { state } = useGuest();
   const [input, setInput] = useState("");
-  const [query, setQuery] = useState("");
-  const result = query ? lookup(query) : null;
-  const t = useT("ask");
-  const { nav } = useMessages();
+  const [deep, setDeep] = useState(false);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [past, setPast] = useState<string[]>([]);
+  const [hour, setHour] = useState(9);
   useEffect(() => {
+    queueMicrotask(() => { setHour(new Date().getHours()); try { setPast(JSON.parse(localStorage.getItem(HKEY) || "[]")); } catch { /* kosong */ } });
     const q = new URLSearchParams(location.search).get("q")?.slice(0, 300);
-    if (q) queueMicrotask(() => { setInput(q); setQuery(q.trim()); });
-  }, []);
+    if (q) queueMicrotask(() => run(q));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   function run(value: string) {
-    setInput(value);
-    setQuery(value.trim());
-    if (value.trim()) { record("ask"); void track("ask", {ref:"", title:value.trim().slice(0,300), url:"/chat", meta:{type:"ask"}}); }
+    const q = value.trim();
+    if (!q) return;
+    setTurns(prev => [...prev, { id: Date.now(), q, deep }]);
+    setInput("");
+    setPast(prev => { const next = [q, ...prev.filter(x => x !== q)].slice(0, 30); try { localStorage.setItem(HKEY, JSON.stringify(next)); } catch { /* penuh */ } return next; });
+    record("ask"); void track("ask", {ref:"", title:q.slice(0,300), url:"/chat", meta:{type:"ask"}});
   }
+  const greet = at(hour < 11 ? "ask.morning" : hour < 15 ? "ask.noon" : hour < 18 ? "ask.afternoon" : "ask.evening", { name: state.alias || at("ask.friend") });
+  const cards = [
+    { Icon: Database, b: at("ask.c1"), s: t("first") },
+    { Icon: ShieldCheck, b: at("ask.c2"), s: k.example },
+    { Icon: Newspaper, b: at("ask.c3"), s: at("ask.c3q") },
+  ];
   return (
     <main className={base.page} data-mode={mode}>
       <Menu/>
-      <div className={styles.content}>
-        <small>{t("tag")}</small>
-        <h1>{nav.ask}</h1>
-        <p>{t("intro")}</p>
-        <section>
-          <form onSubmit={e => { e.preventDefault(); run(input); }}>
-            <label htmlFor="question">{t("label")}</label>
-            <div className={styles.line}>
-              <input id="question" type="search" value={input} maxLength={160}
-                placeholder={t("placeholder")} onChange={e => {
-                  setInput(e.target.value);
-                  setQuery("");
-                }}/>
-              <button className={styles.submit} disabled={!input.trim()}>{t("submit")}</button>
+      <div className={r.ask}>
+        <aside className={r.askSide} aria-label={at("ask.history")}>
+          <button className={r.newChat} onClick={() => setTurns([])}><MessageSquarePlus size={18} aria-hidden="true"/>{at("ask.new")}</button>
+          <h2><History size={13} aria-hidden="true"/> {at("ask.history")}</h2>
+          {past.length ? <ul>{past.map(q => <li key={q}><button onClick={() => run(q)} title={q}>{q}</button></li>)}</ul> : <p className={base.muted} style={{ fontSize: 13.5 }}>{at("ask.noHistory")}</p>}
+          <h2>{at("ask.tools")}</h2>
+          <ul><li><Link prefetch={false} href="/kurasi" className={r.chip} style={{ width: "100%" }}><FileSearch size={15} aria-hidden="true"/>{k.desk}</Link></li></ul>
+          <p className={base.muted} style={{ fontSize: 12.5 }}>{t("scope", {count})}</p>
+        </aside>
+        <div className={r.askMain}>
+          <div className={r.askScroll} aria-live="polite">
+            {!turns.length ? <>
+              <div className={r.greet}><div className={r.orb} aria-hidden="true"/><small>{greet}</small><h1>{at("ask.headline")}</h1><p className={base.muted}>{t("intro")}</p></div>
+              <div className={r.suggest}>{cards.map(c => <button key={c.b} onClick={() => run(c.s)}><c.Icon size={20} aria-hidden="true"/><b>{c.b}</b><span>{c.s}</span></button>)}</div>
+              <div className={r.chips} style={{ justifyContent: "center" }}>{([t("second"), t("third"), t("fourth"), k.history] as string[]).map(q => <button key={q} className={r.chip} onClick={() => run(q)}>{q}</button>)}</div>
+            </> : turns.map(x => <div key={x.id} style={{ display: "grid", gap: 12 }}>
+              <p className={r.turnQ}>{x.q}</p>
+              <Local query={x.q} run={run}/>
+              {!localOnly(x.q) && <Model q={x.q} deep={x.deep}/>}
+            </div>)}
+          </div>
+          <form className={r.composer} onSubmit={e => { e.preventDefault(); run(input); }}>
+            <label htmlFor="question" className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{t("label")}</label>
+            <textarea id="question" rows={2} value={input} maxLength={300} placeholder={t("placeholder")} onChange={e => setInput(e.target.value)}
+              onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(input); } }}/>
+            <div className={r.composerBar}>
+              <button type="button" className={r.chip} aria-pressed={deep} onClick={() => setDeep(!deep)}><Sparkles size={15} aria-hidden="true"/>{at("ask.deep")}</button>
+              <Link prefetch={false} href="/baca" className={r.chip}><Newspaper size={15} aria-hidden="true"/>{at("read.title")}</Link>
+              <button className={r.send} disabled={!input.trim()} aria-label={t("submit")}><ArrowUp size={20}/></button>
             </div>
           </form>
-          <nav aria-label={t("examples")}>
-            {[k.example,k.history].map(q=><button type="button" key={q} onClick={()=>run(q)}>{q}</button>)}
-            {(["first", "second", "third", "fourth"] as const).map(key =>
-              <button key={key} type="button" onClick={() => run(t(key))}>{t(key)}</button>)}
-          </nav>
-          <p>{t("scope", {count})}</p>
-          <Link prefetch={false} href="/kurasi">{k.desk} →</Link>
-        </section>
-        <div aria-live="polite" aria-atomic="true">
-          {query && (parseTask(query)?<Monitor query={query} run={run} key={query}/>: /^(pantau|periksa)\b/i.test(query)?<p>{k.explain}</p>:/\b(dana|donasi|saldo)\b/i.test(query) ? <Funds key={query} query={query}/> : !result ? <p>{t("unsupported")}</p> :
-            !result.records.length ? <p>{t("missing")}</p> :
-            <section>
-              <h2>{t("found", {count:result.records.length})}</h2>
-              <p>{t(result.kind)}</p>
-              <dl>{result.records.map(row => <div key={row.id}>
-                <dt>{row.region} · {row.period} · {row.indicator}</dt>
-                <dd>{format.format(row.value)} {row.unit}
-                  <a onClick={()=>record("source")} href={row.url} rel="noopener noreferrer" target="_blank"
-                    aria-label={[t("source"),row.region,row.period].join(" · ")}>{t("source")} ↗</a>
-                </dd>
-              </div>)}</dl>
-            </section>)}
         </div>
       </div>
     </main>

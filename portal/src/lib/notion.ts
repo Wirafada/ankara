@@ -98,3 +98,23 @@ export async function recent() {
     provinsi: plain(r.properties.Provinsi), label: plain(r.properties["Label sementara"]), status: plain(r.properties.Status),
   }));
 }
+
+/** Ekspor publik Katalog untuk Ruang baca ANKARA: hanya kolom publik (tanpa catatan/kontributor), hanya baris berlink https. */
+export async function exportRows() {
+  const out: Record<string, string>[] = [];
+  let cursor: string | undefined;
+  for (let i = 0; i < 5; i++) {
+    const data = await call(`/data_sources/${notion.katalog}/query`, { page_size: 100, start_cursor: cursor, sorts: [{ timestamp: "created_time", direction: "descending" }] });
+    for (const r of data.results as { id: string; created_time: string; properties: Record<string, Prop> }[]) {
+      const sumber = (r.properties["Link sumber"]?.url as string | undefined) ?? "";
+      if (!/^https:\/\//.test(sumber) || plain(r.properties.Status) === "Ditolak") continue;
+      out.push({ id: r.id, dibuat: r.created_time, judul: plain(r.properties.Judul), jenis: plain(r.properties.Jenis), provinsi: plain(r.properties.Provinsi),
+        wilayah: plain(r.properties["Wilayah detail"]), aspek: plain(r.properties.Aspek), label: plain(r.properties["Label sementara"]), sumber,
+        diskusi: (r.properties["Link diskusi"]?.url as string | undefined) ?? "",
+        gambar: (r.properties["Link gambar"]?.url as string | undefined) ?? "", kredit: plain(r.properties["Kredit gambar"]) });
+    }
+    if (!data.has_more) break;
+    cursor = data.next_cursor;
+  }
+  return out;
+}

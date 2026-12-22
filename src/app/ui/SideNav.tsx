@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  Award, BookMarked, BookOpen, Crosshair, LayoutTemplate, Megaphone, ScrollText, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
+  Award, BookMarked, BookOpen, Building2, NotebookPen, Crosshair, LayoutTemplate, Megaphone, ScrollText, ChartLine, CloudSun, Droplets, Flame, HandHeart, House, Landmark, LocateFixed, Map, Menu as MenuIcon,
   MessageCircleQuestion, PawPrint, PenLine, Settings, ShieldCheck, Trees, UserRound, Users, X,
 } from "lucide-react";
 import { useT } from "./locale";
@@ -22,6 +22,7 @@ const GROUPS: { key: string; items: Item[] }[] = [
     { href: "/peta", key: "map", Icon: Map },
     { href: "/data", key: "data", Icon: ChartLine },
     { href: "/peta/detail", key: "mapx", Icon: Crosshair },
+    { href: "/daerah", key: "regions", Icon: Building2 },
   ] },
   { key: "fields", items: [
     { href: "/bidang/cuaca", key: "cuaca", Icon: CloudSun },
@@ -36,9 +37,10 @@ const GROUPS: { key: string; items: Item[] }[] = [
   { key: "community", items: [
     { href: "/chat", key: "ask", Icon: MessageCircleQuestion },
     { href: "/suara", key: "voice", Icon: PenLine },
+    { href: "/tulis", key: "writeRoom", Icon: NotebookPen },
     { href: "/sekitar#lapor", key: "report", Icon: Megaphone },
     { href: "/penghargaan", key: "award", Icon: Award },
-    { href: "/entries", key: "library", Icon: BookOpen },
+    { href: "/baca", key: "library", Icon: BookOpen },
     { href: "/donasi", key: "fund", Icon: HandHeart },
   ] },
   { key: "mod", items: [

@@ -13,7 +13,7 @@ import SideNav from "../ui/SideNav";
 const links = [
   { href: "/", key: "home", Icon: House },
   { href: "/peta", key: "data", Icon: Map },
-  { href: "/entries", key: "library", Icon: BookOpen },
+  { href: "/baca", key: "library", Icon: BookOpen },
   { href: "/chat", key: "ask", Icon: MessageCircleQuestion },
   { href: "/tulis", key: "write", Icon: PenLine },
   { href: "/donasi", key: "fund", Icon: HandHeart },
