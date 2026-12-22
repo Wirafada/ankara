@@ -60,3 +60,8 @@
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:520px){.panel{left:12px!important;right:12px!important;width:auto}}
 @media (prefers-reduced-motion: reduce){.spark,.typing span{animation:none}}
+.fab,.panel{display:none}
+@media(min-width:1024px){
+  .fab{display:grid;z-index:45}
+  .panel{display:flex;z-index:45}
+}

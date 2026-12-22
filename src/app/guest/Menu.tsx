@@ -34,10 +34,19 @@ export default function Menu() {
   const path = usePathname() ?? "/";
   const { user } = useAccount();
   const who = user ? displayName(user) : state.alias.trim() || s.guest;
+  const controls = <>
+        <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
+          <select aria-label={s.language} value={choice} onChange={e => setLocale(e.target.value as LocaleChoice)}>
+            <option value="auto">{m.settings.auto}</option>
+            {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
+          </select>
+        </label>
+        <ThemeToggle/>
+  </>;
   return <>
     <a className={nav.skip} href="#isi">{s.skip}</a>
-    <header className={`${styles.menu} ${nav.bar}`}>
-      <SideNav/>
+    <header data-shell="" className={`${styles.menu} ${nav.bar}`}>
+      <SideNav controls={controls}/>
       <Link prefetch={false} href="/" className={nav.brand} aria-label="ANKARA">
         <span className={nav.mark} aria-hidden="true"/>
         <span className={nav.word}>ANKARA</span>
@@ -49,28 +58,22 @@ export default function Menu() {
           </Link>)}
       </nav>
       <div className={nav.tools}>
-        <label className={nav.pick}><Languages aria-hidden="true" size={17}/><span className={nav.hide}>{s.language}</span>
-          <select aria-label={s.language} value={choice} onChange={e => setLocale(e.target.value as LocaleChoice)}>
-            <option value="auto">{m.settings.auto}</option>
-            {locales.map(l => <option key={l} value={l} title={localeNames[l]}>{shortNames[l]}</option>)}
-          </select>
-        </label>
-        <ThemeToggle/>
+        <div className={nav.preferences}>{controls}</div>
         <Link prefetch={false} href="/pengaturan" className={nav.gear} aria-label={s.settings} title={s.settings}
           aria-current={path.startsWith("/pengaturan") ? "page" : undefined}>
           <Settings aria-hidden="true" size={19}/>
         </Link>
-        <Link prefetch={false} href={user ? "/profil" : "/auth/login"} className={nav.account}
+        <Link prefetch={false} href={user ? "/profil" : "/auth/login"} className={nav.account} aria-label={user || state.alias.trim() ? who : s.signIn}
           aria-current={path.startsWith("/profil") || path.startsWith("/auth") ? "page" : undefined}>
           <UserRound aria-hidden="true" size={18}/>
           <span className={nav.who}>{user || state.alias.trim() ? who : s.signIn}</span>
         </Link>
       </div>
     </header>
-    <nav aria-label={s.mobile} className={nav.dock}>
+    <nav data-shell="" aria-label={s.mobile} className={nav.dock}>
       {mobile.map(key => {
         const { href, Icon } = links.find(l => l.key === key)!;
-        return <Link prefetch={false} key={key} href={href} data-center={key === "ask" || undefined}
+        return <Link prefetch={false} key={key} href={href} aria-label={s[key]} data-center={key === "ask" || undefined}
           aria-current={active(path, href) ? "page" : undefined}>
           <span className={nav.icon}><Icon aria-hidden="true" size={key === "ask" ? 24 : 20}/></span>
           <span>{s[key]}</span>

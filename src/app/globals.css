@@ -74,3 +74,13 @@ html.lite *,html.lite *::before,html.lite *::after{
 html.lite [data-reveal]{opacity:1!important;transform:none!important}
 html.lite .ankara-cursor,html[data-motion=kurang] .ankara-cursor{display:none}
 @media(prefers-reduced-motion:reduce){.ankara-cursor{display:none}}
+
+*,*::before,*::after{box-sizing:border-box}
+:root{--dock-height:calc(max(68px,4.6rem) + env(safe-area-inset-bottom));scroll-padding-block:calc(76px + env(safe-area-inset-top)) calc(var(--dock-height) + 16px)}
+body:has(nav[data-shell]){padding-bottom:var(--dock-height)}
+body main:has(> header[data-shell]){min-height:100dvh;padding-bottom:calc(var(--dock-height) + 24px)}
+@media(min-width:1024px){
+  :root{--dock-height:0px}
+  body:has(nav[data-shell]){padding-left:84px}
+}
+@media(hover:none),(pointer:coarse){.ankara-cursor,.ankara-ripple{display:none!important}}

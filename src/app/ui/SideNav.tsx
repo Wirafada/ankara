@@ -57,37 +57,47 @@ const RAIL = ["/", "/sekitar", "/peta", "/data", "/isu/karhutla", "/bidang/ekono
 
 const on = (path: string, href: string) => href === "/" ? path === "/" : path === href || path.startsWith(href.split("#")[0] + "/") || path === href.split("#")[0];
 
-export default function SideNav() {
+export default function SideNav({ controls }: { controls: React.ReactNode }) {
   const t = useT("atlas");
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
     const btn = opener.current;
-    panel.current?.querySelector<HTMLElement>("a,button")?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    addEventListener("keydown", key);
-    document.documentElement.style.overflow = "hidden";
-    return () => { removeEventListener("keydown", key); document.documentElement.style.overflow = ""; btn?.focus(); };
+    const dialog = panel.current;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    dialog?.showModal();
+    root.style.overflow = document.body.style.overflow = "hidden";
+    return () => {
+      dialog?.close();
+      root.style.overflow = previous;
+      document.body.style.overflow = bodyOverflow;
+      btn?.focus({ preventScroll: true });
+    };
   }, [open]);
   useEffect(() => { queueMicrotask(() => setOpen(false)); }, [path]);
   const all = GROUPS.flatMap(g => g.items);
   return <>
-    <button ref={opener} type="button" className={css.open} aria-expanded={open} aria-controls="menu-samping" onClick={() => setOpen(true)}>
+    <button aria-label={t("nav.menu")} ref={opener} type="button" className={css.open} aria-expanded={open} aria-controls="menu-samping" onClick={() => setOpen(true)}>
       <MenuIcon aria-hidden="true" size={20}/><span>{t("nav.menu")}</span>
     </button>
     <nav className={css.rail} aria-label={t("nav.rail")}>
       {RAIL.map(href => { const it = all.find(i => i.href === href)!; return <Link prefetch={false} key={href} href={href} title={t(`nav.${it.key}`)}
         aria-label={t(`nav.${it.key}`)} aria-current={on(path, href) ? "page" : undefined}><it.Icon aria-hidden="true" size={20}/>{it.badge === "!" && <i/>}</Link>; })}
     </nav>
-    {open && createPortal(<div className={css.scrim} onClick={() => setOpen(false)}>
-      <div ref={panel} id="menu-samping" role="dialog" aria-modal="true" aria-label={t("nav.menu")} className={css.drawer} onClick={e => e.stopPropagation()}>
+    {open && createPortal(<dialog ref={panel} className={css.scrim} onCancel={() => setOpen(false)}
+      onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}
+      id="menu-samping" aria-label={t("nav.menu")}>
+      <div className={css.drawer}>
         <div className={css.top}>
           <b>ANKARA</b>
           <button type="button" onClick={() => setOpen(false)} aria-label={t("nav.close")}><X aria-hidden="true" size={20}/></button>
         </div>
+        <div className={css.preferences}>{controls}</div>
         {GROUPS.map(g => <div key={g.key} className={css.group}>
           <small>{t(`nav.g.${g.key}`)}</small>
           {g.items.map(it => <Link prefetch={false} key={it.href} href={it.href} aria-current={on(path, it.href) ? "page" : undefined} onClick={() => setOpen(false)}>
@@ -96,6 +106,6 @@ export default function SideNav() {
           </Link>)}
         </div>)}
       </div>
-    </div>, document.body)}
+    </dialog>, document.body)}
   </>;
 }
