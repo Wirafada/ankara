@@ -72,7 +72,7 @@ export default function ReadView() {
 
       <aside className={r.rail} aria-label={t("read.side")}>
         <div><h2>{t("read.picks")}</h2>
-          {picks.map(a => <Link prefetch={false} key={a.id} href={"/baca/" + a.id} className={r.pick}>
+          {picks.map(a => <Link prefetch={false} key={a.id} href={a.kind === "penulis" ? a.url : "/baca/" + a.id} className={r.pick}>
             <span className={r.byline}><Avatar name={a.source}/><b>{a.source}</b></span><b>{a.title}</b></Link>)}</div>
         <div><h2>{t("read.topicsRec")}</h2>
           <div className={r.chips}>{ASPECTS.map(a => <button key={a.key} className={r.chip} aria-pressed={p.topics.includes(a.key)} onClick={() => toggle("topics", a.key)}>{a.label}</button>)}</div>
@@ -96,7 +96,7 @@ function Story({ a, saved, onSave, onHide }: { a: Article; saved: boolean; onSav
   return <article className={r.story}>
     <div style={{ minWidth: 0 }}>
       <div className={r.byline}><Avatar name={a.source}/><span>{t("read.in")} <b>{a.source}</b>{a.author ? <> · {t("read.by")} <b>{a.author}</b></> : <> · {t("read.curated")}</>}</span></div>
-      <Link prefetch={false} href={"/baca/" + a.id} className={r.storyTitle}>{a.title}</Link>
+      <Link prefetch={false} href={a.kind === "penulis" ? a.url : "/baca/" + a.id} className={r.storyTitle}>{a.title}</Link>
       <p className={r.excerpt}>{a.reason}</p>
       <div className={r.meta}>
         <span className={r.grade} style={{ background: GRADE_COLOR[a.label], width: 24, height: 24, fontSize: 12 }} title={GRADE_LABEL[a.label]}>{a.label}</span>
@@ -111,6 +111,6 @@ function Story({ a, saved, onSave, onHide }: { a: Article; saved: boolean; onSav
         </span>
       </div>
     </div>
-    <Link prefetch={false} href={"/baca/" + a.id} tabIndex={-1} aria-hidden="true" style={{ alignSelf: "center" }}><Cover a={a}/></Link>
+    <Link prefetch={false} href={a.kind === "penulis" ? a.url : "/baca/" + a.id} tabIndex={-1} aria-hidden="true" style={{ alignSelf: "center" }}><Cover a={a}/></Link>
   </article>;
 }
