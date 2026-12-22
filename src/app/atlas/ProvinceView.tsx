@@ -11,6 +11,9 @@ import LikeButton from "../ui/LikeButton";
 import "../../../public/aset/tema/theme.css";
 import { ASPECTS, GRADE_COLOR, IUCN, STATUS_COLOR, animalOf, bySlug, health, level, provinces } from "./data";
 import { AnimalArt, AspectIcon, Sample, Status } from "./ui";
+import { KABKOTA, kabSlug, officialsOf } from "./gov";
+import { OrgTree, RelatedNews } from "./gov-ui";
+import r from "./read.module.css";
 import css from "./atlas.module.css";
 
 export default function ProvinceView({ slug }: { slug: string }) {
@@ -30,7 +33,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
   return <main data-mode={mode} className={css.page}>
     <Menu/>
     <nav className={css.muted} aria-label={t("crumbs")} style={{ marginBottom: 10, fontSize: 14 }}>
-      <Link prefetch={false} href="/peta">Indonesia</Link> › <Link prefetch={false} href={"/peta?wilayah=" + slug}>{p.island}</Link> › <b>{p.name}</b>
+      <Link prefetch={false} href="/daerah">Indonesia</Link> › <Link prefetch={false} href={"/peta?wilayah=" + slug}>{p.island}</Link> › <b>{p.name}</b>
     </nav>
     <div className={css.editorial} style={{ alignItems: "stretch" }}>
       <div className={css.panel} style={{ display: "grid", gap: 12, alignContent: "start" }}>
@@ -89,6 +92,23 @@ export default function ProvinceView({ slug }: { slug: string }) {
         </ul>}
       </div>
     </div>
+
+    <section className={css.section} aria-labelledby="pemangku">
+      <div className={css.head}><div><span className={css.tag}>{t("gov.holdersTag")}</span><h2 id="pemangku">{t("gov.provHolders", { name: p.name })}</h2>
+        <p className={css.muted}>{t("gov.holdersLead")}</p></div></div>
+      <OrgTree top={officialsOf(slug)} rest={[]}/>
+    </section>
+
+    <section className={css.section} aria-labelledby="kabkota">
+      <div className={css.head}><div><span className={css.tag}>{t("gov.levelDown")}</span><h2 id="kabkota">{t("gov.kabList")}</h2></div></div>
+      {KABKOTA[slug] ? <ul className={r.kabList}>{KABKOTA[slug].map(k => <li key={k}><Link prefetch={false} href={`/daerah/${slug}/${kabSlug(k)}`}>{k}<ArrowRight size={15} aria-hidden="true"/></Link></li>)}</ul>
+        : <p className={r.note}>{t("gov.kabPending")}</p>}
+    </section>
+
+    <section className={css.section} aria-labelledby="berita-ai">
+      <div className={css.head}><div><span className={css.tag}>{t("gov.newsTag")}</span><h2 id="berita-ai">{t("gov.newsRegion", { name: p.name })}</h2></div></div>
+      <div className={css.panel}><RelatedNews region={slug} keywords={[p.name, ...(KABKOTA[slug] ?? []).map(k => k.replace(/^(Kota Administrasi|Kabupaten Administrasi|Kabupaten|Kota) /, ""))]}/></div>
+    </section>
 
     <section className={css.section} aria-labelledby="tetangga">
       <h2 id="tetangga" style={{ marginBottom: 12 }}>{t("neighbours", { island: p.island })}</h2>

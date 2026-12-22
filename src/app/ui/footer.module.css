@@ -21,3 +21,10 @@
 .links{display:flex;flex-wrap:wrap;gap:4px 14px}
 .links a{color:var(--ink);font-size:13.5px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+.logo{display:flex;align-items:flex-end;gap:10px;color:inherit;text-decoration:none}
+.mark{width:60px;height:60px;background:var(--ink);mask:url('/aset/logo/ar/ankara-ikon-garis.svg') center/contain no-repeat;-webkit-mask:url('/aset/logo/ar/ankara-ikon-garis.svg') center/contain no-repeat;flex:none}
+.word{font:600 26px/1 var(--font-judul);letter-spacing:.14em}
+.word i{font-style:normal;color:var(--aksen)}
+.jv{color:var(--aksen);font-size:15px;align-self:flex-end}
+.logo{flex-wrap:wrap}

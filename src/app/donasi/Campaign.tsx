@@ -7,7 +7,7 @@ import {regions,money,type Entry} from "./ledger";
 import s from "./campaign.module.css";
 
 export type Partner={name:string;host:string;href:string;region:string};
-function Landscape({index:i}:{index:number}){
+export function Landscape({index:i}:{index:number}){
   const sky=["#f8cf93","#a9cbeb","#a8d8b9"][i];
   return <svg viewBox="0 0 800 268" aria-hidden="true">
     <rect width="800" height="268" fill={sky}/>

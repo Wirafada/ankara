@@ -27,7 +27,7 @@ export default function SiteFooter() {
         <Quote aria-hidden="true" size={22}/><blockquote>{q.subtitle}</blockquote><figcaption>{q.title}</figcaption></figure>)}</div>
     </section>}
     <div className={css.cols}>
-      <div className={css.brand}><b>ANKARA <span lang="jv" className="aksara">{ANKARA_AKSARA}</span></b>
+      <div className={css.brand}><Link prefetch={false} href="/" className={css.logo} aria-label="ANKARA · Beranda"><span className={css.mark} aria-hidden="true"/><span className={css.word}>ANKARA<i>_</i></span><span lang="jv" className={`aksara ${css.jv}`}>{ANKARA_AKSARA}</span></Link>
         <span>{t("foot.about")}</span><small>© 2026 Tim Money Lovers · Tech League 2026</small></div>
       <div><b>{t("foot.available")}</b>
         <ul className={css.list}>{plat.map((p, i) => <li key={p.id ?? i}>
