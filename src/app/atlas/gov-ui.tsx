@@ -63,3 +63,12 @@ export function RelatedNews({ region, keywords, limit = 6 }: { region: string; k
     </li>)}</ul>
   </div>;
 }
+
+/** Garis waktu pemegang jabatan dari masa ke masa; yang terakhir ditandai "menjabat". */
+export function Timeline({ items, current }: { items: import("./gov").Past[]; current?: string | null }) {
+  const t = useT("atlas");
+  return <ol className={css.timeline}>{items.map((h, i) => <li key={h.name + h.period} data-now={h.name === current || undefined}>
+    <Silhouette size={44} tone={i}/>
+    <span><small>{h.period}{h.note ? " · " + h.note : ""}</small><b>{h.name}{h.name === current && <em>{t("gov.now")}</em>}</b>{h.ref && <i>{t("gov.vpOf", { names: h.ref })}</i>}</span>
+  </li>)}</ol>;
+}

@@ -8,7 +8,8 @@ import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { STATUS_COLOR, islands, level, provinces } from "./data";
 import { OFFICIALS } from "./gov";
-import { OrgTree, RelatedNews } from "./gov-ui";
+import { OrgTree, RelatedNews, Timeline } from "./gov-ui";
+import { PRESIDENTS } from "./gov";
 import { Shape, avgOf, statusName } from "./RegionBits";
 import { Sample } from "./ui";
 import css from "./atlas.module.css";
@@ -47,6 +48,12 @@ export default function IndonesiaView() {
       <div className={css.head}><div><span className={css.tag}>{t("gov.holdersTag")}</span><h2 id="pemangku">{t("gov.nationHolders")}</h2>
         <p className={css.muted}>{t("gov.holdersLead")}</p></div></div>
       <OrgTree top={nat.slice(0, 2)} rest={nat.slice(2)}/>
+    </section>
+
+    <section className={css.section} aria-labelledby="sejarah">
+      <div className={css.head}><div><span className={css.tag}>{t("gov.historyTag")}</span><h2 id="sejarah">{t("gov.presidents")}</h2></div>
+        <Link prefetch={false} className={css.pill} href="/pejabat/presiden">{t("gov.presProfile")}</Link></div>
+      <div className={css.panel}><Timeline items={PRESIDENTS} current="Prabowo Subianto"/></div>
     </section>
 
     <section className={css.section} aria-labelledby="provinsi">

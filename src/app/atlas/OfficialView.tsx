@@ -7,7 +7,7 @@ import { usePrefs } from "../ui/prefs";
 import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { PENDING, chainOf, childrenOf, officialById, regionHref } from "./gov";
-import { OfficialCard, RelatedNews, Silhouette } from "./gov-ui";
+import { OfficialCard, RelatedNews, Silhouette, Timeline } from "./gov-ui";
 import css from "./atlas.module.css";
 import r from "./read.module.css";
 
@@ -43,6 +43,12 @@ export default function OfficialView({ id }: { id: string }) {
       {o.policies.length ? <ul className={r.policies}>{o.policies.map(p => <li key={p.title}><b>{p.title}</b>{p.year && <small> · {p.year}</small>}{p.note && <p>{p.note}</p>}
         {p.src && <a href={p.src.u} target="_blank" rel="noopener noreferrer">{p.src.t} ↗</a>}</li>)}</ul>
         : <ul className={r.policies}>{[1, 2, 3].map(i => <li key={i} className={css.muted}>{t("gov.policySlot", { n: i })}</li>)}</ul>}
+    </section>
+
+    <section className={css.section} aria-labelledby="riwayat">
+      <div className={css.head}><div><span className={css.tag}>{t("gov.historyTag")}</span><h2 id="riwayat">{t("gov.history", { role: o.role.replace(/ (Republik Indonesia|Kalimantan Tengah|Jawa Barat|DKI Jakarta)$/, "") })}</h2></div></div>
+      {o.history?.length ? <div className={css.panel}><Timeline items={o.history.some(h => h.name === o.name) ? o.history : [...o.history, { name: o.name ?? PENDING, period: o.period }]} current={o.name}/></div>
+        : <p className={r.note}>{t("gov.historyPending")}</p>}
     </section>
 
     {(up.length > 0 || down.length > 0) && <section className={css.section} aria-labelledby="jenjang">

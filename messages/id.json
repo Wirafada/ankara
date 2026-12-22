@@ -1291,7 +1291,14 @@
       "chainTag": "Jenjang",
       "chain": "Atasan dan bawahan",
       "above": "Di atasnya",
-      "below": "Di bawahnya ({n})"
+      "below": "Di bawahnya ({n})",
+      "now": "menjabat",
+      "vpOf": "Wakil presiden: {names}",
+      "historyTag": "Riwayat",
+      "history": "{role} dari masa ke masa",
+      "historyPending": "Riwayat pejabat sebelumnya (nama + masa jabatan) menunggu data tim. Notion › Kebutuhan Data › bagian 23.",
+      "presidents": "Presiden Indonesia dari masa ke masa",
+      "presProfile": "Profil presiden"
     },
     "read": {
       "tag": "Ruang baca",
