@@ -79,9 +79,10 @@ export function PostReader({ id, post, author }: { id: string; post: PostLike; a
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     try { const v = JSON.parse(localStorage.getItem("ankara.baca.tampilan") || "{}"); if (v.size) queueMicrotask(() => { setSize(v.size); setWidth(v.width ?? 740); }); } catch { /* kosong */ }
+    try { const k = "ankara.dibaca." + id; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); void fetch(`/api/tulisan/${id}/baca`, { method: "POST" }); } } catch { /* privat */ }
     if (!showsAds(post.adsMode)) return;
     fetch("/api/iklan").then(r => r.json()).then(j => setAds(j.ads ?? [])).catch(() => setAds([]));
-  }, [post.adsMode]);
+  }, [post.adsMode, id]);
   useEffect(() => { try { localStorage.setItem("ankara.baca.tampilan", JSON.stringify({ size, width })); } catch { /* penuh */ } }, [size, width]);
   useEffect(() => { const d = dlg.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
   async function report() {

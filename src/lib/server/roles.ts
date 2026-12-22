@@ -11,11 +11,11 @@
 import { getServiceRoleSupabaseClient } from "./supabase";
 
 /** Urutan dari hak paling sedikit. "tamu" = belum login (tidak punya baris profiles). */
-export const ROLES = ["user", "contributor", "moderator", "reviewer", "admin"] as const;
+export const ROLES = ["user", "contributor", "moderator", "reviewer", "admin", "organizer"] as const;
 export type Role = (typeof ROLES)[number];
 export type Actor = Role | "tamu";
 
-const signedIn: Role[] = ["user", "contributor", "moderator", "reviewer", "admin"];
+const signedIn: Role[] = ["user", "contributor", "moderator", "reviewer", "admin", "organizer"];
 
 /** Izin per aksi. Tambah aksi baru di sini, lalu panggil requireRole(req, "<aksi>") di route-nya. */
 export const ACCESS = {
@@ -37,6 +37,11 @@ export const ACCESS = {
   // Ruang tulis: penulis mengirim tulisannya sendiri; moderator/admin menerbitkan (gerbang persetujuan manusia).
   "tulisan:kirim": signedIn,
   "tulisan:moderasi": ["moderator", "admin"],
+  // Donasi & penyaluran: uang hanya dipegang admin + pemeriksa; penyelenggara hanya mengunggah laporan penyaluran.
+  // Aturan "pembuat ≠ pemeriksa" ditegakkan di fungsi database (migrasi 008).
+  "donasi:kelola": ["admin", "reviewer"],
+  "penyaluran:ajukan": ["admin", "organizer"],
+  "penyaluran:periksa": ["admin", "reviewer"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Permission = keyof typeof ACCESS;
 
