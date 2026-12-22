@@ -9,8 +9,11 @@ const motifs = ["polos", "batik", "kawung", "langit"];
 
 /** Skrip kecil yang dijalankan sebelum halaman digambar: tema, ukuran, huruf, bahasa dan arah tulisan. */
 export const bootScript = `(function(){var d=document.documentElement;d.classList.add('ankara-js');var s=d.dataset;s.mode='sistem';s.theme='laut';s.size='1';s.font='nusantara';s.motif='polos';
+var c=navigator.connection||{},weak=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType);
+d.classList.toggle('lite',!!weak);
 try{var p=JSON.parse(localStorage.getItem('${key}')||'null');
 if(!p){var g=JSON.parse(sessionStorage.getItem('ankara.guest.v1')||'{}');p={mode:g.theme}}
+if(p.render==='full'||p.render==='lite')d.classList.toggle('lite',p.render==='lite');
 if(/^(sistem|terang|gelap)$/.test(p.mode))s.mode=p.mode;
 if(${JSON.stringify(themeIds)}.indexOf(p.theme)>=0)s.theme=p.theme;
 if(${JSON.stringify(accentIds)}.indexOf(p.accent)>=0)s.accent=p.accent;

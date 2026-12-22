@@ -355,7 +355,8 @@
     "mobile": "Untere Navigation",
     "skip": "Zum Inhalt springen",
     "guest": "Gast",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "back": "Zurück"
   },
   "landing": {
     "tag": "Gesundheitszahlen des Archipels",
@@ -554,6 +555,7 @@
     "anon": "Standardmäßig anonym posten",
     "anonSub": "Gilt für neue Beiträge und Meldungen in Stimmen.",
     "a11y": "Barrierefreiheit",
+    "renderMode": ["Leichtmodus", "Automatisch", "Leicht", "Voll"],
     "motion": "Bewegung reduzieren",
     "motionSub": "Schaltet Bewegungen und Übergänge ab.",
     "contrast": "Hoher Kontrast",

@@ -1,46 +1,41 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;700&display=swap");
-.page{min-height:100vh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 56px;font:16px/1.55 var(--font-isi)}
-.page header,.page nav,.page footer,.page dd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.page header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px}
-.page strong{font:700 22px 'Cinzel Decorative',Georgia,serif;letter-spacing:.11em}
-.page strong:before{content:'';display:inline-block;width:32px;height:36px;background:var(--ink);mask:url('/aset/logo/ankara-gunungan.svg') center/contain no-repeat;vertical-align:middle;margin-right:12px}
-.page h1,.page h2{font-family:var(--font-judul);font-weight:600;line-height:1.2;margin:10px 0}
-.page h1{font-size:clamp(32px,4vw,54px)}
-.page h2{font-size:clamp(20px,2vw,25px)}
-.page p,.page small,.page dt,.page figcaption{color:var(--muted)}
-.page small{text-transform:uppercase;letter-spacing:.1em;font-size:13px}
-.page nav{justify-content:start;margin:22px 0}
-.page button,.page select{font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:24px;cursor:pointer;min-height:44px;padding:9px 16px;color:var(--ink)}
-.page button[aria-pressed=true]{background:var(--aksen);color:#1b1e24;font-weight:700}
-.page :focus-visible{outline:3px solid var(--status-baik);outline-offset:3px}
-.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
-.page section,.page article,.page figure{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0;margin:0}
-.page figure{display:grid;align-content:center;background:var(--sea)}
-.map{width:100%;height:auto;margin:16px 0}
-.page dl>div,.page th,.page td{border-bottom:1px solid var(--line);padding:10px 0}
-.page dd{font-weight:700;font-size:21px}
-.page a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-.page section,.page p{margin-top:16px}
-.page table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.page th,.page td{text-align:right}
-.page th:first-child{text-align:left}
-.page footer{margin-top:18px}
+.page{min-height:100dvh;background:var(--bg);color:var(--ink);padding:22px max(4vw,(100vw - 1140px)/2) 56px;font:16px/1.55 var(--font-isi)}
+.page header:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page nav:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page footer:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page dd:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.page header:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:32px}
+.page strong:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font:700 22px 'Cinzel Decorative',Georgia,serif;letter-spacing:.11em}
+.page strong:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)):before{content:'';display:inline-block;width:32px;height:36px;background:var(--ink);mask:url('/aset/logo/ankara-gunungan.svg') center/contain no-repeat;vertical-align:middle;margin-right:12px}
+.page h1:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page h2:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-family:var(--font-judul);font-weight:600;line-height:1.2;margin:10px 0}
+.page h1:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-size:clamp(32px,4vw,54px)}
+.page h2:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-size:clamp(20px,2vw,25px)}
+.page p:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page small:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page dt:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page figcaption:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){color:var(--muted)}
+.page small:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.page nav:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){justify-content:start;margin:22px 0}
+.page button:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page select:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:24px;cursor:pointer;min-height:44px;padding:9px 16px;color:var(--ink)}
+.page button[aria-pressed=true]:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){background:var(--aksen);color:#1b1e24;font-weight:700}
+.page :focus-visible:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){outline:3px solid var(--status-baik);outline-offset:3px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.page section:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page article:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page figure:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0;margin:0}
+.page figure:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){display:grid;align-content:center;background:var(--sea)}.map{width:100%;height:auto;margin:16px 0}
+.page dl>div:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page th:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page td:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){border-bottom:1px solid var(--line);padding:10px 0}
+.page dd:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-weight:700;font-size:21px}
+.page a:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.page section:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page p:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){margin-top:16px}
+.page table:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.page th:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page td:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){text-align:right}
+.page th:first-child:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){text-align:left}
+.page footer:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){margin-top:18px}
 @media(max-width:930px){.grid{grid-template-columns:1fr}}
-@media(max-width:540px){
- .page section,.page article,.page figure{padding:14px}
- .map{margin-top:6px}
- .page th{font-size:14px;padding:8px 3px}
- .page nav{gap:6px}
- .page nav button{padding:8px 12px}
- .page dd{font-size:18px}
+@media(max-width:540px){.page section:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page article:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)),.page figure:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){padding:14px}.map{margin-top:6px}
+.page th:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-size:14px;padding:8px 3px}
+.page nav:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){gap:6px}
+.page nav button:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){padding:8px 12px}
+.page dd:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-size:18px}
 }
 
-@media(max-width:600px){
- .grid>article{grid-row:1}
- .page header{margin-bottom:14px;padding-bottom:8px}
- .page h1{font-size:28px}
- .page nav{margin:14px 0}
- .page p{margin-top:10px}
+@media(max-width:600px){.grid>article{grid-row:1}
+.page header:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){margin-bottom:14px;padding-bottom:8px}
+.page h1:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){font-size:28px}
+.page nav:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){margin:14px 0}
+.page p:where(:not(:global(.ankara-home) *, [data-shell], [data-shell] *)){margin-top:10px}
 }
 
 @media(max-width:860px){.page{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}

@@ -355,7 +355,8 @@
     "mobile": "Navigasi ngandhap",
     "skip": "Langsung dhateng isi",
     "guest": "Tamu",
-    "settings": "Setèlan"
+    "settings": "Setèlan",
+    "back": "Wangsul"
   },
   "landing": {
     "tag": "Angka Kasarasan Nusantara",
@@ -554,6 +555,7 @@
     "anon": "Nyerat minangka anonim ing bakunipun",
     "anonSub": "Lumampah kangge seratan lan lapuran énggal ing Swara.",
     "a11y": "Aksesibilitas",
+    "renderMode": ["Mode entheng", "Otomatis", "Entheng", "Jangkep"],
     "motion": "Sudakaken animasi",
     "motionSub": "Mejahi animasi lan pangalihan.",
     "contrast": "Kontras inggil",

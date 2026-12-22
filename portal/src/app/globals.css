@@ -28,3 +28,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .s-aktif{color:var(--ok)}.s-butuh{color:var(--warn)}.s-belum{color:var(--mute)}
 pre{margin:0;padding:16px;border-radius:12px;background:var(--code);border:1px solid var(--line);overflow:auto;font-size:13px;line-height:1.55;max-height:420px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* Kolom yang belum valid: tanda merah + keterangan di bawahnya */
+.field [aria-invalid=true],fieldset[aria-invalid=true]{border-color:var(--bad)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 25%,transparent)}
+.field small[id^=err-],fieldset small[id^=err-]{color:var(--bad);font-weight:600}
+.field{min-width:0}.field input,.field select,.field textarea{width:100%;box-sizing:border-box}

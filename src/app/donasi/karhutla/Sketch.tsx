@@ -1,4 +1,7 @@
 "use client";
+import { BottomNav } from "../../guest/Menu";
+import BackButton from "../../ui/BackButton";
+import { useMessages } from "../../ui/locale";
 import {setPrefs,usePrefs} from "../../ui/prefs";
 import {useEffect,useRef,useState} from "react";
 import db from "../../../../messages/karhutla.json";
@@ -107,16 +110,17 @@ function Wall({t,locale}:{t:Copy;locale:Locale}){
  </section>;
 }
 export default function Sketch({offline=false}:{offline?:boolean}){
+ const {shell}=useMessages();
  const [locale,language]=useState<Locale>("id"),[formal,tone]=useState(false),[dark,theme]=useState<boolean|null>(null),[saved,mark]=useState(false),[share,notice]=useState("");
  const raw=db[locale],t=formal?{...raw,write:raw.writeFormal,thanks:raw.thanksFormal}:raw;
  const {mode:pref}=usePrefs();
  const mode=offline?(dark===null?"sistem":dark?"gelap":"terang"):pref;
  return <main className="sketch" data-mode={mode} lang={locale} onPointerMove={e=>{
- if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(e.pointerType!=="mouse"||!matchMedia("(hover: hover) and (pointer: fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const el=e.currentTarget;el.style.setProperty("--px",e.clientX+"px");el.style.setProperty("--py",e.clientY+"px");
  }}>
  <div className="frame">
- <header className="between"><b>ANKARA</b><div className="wrap">
+ <header className="between"><span className="wrap" style={{alignItems:"center"}}><BackButton label={shell.back}/><b>ANKARA</b></span><div className="wrap">
  <select aria-label="Language" value={locale} onChange={e=>language(e.target.value as Locale)}>{(Object.keys(db) as Locale[]).map(l=><option key={l} value={l}>{db[l].lang}</option>)}</select>
  <select aria-label={t.tone} value={Number(formal)} onChange={e=>tone(e.target.value==="1")}><option value="0">{t.casual}</option><option value="1">{t.formal}</option></select>
  <button aria-label={t.theme} onClick={()=>{const next=!(mode==="gelap"||(mode==="sistem"&&matchMedia("(prefers-color-scheme:dark)").matches));if(offline)theme(next);else setPrefs({mode:next?"gelap":"terang"});}}>{mode==="gelap"?t.day:mode==="terang"?t.night:t.theme}</button></div></header>
@@ -136,6 +140,6 @@ export default function Sketch({offline=false}:{offline?:boolean}){
  <details><summary>{t.detail}</summary>{[t.parts,t.train,t.left].map((v,i)=><div key={v} className="between">{v}<b>{rupiah([5000000,2400000,11000000][i])}</b></div>)}</details>
  <details><summary>{t.news} · 1</summary><p>{t.update}</p></details></section>
  <Wall t={t} locale={locale}/></div></div>
- {!offline&&<a href="/donasi">← {t.back}</a>}
+ {!offline&&<><a href="/donasi">← {t.back}</a><BottomNav/></>}
  </div></main>;
 }
