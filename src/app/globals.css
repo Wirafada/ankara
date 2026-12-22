@@ -33,8 +33,6 @@ main { transition:none; }
 /* ── Gerak bersama ANKARA ─────────────────────────────── */
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{margin:0}
-main{animation:ankara-enter .45s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes ankara-enter{from{opacity:0;transform:translateY(10px)}}
 
 :where(main) :where(button,select,a){transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
 :where(main) :where(button:not(:disabled)):hover{transform:translateY(-1px)}
@@ -84,3 +82,11 @@ body main:has(> header[data-shell]){min-height:100dvh;padding-bottom:calc(var(--
   body:has(header[data-shell]){padding-left:84px}
 }
 @media(hover:none),(pointer:coarse){.ankara-cursor,.ankara-ripple{display:none!important}}
+
+/* Next owns pending state, including interruptions and history navigation. */
+[data-nav-progress]{position:fixed;inset:0 0 auto;height:3px;z-index:70;pointer-events:none;overflow:hidden;background:var(--aksen)}
+[data-nav-progress]::before{content:"";display:block;height:100%;width:45%;background:var(--ink);animation:nav-wait 1s ease-in-out infinite alternate}
+[data-nav-progress] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@keyframes nav-wait{to{transform:translateX(123%)}}
+@media(prefers-reduced-motion:reduce){[data-nav-progress]::before{animation:none}}
+a[data-nav-target]:active{opacity:.76}
