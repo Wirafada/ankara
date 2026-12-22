@@ -48,10 +48,23 @@ async function fromKatalog(): Promise<Article[]> {
   } catch { return []; }
 }
 
+/** Tulisan penulis yang sudah disetujui moderator (tabel posts, migrasi 007). */
+async function fromPosts(): Promise<Article[]> {
+  try {
+    const db = getServerSupabaseClient();
+    const { data, error } = await db.from("posts").select("id,title,synopsis,aspect,region,published_at,author_id").eq("status", "published").order("published_at", { ascending: false }).limit(100);
+    if (error || !data?.length) return [];
+    const { data: people } = await db.from("profiles").select("id,display_name").in("id", Array.from(new Set(data.map(p => p.author_id))));
+    return data.map(p => ({ id: "t-" + p.id, kind: "penulis" as const, title: p.title, url: "/baca/tulisan?id=" + p.id, host: "ankara", source: "Ruang tulis ANKARA",
+      region: p.region || "indonesia", aspect: toAspect(p.aspect), label: "B" as Grade, reason: p.synopsis || "Tulisan penulis ANKARA yang sudah ditinjau moderator.",
+      author: people?.find(x => x.id === p.author_id)?.display_name || "Penulis ANKARA", date: p.published_at?.slice(0, 10) ?? null, image: null, type: "Tulisan" }));
+  } catch { return []; }
+}
+
 export async function allArticles(): Promise<Article[]> {
-  const [db, kt] = await Promise.all([fromSupabase(), fromKatalog()]);
+  const [posts, db, kt] = await Promise.all([fromPosts(), fromSupabase(), fromKatalog()]);
   const seen = new Set<string>(), out: Article[] = [];
-  for (const a of [...db, ...kt, ...ARTICLES]) { if (seen.has(a.url)) continue; seen.add(a.url); out.push(a); }
+  for (const a of [...posts, ...db, ...kt, ...ARTICLES]) { if (seen.has(a.url)) continue; seen.add(a.url); out.push(a); }
   return out;
 }
 

@@ -34,6 +34,9 @@ export const ACCESS = {
   "akun:milik-sendiri": signedIn,
   // Kelola peran pengguna (sementara lewat dashboard Supabase)
   "peran:kelola": ["admin"],
+  // Ruang tulis: penulis mengirim tulisannya sendiri; moderator/admin menerbitkan (gerbang persetujuan manusia).
+  "tulisan:kirim": signedIn,
+  "tulisan:moderasi": ["moderator", "admin"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Permission = keyof typeof ACCESS;
 
