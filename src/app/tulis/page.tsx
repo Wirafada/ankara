@@ -1,6 +1,8 @@
 "use client";
 import {track} from "../ui/history";
-import {useEffect,useState} from "react";
+import {localSuggestion, usable} from "./suggest";
+import {useAssistant} from "../ui/useAssistant";
+import {useEffect,useRef,useState} from "react";
 import Image from "next/image";
 import Menu from "../guest/Menu";
 import {usePrefs} from "../ui/prefs";
@@ -40,7 +42,7 @@ function Editor() {
   const [preview,toggle]=useState(false);
   const [busy,wait]=useState(false);
   const [status,note]=useState("");
-  const dirty=JSON.stringify(d)!==JSON.stringify(state.draft??blank);
+  const dirty=(Object.keys(blank) as (keyof Draft)[]).some(key=>d[key] !== (state.draft??blank)[key]);
   useEffect(()=>{
     function warn(e:BeforeUnloadEvent){e.preventDefault();}
     if(dirty) window.addEventListener("beforeunload",warn);
@@ -96,30 +98,52 @@ function Editor() {
 /** Asisten tulis: saran dari Gemini (/api/tulis), tidak pernah menimpa tulisan tanpa klik "Terapkan". */
 function Helper({title,body,long,bareNums,apply}:{title:string;body:string;long:number;bareNums:number;apply:(p:Partial<Draft>)=>void}){
   const at=useT("atlas");
+  const copy=useAssistant();
+  const [cloud,enable]=useState(false);
   const [busy,setBusy]=useState("");
-  const [out,setOut]=useState<{action:string;text:string|null;engine:string}|null>(null);
+  const [status,say]=useState("");
+  const pending=useRef<AbortController|null>(null);
+  useEffect(()=>()=>pending.current?.abort(),[]);
+  const [out,setOut]=useState<{action:string;text:string;engine:string;body:string;title:string}|null>(null);
+  const stale=out && (out.body!==body || out.title!==title);
   const actions:[string,typeof Heading][]=[["judul",Heading],["rapikan",WandSparkles],["ringkas",AlignLeft],["klaim",ShieldCheck]];
   async function ask(action:string){
-    setBusy(action);setOut(null);
-    try{const res=await fetch("/api/tulis",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,title,body:body.slice(0,20000)})});
-      const j=await res.json();setOut({action,text:j.text??null,engine:j.engine??"local"});}
-    catch{setOut({action,text:null,engine:"error"});}finally{setBusy("");}
+    if(pending.current || !body.trim())return;
+    say("");setOut(null);
+    const local=localSuggestion(action,body,copy);
+    if(!cloud){setOut({action,text:local,engine:"local",body,title});return;}
+    const ctl=new AbortController();
+    pending.current=ctl;
+    const timer=setTimeout(()=>ctl.abort(),23000);
+    setBusy(action);
+    try{
+      const res=await fetch("/api/tulis",{method:"POST",signal:ctl.signal,headers:{"content-type":"application/json"},body:JSON.stringify({action,title,body})});
+      const j=await res.json();
+      if(!res.ok||j.engine!=="ai"||!usable(action,body,j.text))throw Error();
+      setOut({action,text:j.text,engine:"ai",title,body});
+    } catch {setOut({action,text:local,engine:"fallback",body,title});}
+    finally{clearTimeout(timer);pending.current=null;setBusy("");}
   }
   return <aside className={w.helper} aria-label={at("write.helper")}>
     <div className={w.orb} style={{width:44,height:44}} aria-hidden="true"/>
     <h2>{at("write.helper")}</h2><p className={w.engine} style={{textTransform:"none",letterSpacing:0,fontWeight:400}}>{at("write.helperLead")}</p>
+    <label className={w.optIn}><input type="checkbox" checked={cloud} disabled={!!busy} onChange={e=>enable(e.target.checked)}/>{copy.allow}</label>
     <div className={w.helperBtns}>{actions.map(([k,Icon])=><button key={k} disabled={!body.trim()||!!busy} onClick={()=>ask(k)}><Icon size={18} aria-hidden="true"/>{busy===k?at("write.working"):at("write.a_"+k)}</button>)}</div>
     {!body.trim()&&<small className={w.engine} style={{textTransform:"none",letterSpacing:0}}>{at("write.needBody")}</small>}
     {(long>0||bareNums>0)&&<div style={{display:"grid",gap:6}}>
       {long>0&&<p className={w.flag}>{at("write.longFlag",{n:long})}</p>}
       {bareNums>0&&<p className={w.flag}>{at("write.numFlag",{n:bareNums})}</p>}</div>}
-    {out&&<div style={{display:"grid",gap:8}}>
-      <span className={w.engine}><Sparkles size={13} aria-hidden="true"/>{out.engine==="ai"?at("write.byAi"):at("write.noAi")}</span>
-      {out.text&&<div className={w.helperOut}>{out.text}</div>}
-      {out.text&&<div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-        <button className={`${w.btn} ${w.btnGhost}`} onClick={()=>navigator.clipboard?.writeText(out.text!)}>{at("write.copy")}</button>
-        {out.action==="rapikan"&&<button className={w.btn} onClick={()=>apply({body:out.text!})}>{at("write.apply")}</button>}
-        {out.action==="judul"&&<button className={w.btn} onClick={()=>apply({title:out.text!.split("\n")[0].replace(/^[-*\d.\s]+/,"").slice(0,140)})}>{at("write.useFirst")}</button>}
+    {out&&<div aria-live="polite" style={{display:"grid",gap:8}}>
+      <span className={w.engine}><Sparkles size={13} aria-hidden="true"/>{out.engine==="ai"?at("write.byAi"):out.engine==="local"?copy.local:copy.fallback}</span>
+      {stale?<small>{copy.stale}</small>:<div className={w.helperOut}>{out.text}</div>}
+      {!stale&&<div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        <button className={`${w.btn} ${w.btnGhost}`} onClick={async()=>{try{await navigator.clipboard.writeText(out.text);say(copy.copy);}catch{say(copy.failed);}}}>{at("write.copy")}</button>
+        {out.action==="rapikan"&&<button className={w.btn} onClick={()=>{apply({body:out.text});setOut(null);}}>{at("write.apply")}</button>}
+        {out.action==="judul"&&out.text.split("\n").filter(x=>x.trim()).map((line,i)=>{
+          const candidate=line.replace(/^(?:[-*]|\d[.)])\s+/,"").trim().slice(0,140);
+          return <button key={i} className={w.btn} onClick={()=>{apply({title:candidate});setOut(null);}}>{at("write.apply")} · {i+1}</button>;
+        })}
+        <small role="status">{status}</small>
       </div>}
     </div>}
     <p className={w.note}>{at("write.reviewNote")}</p>
@@ -127,11 +151,12 @@ function Helper({title,body,long,bareNums,apply}:{title:string;body:string;long:
 }
 
 export default function Write(){
+  const copy=useAssistant();
   const g = useMessages().guest;
   const at = useT("atlas");
   const {ready}=useGuest();
   const {mode}=usePrefs();
   return <main className={page.page} data-mode={mode}><Menu/>
-    <span className={page.tag}>{at("write.tag")}</span><h1>{g.write}</h1><p className={page.muted} style={{maxWidth:"62ch",marginTop:6}}>{g.draftInfo}</p>
+    <span className={page.tag}>{at("write.tag")}</span><h1>{g.write}</h1><p className={page.muted} style={{maxWidth:"62ch",marginTop:6}}>{copy.draft}</p>
     {ready?<Editor/>:<p>{g.loading}</p>}</main>;
 }

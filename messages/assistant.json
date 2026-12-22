@@ -1,0 +1,36 @@
+{
+  "id": {
+    "draft":"Simpan draf sebelum pindah halaman. Bantuan lokal bekerja di perangkat ini. Jika Gemini diaktifkan, tiap permintaan mengirim judul dan isi melalui server ke Gemini. Gambar tidak ikut dikirim. Draf tidak diterbitkan.",
+    "allow":"Izinkan Gemini membaca judul dan isi untuk sesi ini",
+    "local":"Saran lokal · tanpa Gemini",
+    "fallback":"Saran lokal · jawaban Gemini tidak tersedia atau perlu ditinjau",
+    "claim":"Periksa angka, periode, wilayah, satuan dan sumber primer. Untuk klaim sebab-akibat, cari pembanding dan penjelasan alternatif. Belum terverifikasi.",
+    "empty":"Belum ditemukan klaim angka atau sebab-akibat. Periksa juga nama dan kutipan secara manual.",
+    "copy":"Tersalin", "failed":"Salin manual dari teks di atas.", "stale":"Draf berubah. Minta saran baru sebelum menerapkan.", "retry":"Coba lagi",
+    "intro":"Telusuri data dan berita Indonesia. Coba bandingkan dua provinsi atau periksa klaim tentang hutan, air, satwa, penduduk dan cuaca.",
+    "scope":"Arsip lokal berisi {count} catatan. Artikel kurasi dan artikel terbit melengkapi pencarian. Cakupan tiap daerah berbeda.",
+    "limit":"Arsip tidak diperbarui secara langsung. Judul berita belum membuktikan sebab atau kondisi terkini. Data yang tidak tersedia tidak berarti nol.",
+    "deep":"Periksa kesamaan tahun, wilayah dan satuan sebelum membandingkan. Cari bukti pembanding dari sumber primer.",
+    "comparison":"Bandingkan IKU Jakarta dan Jabar 2024",
+    "more":"Berita orangutan Kalteng",
+    "help":"Coba nama provinsi, topik dan tahun lain. Contoh pertanyaan ada di bawah.",
+    "next":"Tempat mencari data lanjutan · belum dipakai sebagai bukti", "stop":"Hentikan", "cancel":"Pencarian dihentikan.", "any":"Tinjau", "focus":"Menelusuri"
+  },
+  "en": {
+    "draft":"Save before leaving. Local tools run on this device. With Gemini enabled, each request sends the title and text through the server to Gemini. Images stay on the device. Drafts are not published.",
+    "allow":"Allow Gemini to read my title and text for this session",
+    "local":"Local suggestions · no Gemini",
+    "fallback":"Local suggestions · Gemini was unavailable or its response needs review",
+    "claim":"Check figures, dates, geography, units and primary sources. For causal claims look for comparisons and alternative explanations. Not verified.",
+    "empty":"No numerical or causal claims detected. Check names and quotes manually.",
+    "copy":"Copied", "failed":"Select the text above to copy it manually.", "stale":"Your draft changed. Request a fresh suggestion before applying.", "retry":"Retry",
+    "intro":"Explore Indonesian data and news. Compare provinces or check claims about forests, water, wildlife, population and weather.",
+    "scope":"Search {count} local records, curated news and published articles. Coverage varies by region.",
+    "limit":"This archive is not live. Headlines alone cannot establish causes or current conditions. Missing data does not mean zero.",
+    "deep":"Check dates, geography and units before comparing. Look for independent primary evidence.",
+    "comparison":"Compare IKU Jakarta and Jabar 2024",
+    "more":"Berita orangutan Kalteng",
+    "help":"Try another province, topic or year. See the examples below.",
+    "next":"Further research · not used as evidence", "stop":"Stop", "cancel":"Search stopped.", "any":"Review", "focus":"Exploring"
+  }
+}

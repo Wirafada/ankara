@@ -179,3 +179,31 @@
 .timeline em{font-style:normal;font-family:var(--font-isi);font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--aksen);color:#14171c}
 .timeline i{font-style:normal;font-size:13.5px;color:var(--muted)}
 .timeline li[data-now] b{color:var(--ink)}
+
+/* Keep history and the question field reachable even on narrow screens. */
+.askSide,.askSide details,.askSide ul,.askSide li,.askScroll,.composer,.turn,.sheet,.helper,.srcCard{min-width:0;overflow-wrap:anywhere}
+.askSide details,.askSide ul,.askScroll,.turn,.sheet,.helper,.composer{grid-template-columns:minmax(0,1fr)}
+.askSide summary,.optIn{cursor:pointer;min-height:44px;padding-block:10px}
+.askSide ul{max-height:36dvh;overflow:auto}
+.askMain{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;gap:12px}
+.askMain>.chips{padding-inline:16px}
+.askMain .chip,.askSide li button,.helper button{min-height:44px;white-space:normal}
+.askMain .chip{max-width:100%;text-align:start}
+.turn{scroll-margin-top:96px}
+.srcGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.suggest{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.optIn{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.5}
+.optIn input{width:20px;height:20px;flex:none}
+.composer:focus-within,.sheet textarea:focus,.sheet input:focus{outline:2px solid var(--aksen);outline-offset:2px}
+.sheet .bodyIn,.composer textarea{font:400 17px/1.7 var(--font-isi);text-transform:none;letter-spacing:normal;min-width:0}
+.helper{top:88px;max-height:calc(100dvh - 108px);overflow:auto}
+@media(max-width:980px){.helper{position:static;max-height:none}}
+@media(max-width:860px){
+  .ask{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .askSide{display:grid;padding:12px;border:0;border-bottom:1px solid var(--line);gap:4px}
+  .askScroll{padding:16px 12px}
+  .composer{margin:0 8px 14px}
+  .composerBar{gap:8px;padding:8px}
+  .askMain .chip{padding:6px 10px}
+  .sheet,.helper{padding:14px}
+}
