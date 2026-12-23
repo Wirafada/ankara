@@ -1,0 +1,130 @@
+import { connection } from "next/server";
+import { getServiceRoleSupabaseClient } from "@/lib/server/supabase";
+import { XMLParser } from "fast-xml-parser";
+
+const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
+
+const RSS_FEEDS = [
+  { url: "https://www.antaranews.com/rss/lingkungan", domain: "antaranews.com", publisher: "Antara News", kind: "media" as const },
+  { url: "https://www.mongabay.co.id/feed/", domain: "mongabay.co.id", publisher: "Mongabay Indonesia", kind: "media" as const },
+  { url: "https://www.kompas.com/tag/lingkungan?page=rss", domain: "kompas.com", publisher: "Kompas", kind: "media" as const },
+];
+
+const parser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: "@_",
+  textNodeName: "#text",
+  ignoreDeclaration: true,
+  ignorePiTags: true,
+  parseTagValue: false,
+  trimValues: true,
+  cdataPropName: "__cdata",
+});
+
+type RSSItem = {
+  title: string;
+  link: string;
+  pubDate?: string;
+  description?: string;
+};
+
+function extractItems(parsed: Record<string, unknown>): RSSItem[] {
+  const rss = parsed?.rss as Record<string, unknown> | undefined;
+  const channel = rss?.channel || (parsed as Record<string, unknown>)?.feed;
+  if (!channel || typeof channel !== "object") return [];
+
+  const channelObj = channel as Record<string, unknown>;
+  const rawItems = channelObj.item || channelObj.entry;
+  let items: unknown[] = [];
+  
+  if (Array.isArray(rawItems)) {
+    items = rawItems;
+  } else if (rawItems !== null && rawItems !== undefined) {
+    items = [rawItems];
+  }
+
+  return items
+    .filter((item: unknown): item is Record<string, unknown> => item !== null && typeof item === "object")
+    .map((item: Record<string, unknown>) => {
+      let title = item.title;
+      let link = item.link;
+      const pubDate = item.pubDate || item.published || item["dc:date"];
+      let description = item.description || item.summary;
+
+      if (typeof title === "object" && title !== null) {
+        const titleObj = title as Record<string, unknown>;
+        title = titleObj["#text"] || titleObj.__cdata || "";
+      }
+      if (typeof link === "object" && link !== null) {
+        const linkObj = link as Record<string, unknown>;
+        link = linkObj["@_href"] || linkObj["#text"] || "";
+      }
+      if (typeof description === "object" && description !== null) {
+        const descObj = description as Record<string, unknown>;
+        description = descObj["#text"] || descObj.__cdata || "";
+      }
+
+      return { 
+        title: String(title || ""), 
+        link: String(link || ""), 
+        pubDate: pubDate ? String(pubDate) : undefined, 
+        description: description ? String(description) : undefined 
+      };
+    })
+    .filter((item: RSSItem) => item.title && item.link && item.link.startsWith("http"));
+}
+
+export async function POST(req: Request) {
+  await connection();
+
+  const auth = req.headers.get("authorization");
+  const secret = process.env.CRON_SECRET;
+
+  if (!secret || auth !== `Bearer ${secret}`) {
+    return json({ error: "Unauthorized" }, 401);
+  }
+
+  try {
+    const db = getServiceRoleSupabaseClient();
+    let inserted = 0;
+    const failed: string[] = [];
+
+    for (const feed of RSS_FEEDS) {
+      try {
+        const res = await fetch(feed.url, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) {
+          failed.push(`${feed.domain}: HTTP ${res.status}`);
+          continue;
+        }
+
+        const xml = await res.text();
+        const parsed = parser.parse(xml);
+        const items = extractItems(parsed);
+
+        if (items.length === 0) {
+          failed.push(`${feed.domain}: no items parsed`);
+          continue;
+        }
+
+        const inserts = items.map(item => ({
+          url: item.link,
+          domain: feed.domain,
+          title: item.title.slice(0, 400),
+          publisher: feed.publisher,
+          kind: feed.kind,
+          published_at: item.pubDate ? new Date(item.pubDate).toISOString() : new Date().toISOString(),
+        }));
+
+        const { error, count } = await db.from("sources").upsert(inserts, { onConflict: "url", ignoreDuplicates: true, count: "exact" });
+        if (!error && count !== null) inserted += count;
+      } catch (err) {
+        failed.push(`${feed.domain}: ${err instanceof Error ? err.message : "unknown error"}`);
+      }
+    }
+
+    return json({ ok: true, inserted, failed: failed.length > 0 ? failed : undefined }, 200);
+  } catch (error) {
+    console.error("Ingest RSS error:", error);
+    return json({ error: "Internal error" }, 500);
+  }
+}
