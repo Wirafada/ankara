@@ -3,6 +3,7 @@ import {createGoogleGenerativeAI} from "@ai-sdk/google";
 import {z} from "zod";
 import {examine,search,check,type Task,type Report} from "../curation";
 import {getServiceRoleSupabaseClient} from "./supabase";
+import {search_news,fetch_social_posts,get_hotspots,get_air_quality,classify_credibility} from "./tools";
 import t from "../../../messages/kurasi.json";
 
 export const answer=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
@@ -24,12 +25,29 @@ export async function run(input:Task):Promise<Report>{
  if(!model||!apiKey)return {...local,engine:"local"};
  let rows:ReturnType<typeof search>|undefined;
  let compared=false;
+ let newsData:Awaited<ReturnType<typeof search_news>>|undefined;
+ let socialData:Awaited<ReturnType<typeof fetch_social_posts>>|undefined;
+ let hotspotsData:Awaited<ReturnType<typeof get_hotspots>>|undefined;
+ let airQualityData:Awaited<ReturnType<typeof get_air_quality>>|undefined;
+ let credibilityData:Awaited<ReturnType<typeof classify_credibility>>|undefined;
  try{
   await generateText({
    model:createGoogleGenerativeAI({apiKey})(model),prompt:t.prompt+" "+input.region+" "+input.period,
-   maxRetries:0,abortSignal:AbortSignal.timeout(16000),stopWhen:stepCountIs(2),
+   maxRetries:0,abortSignal:AbortSignal.timeout(20000),stopWhen:stepCountIs(7),
    toolChoice:"required",
-   prepareStep:()=>({activeTools:rows?["cross_check_sources"]:["search_entries"]}),
+   prepareStep:()=>({
+    activeTools:rows?
+     (compared?
+      (newsData!==undefined?
+       (socialData!==undefined?
+        (hotspotsData!==undefined?
+         (airQualityData!==undefined?["classify_credibility"]:["get_air_quality"])
+         :["get_hotspots"])
+        :["fetch_social_posts"])
+       :["search_news"])
+      :["cross_check_sources"])
+     :["search_entries"]
+   }),
    tools:{
     search_entries:tool({description:"Read the selected regional fire archive",inputSchema:z.object({}),
       execute:async()=>{rows=search(input);return rows;}}),
@@ -38,7 +56,17 @@ export async function run(input:Task):Promise<Report>{
        if(!rows)throw Error();
        compared=true;
        return {result:input.period==="week"?null:check(rows)};
-      }})
+      }}),
+    search_news:tool({description:"Search news articles related to the region and environmental aspects",inputSchema:z.object({}),
+      execute:async()=>{newsData=await search_news(input.region,["karhutla","kebakaran","hutan"],AbortSignal.timeout(5000));return newsData;}}),
+    fetch_social_posts:tool({description:"Fetch public social media posts (links only, no personal data)",inputSchema:z.object({}),
+      execute:async()=>{socialData=await fetch_social_posts(input.region,["api","kebakaran"],AbortSignal.timeout(5000));return socialData;}}),
+    get_hotspots:tool({description:"Get fire hotspot data from database",inputSchema:z.object({}),
+      execute:async()=>{hotspotsData=await get_hotspots(input.region,7,AbortSignal.timeout(5000));return hotspotsData;}}),
+    get_air_quality:tool({description:"Get air quality data (PM2.5, AQI) from observations",inputSchema:z.object({}),
+      execute:async()=>{airQualityData=await get_air_quality(input.region,7,AbortSignal.timeout(5000));return airQualityData;}}),
+    classify_credibility:tool({description:"Classify credibility of claims with A-D label",inputSchema:z.object({claim:z.string(),sources:z.array(z.object({url:z.string(),title:z.string(),publisher:z.string().optional()}))}),
+      execute:async({claim,sources})=>{credibilityData=await classify_credibility(claim,sources,input.region,AbortSignal.timeout(10000));return credibilityData;}})
    }
   });
   if(rows&&compared)return {...local,engine:"ai"};
