@@ -5,6 +5,7 @@ export type ReportDraft = {
   subject: string;
   body: string;
   run_id?: string;
+  created_by?: string;
 };
 
 export async function createReportDraft(draft: ReportDraft): Promise<{ id: string; approval_id: string } | null> {
@@ -19,6 +20,7 @@ export async function createReportDraft(draft: ReportDraft): Promise<{ id: strin
         subject: draft.subject,
         body: draft.body,
         status: "draft",
+        created_by: draft.created_by || null,
       })
       .select("id")
       .single();

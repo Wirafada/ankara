@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createReportDraft } from "@/lib/server/report";
 import { checkRateLimit, getClientIdentifier } from "@/lib/server/rate-limit";
+import { getServerSupabaseClient } from "@/lib/server/supabase";
 
 const schema = z.object({
   recipient: z.string().email(),
@@ -22,7 +23,11 @@ export async function POST(req: Request) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: "Invalid input" }, 400);
 
-  const result = await createReportDraft(parsed.data);
+  const supabase = getServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const userId = user?.id || null;
+
+  const result = await createReportDraft({ ...parsed.data, created_by: userId || undefined });
   if (!result) return json({ error: "Failed to create report draft" }, 500);
 
   return json(

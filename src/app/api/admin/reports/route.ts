@@ -28,7 +28,7 @@ export async function GET(req: Request) {
 
     const { data: reports, error: repError } = await user.db
       .from("reports")
-      .select("id, recipient, subject, body, status, created_at")
+      .select("id, recipient, subject, body, status, created_at, created_by")
       .in("id", reportIds);
 
     if (repError) return fail(503);
@@ -50,80 +50,36 @@ export async function POST(req: Request) {
 
     const { approval_id, decision, reason } = parsed.data;
 
-    const { data: approval, error: fetchError } = await user.db
-      .from("approvals")
-      .select("target_id, requested_by_run")
-      .eq("id", approval_id)
-      .eq("kind", "report")
-      .is("decision", null)
-      .single();
+    const { data: result, error } = await user.db.rpc("ankara_approve_report", {
+      p_approval_id: approval_id,
+      p_actor_id: user.actor,
+      p_decision: decision,
+      p_reason: reason || null,
+    });
 
-    if (fetchError || !approval) return fail(404);
+    if (error) return fail(503);
 
-    const { error: updateError } = await user.db
-      .from("approvals")
-      .update({
-        decided_by: user.actor,
-        decision,
-        reason: reason || null,
-        decided_at: new Date().toISOString(),
-      })
-      .eq("id", approval_id);
-
-    if (updateError) return fail(503);
-
-    if (decision === "approve") {
-      const { data: report, error: reportError } = await user.db
-        .from("reports")
-        .select("id, recipient, subject, body")
-        .eq("id", approval.target_id)
-        .single();
-
-      if (reportError || !report) return fail(503);
-
-      const emailConfig = process.env.ANKARA_EMAIL_API_KEY;
-      let sent = false;
-
-      if (emailConfig) {
-        try {
-          sent = true;
-        } catch {
-          sent = false;
-        }
-      }
-
-      await user.db
-        .from("reports")
-        .update({
-          status: sent ? "sent" : "approved",
-          sent_at: sent ? new Date().toISOString() : null,
-        })
-        .eq("id", approval.target_id);
-
-      await user.db.from("audit_log").insert({
-        actor_id: user.actor,
-        actor_kind: "user",
-        action: "report_approved",
-        target_table: "reports",
-        target_id: approval.target_id,
-        changes: { decision, sent, reason },
-      });
-
-      return answer({ ok: true, sent, message: sent ? "Report sent" : "Report approved, email not configured" });
-    } else {
-      await user.db.from("reports").update({ status: "failed" }).eq("id", approval.target_id);
-
-      await user.db.from("audit_log").insert({
-        actor_id: user.actor,
-        actor_kind: "user",
-        action: "report_rejected",
-        target_table: "reports",
-        target_id: approval.target_id,
-        changes: { decision, reason },
-      });
-
-      return answer({ ok: true, message: "Report rejected" });
+    if (!result || typeof result !== "object" || !("ok" in result)) {
+      return fail(503);
     }
+
+    const resultObj = result as { ok: boolean; error?: string; status?: string; message?: string };
+
+    if (!resultObj.ok) {
+      if (resultObj.error?.includes("Four-eyes")) {
+        return answer({ ok: false, error: resultObj.error }, 403);
+      }
+      if (resultObj.error?.includes("not found")) {
+        return fail(404);
+      }
+      return fail(400);
+    }
+
+    return answer({ 
+      ok: true, 
+      status: resultObj.status, 
+      message: resultObj.message 
+    });
   } catch {
     return fail(503);
   }
