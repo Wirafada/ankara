@@ -16,16 +16,61 @@ html[lang="ar"]{--font-isi:system-ui,'Noto Naskh Arabic','Geeza Pro',sans-serif;
 
 /* Aksara Jawa penuh */
 html[data-script="aksara"]{--font-isi:'Noto Sans Javanese',system-ui,sans-serif;--font-judul:'Noto Sans Javanese',serif}
-html[data-script="aksara"] body{line-height:1.75}
-.aksara{font-family:'Noto Sans Javanese',serif;line-height:1.6}
+/* Noto Sans Javanese needs room for the top marks AND the pasangan below.
+   Unitless leading follows text zoom. Keep natural shaping across the cluster. */
+html[data-script="aksara"] {--reading:2.25;--heading:2.18;--control:2.18}
+html[lang="ar"] {--reading:1.95;--heading:1.62;--control:1.8}
+html:is([lang="ja"],[lang="zh"]) {--reading:1.85;--heading:1.48;--control:1.55}
+html[lang="ko"] {--reading:1.8;--heading:1.45;--control:1.55}
+html:is([data-script="aksara"],[lang="ar"],[lang="ja"],[lang="zh"],[lang="ko"]) {
+  body, main, article, section {line-height:var(--reading)}
+  body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,td,th,label,small,summary,button,a,textarea,select,input,:where([contenteditable="true"])) {
+    letter-spacing:normal!important;
+    text-transform:none;
+    overflow-wrap:anywhere;
+    line-height:var(--reading)!important;
+  }
+  body :is(h1,h2,h3,h4,h5,h6){line-height:var(--heading)!important}
+  body :is(h1,h2,h3,h4,h5,h6) a{line-height:inherit!important}
+  body :is(button,select,input,a,summary){line-height:var(--control)!important}
+  body :is(p,li,td,blockquote) a{line-height:inherit!important}
+  body :is(h1,h2,h3,p,blockquote,button,a,label) span{letter-spacing:normal!important}
+}
+html:is([lang="ja"],[lang="zh"]) body {line-break:strict;word-break:normal}
+html[lang="ko"] body {word-break:keep-all;overflow-wrap:anywhere}
+html[lang="ar"] body :is(p,blockquote,textarea){text-align:start}
+html[lang="ar"] .aksara{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[lang="ar"] body :is(input,textarea){unicode-bidi:plaintext}
+html[data-script="aksara"] body :is(h1,h2,h3,h4,p,li,dt,dd,blockquote,figcaption,td,th,label,small,summary,button,a,textarea,select,input,[contenteditable="true"]) {
+  font-family:var(--font-isi)!important;
+  word-break:normal;
+  hyphens:none;
+}
+html[data-script="aksara"] body :is(h1,h2,h3,h4){font-weight:400}
+html[data-script="aksara"] body :is(small,button,a,span,label){letter-spacing:normal!important}
+html[data-script="aksara"] body :is(main,footer,dialog){line-height:var(--reading)}
+html[data-script="aksara"] body :is(input,textarea,select):not([type="checkbox"],[type="radio"],[type="range"],[type="file"]){min-height:3.25em}
+@media(max-width:1023px){
+  html:is([lang="ja"],[lang="zh"],[lang="ko"],[lang="ar"]){--dock-height:calc(max(84px,5.25rem) + env(safe-area-inset-bottom))}
+  html[data-script="aksara"]{--dock-height:calc(max(104px,6.5rem) + env(safe-area-inset-bottom))}
+}
+html:not([data-script]):is([lang="id"],[lang="jv"],[lang="en"],[lang="nl"],[lang="de"]) body :is(h1,h2,h3,p,li,blockquote,td,th,button,summary){
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+html:is([lang="nl"],[lang="de"]) body :is(h1,h2,h3,p,li,blockquote){hyphens:auto}
+html:not([data-script]):is([lang="id"],[lang="jv"],[lang="en"],[lang="nl"],[lang="de"]) body :is(p,blockquote,textarea,[contenteditable="true"]){line-height:1.65}
+html:not([data-script]):is([lang="id"],[lang="jv"],[lang="en"],[lang="nl"],[lang="de"]) body :is(h2,h3,h4){line-height:1.35}
+
+.aksara{font-family:'Noto Sans Javanese',serif;line-height:2.25!important;letter-spacing:normal!important}
 
 /* Dwi-aksara: judul Latin + aksara Jawa di bawahnya (lihat ui/DualScript.tsx) */
-html[data-dual] main :is(h1,h2)[data-aksara]::after{content:attr(data-aksara);content:attr(data-aksara) / "";display:block;font-family:'Noto Sans Javanese',serif;font-size:.42em;font-weight:400;letter-spacing:0;line-height:1.6;color:var(--muted);margin-top:.15em;text-transform:none}
+html[data-dual] main :is(h1,h2)[data-aksara]::after{content:attr(data-aksara);content:attr(data-aksara) / "";display:block;font-family:'Noto Sans Javanese',serif;font-size:max(1rem,.42em);font-weight:400;letter-spacing:normal;line-height:2.25;overflow-wrap:anywhere;color:var(--ink);margin-block:.45em .25em;text-transform:none}
 
 /* Ukuran teks (seluruh antarmuka ikut membesar) */
-html[data-size="0"] main>:not(header):not(nav):not(a){zoom:.9}
-html[data-size="2"] main>:not(header):not(nav):not(a){zoom:1.12}
-html[data-size="3"] main>:not(header):not(nav):not(a){zoom:1.25}
+html[data-size="0"] main>:not(header,nav,a,svg[aria-hidden="true"]){zoom:.9}
+html[data-size="2"] main>:not(header,nav,a,svg[aria-hidden="true"]){zoom:1.12}
+html[data-size="3"] main>:not(header,nav,a,svg[aria-hidden="true"]){zoom:1.25}
 
 /* Kontras tinggi */
 html[data-contrast="tinggi"]{--muted:var(--ink);--line:color-mix(in srgb,var(--ink) 55%,var(--bg))}
