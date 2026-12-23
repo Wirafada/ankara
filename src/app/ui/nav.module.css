@@ -62,3 +62,13 @@
 .back:hover{border-color:var(--ink)}
 .back:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
 :global([dir=rtl]) .back svg{transform:scaleX(-1)}
+
+/* Allow stacked marks without clipping labels or shrinking the tap target. */
+:global(html[data-script="aksara"]) .dock a{font-size:.8125rem}
+:global(html[data-script="aksara"]) .dock a>span:last-child{line-height:2.18}
+:global(html[data-script="aksara"]) .links a{font-size:1rem!important}
+@media(max-width:370px){
+  .bar.bar{gap:4px}
+  .brand.brand{gap:4px}
+  .word{font-size:.91rem;letter-spacing:.055em}
+}
