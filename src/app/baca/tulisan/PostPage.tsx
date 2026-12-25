@@ -29,7 +29,7 @@ export default function PostPage() {
   }, []);
   return <main className={page.page} data-mode={mode}><Menu/>
     <nav style={{ fontSize: 14, marginBottom: 12 }}><Link prefetch={false} href="/baca">← Ruang baca</Link></nav>
-    {res === undefined ? <p>Memuat tulisan…</p> : res === null ? <p>Tulisan tidak ditemukan atau belum terbit.</p> : <>
+    {res === undefined ? <h1 style={{ fontSize: "1.4rem" }}>Memuat tulisan…</h1> : res === null ? <><h1 style={{ fontSize: "1.6rem" }}>Tulisan tidak ditemukan</h1><p>Tulisan ini belum terbit, sudah ditarik, atau tautannya salah. <Link href="/baca">Kembali ke Ruang baca</Link></p></> : <>
       {res.post.status !== "published" && <p style={{ padding: 12, borderRadius: 12, background: "color-mix(in srgb,#D0812B 16%,transparent)" }}>Belum terbit (status: {res.post.status}). Hanya penulis dan moderator yang bisa melihat halaman ini.</p>}
       <PostReader id={id} author={res.author} post={{ title: res.post.title, synopsis: res.post.synopsis, cover: res.post.cover, coverAlt: res.post.cover_alt, coverCredit: res.post.cover_credit,
         content: res.post.content, font: res.post.font, adsMode: res.post.ads_mode, words: res.post.words, published: res.post.published_at }}/>

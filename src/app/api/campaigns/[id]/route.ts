@@ -51,6 +51,11 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
       }
     }
 
+    // Empat mata: kampanye tidak boleh diaktifkan oleh pembuatnya sendiri.
+    if (input.data.status === "active" && campaign.created_by === who.userId) {
+      return json({ error: "Kampanye harus diaktifkan oleh moderator lain" }, 403);
+    }
+
     const updates: Record<string, unknown> = { updated_at: new Date().toISOString() };
 
     if (input.data.current_amount !== undefined) {
@@ -80,9 +85,8 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
       actor_id: who.userId,
       actor_kind: "user",
       action: "campaign_updated",
-      target_table: "campaigns",
-      target_id: id,
-      changes: input.data,
+      target: "campaigns:" + id,
+      detail: input.data,
     });
 
     return json({ ok: true, campaign: data }, 200);

@@ -15,11 +15,11 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
   const params = querySchema.safeParse({
-    region: searchParams.get("region"),
-    aspect: searchParams.get("aspect"),
-    since: searchParams.get("since"),
-    until: searchParams.get("until"),
-    limit: searchParams.get("limit"),
+    region: searchParams.get("region") ?? undefined,
+    aspect: searchParams.get("aspect") ?? undefined,
+    since: searchParams.get("since") ?? undefined,
+    until: searchParams.get("until") ?? undefined,
+    limit: searchParams.get("limit") ?? undefined,
   });
 
   if (!params.success) {

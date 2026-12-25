@@ -27,3 +27,14 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+      - name: Uji database (PGlite)
+        run: npm run test:db
+
+      - name: Build
+        run: npm run build
+
+      - name: Uji kontrak API (tanpa database)
+        run: |
+          npx next start -p 3100 &
+          npx wait-on -t 60000 http://localhost:3100/api/health
+          NO_DB=1 BASE=http://localhost:3100 npm run test:api

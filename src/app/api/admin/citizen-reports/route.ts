@@ -62,20 +62,22 @@ export async function POST(req: Request) {
       return answer({ ok: false, error: "Four-eyes rule: creator cannot moderate own report" }, 403);
     }
 
-    const { error: updateError } = await user.db
+    const { data: updated, error: updateError } = await user.db
       .from("citizen_reports")
       .update({ status: decision })
-      .eq("id", report_id);
+      .eq("id", report_id)
+      .eq("status", "pending") // dua moderator bersamaan: hanya keputusan pertama yang berlaku
+      .select("id");
 
     if (updateError) return fail(503);
+    if (!updated?.length) return answer({ ok: false, error: "Sudah diputuskan moderator lain" }, 409);
 
     await user.db.from("audit_log").insert({
       actor_id: user.actor,
       actor_kind: "user",
       action: `citizen_report_${decision}`,
-      target_table: "citizen_reports",
-      target_id: report_id,
-      changes: { decision, reason },
+      target: "citizen_reports:" + report_id,
+      detail: { decision, reason },
     });
 
     return answer({ ok: true, status: decision });

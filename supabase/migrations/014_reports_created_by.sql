@@ -51,16 +51,16 @@ BEGIN
   IF p_decision = 'approve' THEN
     UPDATE reports SET status = 'approved' WHERE id = v_approval.target_id;
     
-    INSERT INTO audit_log (actor_id, actor_kind, action, target_table, target_id, changes)
-    VALUES (p_actor_id, 'user', 'report_approved', 'reports', v_approval.target_id, 
+    INSERT INTO audit_log (actor_id, actor_kind, action, target, detail)
+    VALUES (p_actor_id, 'user', 'report_approved', 'reports:' || v_approval.target_id::text,
             jsonb_build_object('decision', p_decision, 'reason', p_reason));
     
     v_result := jsonb_build_object('ok', true, 'status', 'approved', 'message', 'Report approved');
   ELSE
     UPDATE reports SET status = 'failed' WHERE id = v_approval.target_id;
     
-    INSERT INTO audit_log (actor_id, actor_kind, action, target_table, target_id, changes)
-    VALUES (p_actor_id, 'user', 'report_rejected', 'reports', v_approval.target_id,
+    INSERT INTO audit_log (actor_id, actor_kind, action, target, detail)
+    VALUES (p_actor_id, 'user', 'report_rejected', 'reports:' || v_approval.target_id::text,
             jsonb_build_object('decision', p_decision, 'reason', p_reason));
     
     v_result := jsonb_build_object('ok', true, 'status', 'rejected', 'message', 'Report rejected');
@@ -70,4 +70,6 @@ BEGIN
 END;
 $$;
 
+-- SECURITY DEFINER dengan p_actor_id dari pemanggil: hanya server (service_role) yang boleh memanggil.
+REVOKE ALL ON FUNCTION ankara_approve_report(UUID, UUID, TEXT, TEXT) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION ankara_approve_report(UUID, UUID, TEXT, TEXT) TO service_role;

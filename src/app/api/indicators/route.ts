@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   
   const { searchParams } = new URL(req.url);
   const params = querySchema.safeParse({
-    aspect: searchParams.get("aspect"),
+    aspect: searchParams.get("aspect") ?? undefined,
   });
   
   if (!params.success) {

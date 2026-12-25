@@ -1,5 +1,6 @@
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
-export default function PendingPage() {
-  notFound();
+/** Laporan warga anonim ada di halaman Di sekitarmu. Tautan lama /laporan diarahkan ke sana. */
+export default function LaporanPage() {
+  redirect("/sekitar#lapor");
 }

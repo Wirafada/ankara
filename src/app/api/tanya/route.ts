@@ -2,7 +2,7 @@ import { z } from "zod";
 import { fromSupabase, gemini, CRITERIA } from "@/lib/server/bacaan";
 import { ARTICLES } from "@/app/baca/articles";
 import { research, supported } from "@/app/chat/research";
-import { checkRateLimit, getClientIdentifier } from "@/lib/server/rate-limit";
+import { checkRateLimit, getClientIdentifier, tooMany } from "@/lib/server/rate-limit";
 
 const input = z.object({ q: z.string().trim().min(2).max(300), deep: z.boolean().default(false) });
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
@@ -11,9 +11,7 @@ export async function POST(req: Request) {
   const identifier = getClientIdentifier(req);
   const limit = await checkRateLimit(identifier, "guest");
 
-  if (!limit.allowed) {
-    return json({ error: "Rate limit exceeded", resetAt: limit.resetAt }, 429);
-  }
+  if (!limit.allowed) return tooMany(limit);
 
   const p = input.safeParse(await req.json().catch(() => null));
   if (!p.success) return json({ ok: false }, 400);

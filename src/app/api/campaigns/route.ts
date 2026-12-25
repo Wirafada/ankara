@@ -17,8 +17,10 @@ export async function GET(req: Request) {
   await connection();
 
   const { searchParams } = new URL(req.url);
-  const region = searchParams.get("region");
-  const status = searchParams.get("status") || "active";
+  const q = z.object({ region: z.string().max(40).optional(), status: z.enum(["active", "completed"]).default("active") })
+    .safeParse({ region: searchParams.get("region") ?? undefined, status: searchParams.get("status") ?? undefined });
+  if (!q.success) return json({ error: "Invalid params" }, 400);
+  const { region, status } = q.data;
 
   try {
     const db = getServerSupabaseClient();
@@ -42,7 +44,7 @@ export async function GET(req: Request) {
       return json({ error: "Database error" }, 503);
     }
 
-    return json({ campaigns: data || [] }, 200);
+    return Response.json({ campaigns: data || [] }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
   } catch {
     return json({ error: "Internal error" }, 500);
   }

@@ -3,8 +3,8 @@
 .anchor{display:block;height:0}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.bar.bar{position:sticky;top:0;z-index:40;margin:-22px calc(-1 * max(4vw,(100vw - 1140px)/2)) 32px;
-  padding:12px max(4vw,(100vw - 1140px)/2);display:flex;flex-wrap:nowrap;gap:14px;align-items:center;justify-content:space-between;
+.bar.bar{position:sticky;top:0;z-index:40;margin:-22px calc(-1 * var(--page-pad,max(4vw,(100vw - 1140px)/2))) 32px;
+  padding:12px var(--page-pad,max(4vw,(100vw - 1140px)/2));display:flex;flex-wrap:nowrap;gap:14px;align-items:center;justify-content:space-between;
   background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line)}
 .brand.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
@@ -30,7 +30,7 @@
 .who{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
-.bar.bar{padding:calc(6px + env(safe-area-inset-top)) max(4vw,(100vw - 1140px)/2) 6px;gap:8px;margin-bottom:18px;background:var(--bg)}
+.bar.bar{padding:calc(6px + env(safe-area-inset-top)) var(--page-pad,max(4vw,(100vw - 1140px)/2)) 6px;gap:8px;margin-bottom:18px;background:var(--bg)}
 .brand.brand,.account.account,.gear.gear,.links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--ink)}
 .account.account{padding:0 10px}
 .word{font-size:clamp(1rem,4vw,1.25rem)}
