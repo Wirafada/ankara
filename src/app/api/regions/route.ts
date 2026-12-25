@@ -13,9 +13,9 @@ export async function GET(req: Request) {
   
   const { searchParams } = new URL(req.url);
   const params = querySchema.safeParse({
-    level: searchParams.get("level"),
-    mvp: searchParams.get("mvp"),
-    parent: searchParams.get("parent"),
+    level: searchParams.get("level") ?? undefined,
+    mvp: searchParams.get("mvp") ?? undefined,
+    parent: searchParams.get("parent") ?? undefined,
   });
   
   if (!params.success) {

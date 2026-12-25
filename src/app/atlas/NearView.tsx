@@ -78,15 +78,29 @@ export default function NearView() {
   const [msg, setMsg] = useState(""); const [asp, setAsp] = useState("hutan"); const [anon, setAnon] = useState<boolean | null>(null);
   const isAnon = anon ?? prefs.anon;
   const [rProv, setRProv] = useState<string>("");
-  const [sent, setSent] = useState(false);
-  const submit = (e: React.FormEvent) => {
+  const [sent, setSent] = useState<"" | "server" | "local" | "short">("");
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const where = rProv || slug || "";
-    if (!msg.trim() || !where) return;
+    if (!msg.trim() || !where || busy) return;
+    if (msg.trim().length < 10) { setSent("short"); return; }
+    // Akun masuk: laporan dikirim ke antrean moderator (/api/citizen-reports). Tamu: hanya tersimpan di perangkat.
+    let server = false;
+    setBusy(true);
+    try {
+      const { createClient } = await import("@/lib/supabase");
+      const token = (await createClient().auth.getSession()).data.session?.access_token;
+      if (token) {
+        const f = new FormData(); f.set("region_id", where); f.set("text", `[${asp}] ${msg.trim().slice(0, 1990)}`);
+        server = (await fetch("/api/citizen-reports", { method: "POST", headers: { Authorization: "Bearer " + token }, body: f })).ok;
+      }
+    } catch { /* tetap simpan lokal */ }
+    setBusy(false);
     const r: Report = { id: crypto.randomUUID(), at: Date.now(), province: where, aspect: asp, msg: msg.trim().slice(0, 500), anon: isAnon, name: isAnon ? "" : "" };
     addReport(r);
     void track("contribution", { ref: "report:" + r.id, title: r.msg.slice(0, 80), url: "/sekitar#lapor", meta: { type: "report", province: where, aspect: asp, anon: isAnon } });
-    setMsg(""); setSent(true);
+    setMsg(""); setSent(server ? "server" : "local");
   };
   const feed = [
     ...mine.map(r => ({ key: r.id, who: r.anon ? t("near.anon") : t("near.you"), anon: r.anon, when: t("near.pending"), msg: r.msg, grade: "C" as const, province: r.province, own: true })),
@@ -154,7 +168,7 @@ export default function NearView() {
         <span className={css.tag}>{t("near.reportTag")}</span><h2 id="lapor-judul" style={{ margin: "4px 0 10px" }}>{t("near.reportTitle")}</h2>
         <form onSubmit={submit} style={{ display: "grid", gap: 10 }}>
           <label style={{ display: "grid", gap: 4 }}><small className={css.muted}>{t("near.reportWhat")}</small>
-            <textarea value={msg} onChange={e => { setMsg(e.target.value); setSent(false); }} rows={3} maxLength={500} required
+            <textarea value={msg} onChange={e => { setMsg(e.target.value); setSent(""); }} rows={3} maxLength={500} required
               style={{ font: "inherit", borderRadius: 14, border: "1px solid var(--line)", background: "var(--bg)", color: "var(--ink)", padding: 12 }}/></label>
           <div className={css.two}>
             <label style={{ display: "grid", gap: 4 }}><small className={css.muted}>{t("aspect")}</small>
@@ -167,8 +181,8 @@ export default function NearView() {
             <input type="checkbox" checked={isAnon} onChange={e => setAnon(e.target.checked)} style={{ width: 22, height: 22 }}/>
             <EyeOff size={18} aria-hidden="true"/>{t("near.anonLabel")}</label>
           <small className={css.muted}>{t("near.anonNote")}</small>
-          <button type="submit" className={css.pill} style={{ justifySelf: "start", background: "var(--ink)", color: "var(--bg)" }}><Send size={16} aria-hidden="true"/>{t("near.send")}</button>
-          {sent && <p role="status" className={css.badge} style={{ background: STATUS_COLOR[1] }}>{t("near.sent")}</p>}
+          <button type="submit" disabled={busy} aria-busy={busy} className={css.pill} style={{ justifySelf: "start", background: "var(--ink)", color: "var(--bg)" }}><Send size={16} aria-hidden="true"/>{t("near.send")}</button>
+          {sent && <p role="status" className={css.badge} style={{ background: sent === "short" ? STATUS_COLOR[3] : STATUS_COLOR[1] }}>{sent === "short" ? t("near.tooShort") : sent === "server" ? t("near.sentServer") : t("near.sentLocal")}</p>}
         </form>
       </section>
     </div>

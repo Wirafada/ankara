@@ -1,6 +1,14 @@
 import { connection } from "next/server";
 import { requireRole } from "@/lib/server/roles";
 import { z } from "zod";
+import { allowedImage, checkDoc } from "@/lib/tulisan/schema";
+
+/** Isi draf diperiksa dengan aturan yang sama seperti tulisan terbit (skema, tautan, gambar), supaya draf tidak bisa menyimpan HTML/URL berbahaya. */
+function invalid(d: { content?: Record<string, unknown>; cover?: string }): string | null {
+  if (d.content) { try { checkDoc(d.content); } catch (e) { return (e as Error).message; } }
+  if (d.cover && !allowedImage(d.cover)) return "sampul tidak diizinkan";
+  return null;
+}
 
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
 
@@ -49,6 +57,8 @@ export async function POST(req: Request) {
     if (!input.success) {
       return json({ error: "Invalid input", details: input.error.flatten() }, 400);
     }
+    const why = invalid(input.data);
+    if (why) return json({ error: why }, 400);
 
     const { data, error } = await who.db
       .from("posts")
@@ -83,7 +93,7 @@ export async function PATCH(req: Request) {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
 
-    if (!id) {
+    if (!id || !z.string().uuid().safeParse(id).success) {
       return json({ error: "id required" }, 400);
     }
 
@@ -93,6 +103,8 @@ export async function PATCH(req: Request) {
     if (!input.success) {
       return json({ error: "Invalid input" }, 400);
     }
+    const why = invalid(input.data);
+    if (why) return json({ error: why }, 400);
 
     const { data, error } = await who.db
       .from("posts")

@@ -1,50 +1,49 @@
+import { createHash } from "node:crypto";
 import { getServiceRoleSupabaseClient } from "./supabase";
 
+/** Batas laju per jam. `ai` untuk endpoint yang memanggil Gemini (berbiaya), `write` untuk kiriman publik. */
 const LIMITS = {
-  guest: { max: 10, window: 3600000 },
-  reader: { max: 30, window: 3600000 },
-};
+  guest: { max: 10, window: 3600 },
+  reader: { max: 30, window: 3600 },
+  ai: { max: 20, window: 3600 },
+  write: { max: 8, window: 3600 },
+  once: { max: 1, window: 86400 },
+} as const;
+export type LimitKind = keyof typeof LIMITS;
+export type RateResult = { allowed: boolean; remaining: number; resetAt: number };
 
-export async function checkRateLimit(identifier: string, role: "guest" | "reader" = "guest"): Promise<{ allowed: boolean; remaining: number; resetAt: number }> {
-  const db = getServiceRoleSupabaseClient();
+// Cadangan per instance bila database tidak terjangkau: tetap membatasi, hanya tidak dibagi antar instance.
+const local = new Map<string, { count: number; reset: number }>();
+function localHit(key: string, max: number, windowS: number): RateResult {
   const now = Date.now();
-  const limit = LIMITS[role];
+  if (local.size > 5000) for (const [k, v] of local) if (v.reset < now) local.delete(k);
+  const cur = local.get(key);
+  const e = !cur || cur.reset < now ? { count: 1, reset: now + windowS * 1000 } : { count: cur.count + 1, reset: cur.reset };
+  local.set(key, e);
+  return { allowed: e.count <= max, remaining: Math.max(max - e.count, 0), resetAt: e.reset };
+}
 
+/**
+ * Satu panggilan atomik ke fungsi `ankara_hit` (migrasi 015): aman dari balapan antar instance serverless.
+ * Kunci disimpan sebagai hash, jadi alamat IP tidak tersimpan di database.
+ */
+export async function checkRateLimit(identifier: string, kind: LimitKind = "guest", scope = ""): Promise<RateResult> {
+  const { max, window } = LIMITS[kind];
+  const key = `${kind}:${scope}:` + createHash("sha256").update(identifier).digest("hex").slice(0, 32);
   try {
-    await db.from("rate_limits").delete().lt("reset_at", new Date(now).toISOString());
-
-    const { data: existing } = await db
-      .from("rate_limits")
-      .select("count, reset_at")
-      .eq("id", `${role}:${identifier}`)
-      .single();
-
-    if (!existing || new Date(existing.reset_at).getTime() < now) {
-      const resetAt = now + limit.window;
-      await db.from("rate_limits").upsert({
-        id: `${role}:${identifier}`,
-        count: 1,
-        reset_at: new Date(resetAt).toISOString(),
-        updated_at: new Date(now).toISOString(),
-      });
-      return { allowed: true, remaining: limit.max - 1, resetAt };
-    }
-
-    const resetAt = new Date(existing.reset_at).getTime();
-
-    if (existing.count >= limit.max) {
-      return { allowed: false, remaining: 0, resetAt };
-    }
-
-    await db.from("rate_limits").update({
-      count: existing.count + 1,
-      updated_at: new Date(now).toISOString(),
-    }).eq("id", `${role}:${identifier}`);
-
-    return { allowed: true, remaining: limit.max - existing.count - 1, resetAt };
+    const { data, error } = await getServiceRoleSupabaseClient().rpc("ankara_hit" as never, { k: key, max_hits: max, window_s: window } as never);
+    const row = (data as unknown as { allowed: boolean; remaining: number; reset_at: string }[] | null)?.[0];
+    if (error || !row) return localHit(key, max, window);
+    return { allowed: row.allowed, remaining: row.remaining, resetAt: new Date(row.reset_at).getTime() };
   } catch {
-    return { allowed: true, remaining: limit.max - 1, resetAt: now + limit.window };
+    return localHit(key, max, window);
   }
+}
+
+/** Jawaban 429 standar dengan Retry-After. */
+export function tooMany(r: RateResult, message = "Terlalu banyak permintaan. Coba lagi nanti.") {
+  const retry = Math.max(1, Math.ceil((r.resetAt - Date.now()) / 1000));
+  return Response.json({ error: { code: "RATE_LIMITED", message } }, { status: 429, headers: { "Retry-After": String(retry), "Cache-Control": "no-store" } });
 }
 
 export function getClientIdentifier(req: Request): string {

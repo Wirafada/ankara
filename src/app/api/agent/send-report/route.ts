@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createReportDraft } from "@/lib/server/report";
-import { checkRateLimit, getClientIdentifier } from "@/lib/server/rate-limit";
+import { checkRateLimit, getClientIdentifier, tooMany } from "@/lib/server/rate-limit";
 import { getServerSupabaseClient } from "@/lib/server/supabase";
 
 const schema = z.object({
@@ -16,9 +16,7 @@ export async function POST(req: Request) {
   const identifier = getClientIdentifier(req);
   const limit = await checkRateLimit(identifier, "reader");
 
-  if (!limit.allowed) {
-    return json({ error: "Rate limit exceeded", resetAt: limit.resetAt }, 429);
-  }
+  if (!limit.allowed) return tooMany(limit);
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: "Invalid input" }, 400);
