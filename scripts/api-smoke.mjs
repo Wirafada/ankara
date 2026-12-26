@@ -24,7 +24,7 @@ const cases = [
     .map(([m, p]) => [m, p, m === "GET" ? null : "{}", [401], "tanpa login ditolak"]),
   ["POST", "/api/donasi/kelola", "{}", process.env.NO_DB ? [401, 500] : [401], "token palsu ditolak", { Authorization: "Bearer palsu" }],
   // cron hanya dengan rahasia
-  ...["compute-index", "ingest-firms", "ingest-ispu", "ingest-rss"].map(c => ["POST", "/api/cron/" + c, null, [401, 403], "cron tanpa rahasia ditolak"]),
+  ...["compute-index", "ingest-firms", "ingest-ispu", "ingest-rss"].flatMap(c => ["POST", "GET"].map(m => [m, "/api/cron/" + c, null, [401, 403], `cron ${m} tanpa rahasia ditolak`])),
   ["DELETE", "/api/donasi", null, [405], "metode lain ditolak"],
 ];
 let bad = 0;
