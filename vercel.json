@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/cron/ingest-firms", "schedule": "0 22 * * *" },
+    { "path": "/api/cron/ingest-ispu", "schedule": "15 22 * * *" },
+    { "path": "/api/cron/ingest-rss", "schedule": "30 22 * * *" },
+    { "path": "/api/cron/compute-index", "schedule": "0 23 * * *" }
+  ]
+}

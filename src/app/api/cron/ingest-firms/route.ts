@@ -83,3 +83,5 @@ export async function POST(req: Request) {
     return json({ error: "Internal error" }, 500);
   }
 }
+// Vercel Cron memanggil dengan GET (header Authorization: Bearer CRON_SECRET).
+export const GET = POST;
