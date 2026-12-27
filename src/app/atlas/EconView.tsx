@@ -9,6 +9,7 @@ import { useState } from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import { useLive } from "./live";
 import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { ASPECTS, GRADE_COLOR, STATUS_COLOR, health, provinces } from "./data";
@@ -80,6 +81,7 @@ function Apbd({ slug }: { slug: string }) {
 }
 
 export default function EconView() {
+  useLive();
   const t = useT("atlas");
   const { mode } = usePrefs();
   const [open, setOpen] = useState(0);

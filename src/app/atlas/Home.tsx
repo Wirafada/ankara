@@ -7,7 +7,8 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "../ui/locale";
 import LabelWhy, { basisOf } from "./LabelWhy";
 import { ASPECTS, GRADE_COLOR, HIGHLIGHTS, ICON, STATUS_COLOR, TICKER, health, level, overall, provinces, statusOf, type Aspect } from "./data";
-import { AspectIcon, Sample, Status } from "./ui";
+import { AspectIcon, Live, Sample, Status } from "./ui";
+import { liveAspect, liveCount, useLive } from "./live";
 import css from "./atlas.module.css";
 
 function Ring({ value }: { value: number }) {
@@ -61,6 +62,8 @@ function Highlights() {
 function MiniAtlas() {
   const t = useT("atlas");
   const [k, set] = useState<Aspect>("hutan");
+  useLive();
+  const nLive = liveCount(k), la = liveAspect(k, 1);
   const ranked = [...provinces].sort((a, b) => health(a.slug, k) - health(b.slug, k)).slice(0, 5);
   return <div className={css.atlas}>
     <div className={css.panel} style={{ padding: 12 }}>
@@ -74,8 +77,10 @@ function MiniAtlas() {
         </svg>
       </Link>
       <div className={css.legend} style={{ marginTop: 10 }}>
-        {STATUS_COLOR.map((c, i) => <span key={c}><i style={{ background: c }}/>{t(`status.${i}`)}</span>)}<Sample/>
+        {STATUS_COLOR.map((c, i) => <span key={c}><i style={{ background: c }}/>{t(`status.${i}`)}</span>)}
+        {nLive >= provinces.length ? <Live sources={la.src} cov={la.cov}/> : <Sample/>}
       </div>
+      {nLive > 0 && nLive < provinces.length && <p className={css.muted} style={{ margin: "6px 0 0", fontSize: 13 }}>{t("liveSome", { n: nLive, sources: la.src.join(", ") })}</p>}
     </div>
     <div className={css.panel}>
       <span className={css.tag}>{t("rankTitle")}</span>
@@ -92,6 +97,7 @@ export default function Home() {
   const t = useT("atlas");
   const router = useRouter();
   const [q, setQ] = useState("");
+  useLive();
   const latest = ASPECTS.flatMap(a => a.news.slice(0, 1).map(n => ({ ...n, aspect: a.key, label: a.label })));
   return <div className={css.home}>
     <section className={`${css.section} ${css.panel} ${css.hello}`} aria-labelledby="indeks">
@@ -119,16 +125,19 @@ export default function Home() {
       </div>
       <div className={css.cards}>
         {ASPECTS.map(a => {
-          const lv = statusOf(a.score);
+          const la = liveAspect(a.key), score = la.avg ?? a.score;
+          const lv = statusOf(score);
           return <Link prefetch={false} key={a.key} href={"/bidang/" + a.key} className={css.card}>
             <div className={css.cardTop}>
               <span className={css.icon} style={{ background: `linear-gradient(150deg,${a.scene[0]},${a.scene[1]})` }}><AspectIcon k={a.key} color="#fff"/></span>
               <Status level={lv}/>
             </div>
             <h3>{a.label}</h3>
-            <div className={css.score}><b>{a.score}</b><span className={css.muted}>{a.trend > 0 ? "▲ " + a.trend : a.trend < 0 ? "▼ " + -a.trend : "■ 0"}</span><Sample/></div>
-            <div className={css.bar}><i style={{ width: a.score + "%", background: STATUS_COLOR[lv] }}/></div>
-            <p className={css.muted}>{a.note}</p>
+            <div className={css.score}><b>{score}</b>{la.avg === null
+              ? <><span className={css.muted}>{a.trend > 0 ? "▲ " + a.trend : a.trend < 0 ? "▼ " + -a.trend : "■ 0"}</span><Sample/></>
+              : <Live sources={la.src} cov={la.cov}/>}</div>
+            <div className={css.bar}><i style={{ width: score + "%", background: STATUS_COLOR[lv] }}/></div>
+            <p className={css.muted}>{la.avg === null ? a.note : t("liveNote", { n: la.n, sources: la.src.join(", ") })}</p>
           </Link>;
         })}
       </div>

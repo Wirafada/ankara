@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import { useLive } from "./live";
 import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { ASPECTS, STATUS_COLOR, bySlug, health, level, overall, provinces } from "./data";
@@ -23,6 +24,7 @@ function Mini({ vals, color }: { vals: number[]; color: string }) {
 }
 
 export default function DataView() {
+  useLive();
   const t = useT("atlas");
   const { mode } = usePrefs();
   const [scope, setScope] = useState("nasional");

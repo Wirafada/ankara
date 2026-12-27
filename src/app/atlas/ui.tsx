@@ -16,6 +16,12 @@ export function Sample() {
   return <span className={css.sample} title={t("sampleHint")}>{t("sample")}</span>;
 }
 
+/** Penanda data sungguhan (dari cron ingest + compute-index), dengan sumber dan cakupan di tooltip. */
+export function Live({ sources, cov }: { sources: string[]; cov: number }) {
+  const t = useT("atlas");
+  return <span className={`${css.sample} ${css.live}`} title={t("liveHint", { sources: sources.join(", ") || "-", cov: Math.round(cov * 100) })}>{t("live")} · {Math.round(cov * 100)}%</span>;
+}
+
 export function Status({ level }: { level: number }) {
   const t = useT("atlas");
   return <span className={css.badge} style={{ background: STATUS_COLOR[level] }}>{t(`status.${level}`)}</span>;

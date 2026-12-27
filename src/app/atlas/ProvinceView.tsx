@@ -11,7 +11,8 @@ import { track } from "../ui/history";
 import LikeButton from "../ui/LikeButton";
 import "../../../public/aset/tema/theme.css";
 import { ASPECTS, GRADE_COLOR, IUCN, STATUS_COLOR, animalOf, bySlug, health, level, provinces } from "./data";
-import { AnimalArt, AspectIcon, Sample, Status } from "./ui";
+import { AnimalArt, AspectIcon, Live, Sample, Status } from "./ui";
+import { liveOf, useLive } from "./live";
 import { KABKOTA, kabSlug, officialsOf } from "./gov";
 import { OrgTree, RelatedNews } from "./gov-ui";
 import r from "./read.module.css";
@@ -24,6 +25,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
   const animal = animalOf(slug);
   const entry = { ref: "region:" + slug, title: p.name, url: "/daerah/" + slug, meta: { type: "region" } };
   useEffect(() => { void track("view", entry); }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLive();
   const avg = Math.round(ASPECTS.reduce((s, a) => s + health(slug, a.key), 0) / ASPECTS.length);
   const events = ASPECTS.flatMap(a => a.events.filter(([s]) => s === slug).map(([, text]) => ({ a, text })));
   const news = ASPECTS.flatMap(a => a.news.filter(n => n.place === p.name).map(n => ({ ...n, a })));
@@ -66,7 +68,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
               <Status level={lv}/>
             </div>
             <h3>{a.label}</h3>
-            <div className={css.score}><b>{v}</b><span className={css.muted}>/ 100</span></div>
+            <div className={css.score}><b>{v}</b><span className={css.muted}>/ 100</span>{(() => { const c = liveOf(slug, a.key); return c ? <Live sources={c.src} cov={c.cov}/> : null; })()}</div>
             <div className={css.bar}><i style={{ width: v + "%", background: STATUS_COLOR[lv] }}/></div>
             <dl className={css.rows}>{a.rows(100 - v).map(([l, val]) => <div key={l}><dt>{l}</dt><dd>{val}</dd></div>)}</dl>
             <Link prefetch={false} className={css.link} href={"/bidang/" + a.key}>{t("openField", { aspect: a.short })} <ArrowRight size={15} aria-hidden="true"/></Link>
