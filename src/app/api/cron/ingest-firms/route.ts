@@ -32,10 +32,12 @@ export async function POST(req: Request) {
   const firmsKey = process.env.NASA_FIRMS_KEY;
 
   if (!secret || auth !== `Bearer ${secret}`) {
+    console.warn("ingest-firms", JSON.stringify({ ok: false, status: 401, secretSet: Boolean(secret) }));
     return json({ error: "Unauthorized" }, 401);
   }
 
   if (!firmsKey) {
+    console.warn("ingest-firms", JSON.stringify({ ok: false, status: 503, reason: "NASA_FIRMS_KEY not configured" }));
     return json({ error: "NASA_FIRMS_KEY not configured" }, 503);
   }
 
@@ -46,8 +48,18 @@ export async function POST(req: Request) {
 
     const url = `https://firms.modaps.eosdis.nasa.gov/api/country/csv/${firmsKey}/${SOURCE}/${COUNTRY}/1`;
     const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-    if (!res.ok) return json({ error: `FIRMS HTTP ${res.status}` }, 502);
-    const rows = parseCsv(await res.text());
+    const body = await res.text();
+    // Jawaban FIRMS untuk galat berupa teks pendek; kunci disamarkan sebelum dicatat.
+    const peek = body.slice(0, 200).split(firmsKey).join("***").replace(/\s+/g, " ");
+    if (!res.ok) {
+      console.error("ingest-firms", JSON.stringify({ ok: false, status: res.status, body: peek }));
+      return json({ error: `FIRMS HTTP ${res.status}`, body: peek }, 502);
+    }
+    const rows = parseCsv(body);
+    if (!rows.length && !/^latitude,|,latitude,/.test(body.slice(0, 300))) {
+      console.error("ingest-firms", JSON.stringify({ ok: false, status: res.status, unexpected: peek }));
+      return json({ error: "FIRMS response not CSV", body: peek }, 502);
+    }
 
     const perRegion: Record<string, number> = {};
     const inserts = rows.flatMap(r => {
