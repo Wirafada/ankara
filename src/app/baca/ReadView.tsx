@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Bookmark, EyeOff, ArrowUpRight, MessagesSquare, PenLine } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import LabelWhy from "../atlas/LabelWhy";
 import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { ASPECTS, GRADE_COLOR, GRADE_LABEL, bySlug, provinces } from "../atlas/data";
@@ -98,6 +99,7 @@ function Story({ a, saved, onSave, onHide }: { a: Article; saved: boolean; onSav
       <div className={r.byline}><Avatar name={a.source}/><span>{t("read.in")} <b>{a.source}</b>{a.author ? <> · {t("read.by")} <b>{a.author}</b></> : <> · {t("read.curated")}</>}</span></div>
       <Link prefetch={false} href={a.kind === "penulis" ? a.url : "/baca/" + a.id} className={r.storyTitle}>{a.title}</Link>
       <p className={r.excerpt}>{a.reason}</p>
+      <LabelWhy grade={a.label} basis={a.source} flush/>
       <div className={r.meta}>
         <span className={r.grade} style={{ background: GRADE_COLOR[a.label], width: 24, height: 24, fontSize: 12 }} title={GRADE_LABEL[a.label]}>{a.label}</span>
         {place && <Link prefetch={false} href={"/daerah/" + (a.region === "indonesia" ? "" : a.region)}>{place}</Link>}

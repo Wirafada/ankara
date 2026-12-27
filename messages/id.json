@@ -1402,6 +1402,23 @@
       "apply": "Terapkan ke tulisan",
       "useFirst": "Pakai judul pertama",
       "reviewNote": "Tulisan yang dikirim tetap diperiksa moderator sebelum tampil di Ruang baca."
+    },
+    "why": {
+      "ask": "Kenapa label {grade}?",
+      "basis": "Dasar penilaian",
+      "how": "Cara ANKARA menilai dan menghitung",
+      "rule": {
+        "A": "Ada data resmi atau pengukuran yang bisa dicek ulang.",
+        "B": "Sumbernya jelas dan konsisten, tetapi belum dicocokkan dengan data primer.",
+        "C": "Klaimnya belum bisa dicocokkan dengan sumber lain.",
+        "D": "Bertentangan dengan data atau sudah dibantah cek fakta."
+      },
+      "effect": {
+        "A": "Masuk indeks dengan bobot penuh (1,0).",
+        "B": "Masuk indeks dengan bobot 0,7.",
+        "C": "Tetap tampil sebagai kabar, tetapi tidak dihitung di indeks sampai terverifikasi.",
+        "D": "Tampil sebagai peringatan, tidak dihitung di indeks."
+      }
     }
   }
 }

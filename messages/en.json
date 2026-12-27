@@ -1378,6 +1378,23 @@
       "apply": "Apply to text",
       "useFirst": "Use first title",
       "reviewNote": "Submitted writing is still reviewed by a moderator before it appears in the reading room."
+    },
+    "why": {
+      "ask": "Why label {grade}?",
+      "basis": "Basis of the rating",
+      "how": "How ANKARA rates and calculates",
+      "rule": {
+        "A": "Backed by official data or measurements that can be checked again.",
+        "B": "The source is clear and consistent, but not yet matched against primary data.",
+        "C": "The claim cannot yet be matched with another source.",
+        "D": "Contradicts the data or has been debunked by fact-checkers."
+      },
+      "effect": {
+        "A": "Counts in the index at full weight (1.0).",
+        "B": "Counts in the index at weight 0.7.",
+        "C": "Still shown as news, but not counted in the index until verified.",
+        "D": "Shown as a warning, not counted in the index."
+      }
     }
   }
 }

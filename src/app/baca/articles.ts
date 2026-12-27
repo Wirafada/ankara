@@ -20,8 +20,14 @@ export const sourceOf = (host: string) => {
   return key ? SOURCE[key] + (host.split(".").length > 2 && !host.startsWith("www") ? " " + host.split(".")[0].replace(/^\w/, c => c.toUpperCase()) : "") : host;
 };
 
+/** Data kurasi lama memakai catatan internal ("Periksa sumber primer… sebelum publikasi").
+ *  Untuk pengunjung, ganti dengan alasan yang menjelaskan kenapa labelnya B. */
+const INTERNAL = /^Satu laporan (.+?) tentang (.+?)\. Periksa sumber primer dan bantahan sebelum publikasi\.$/;
+export const publicReason = (reason: string) => reason.replace(INTERNAL, (_, src: string, topic: string) =>
+  `Satu laporan ${src} tentang ${topic}. Media berita dengan redaksi dan narasumber yang jelas, tetapi belum dicocokkan dengan data primer seperti data lembaga atau pengukuran, jadi labelnya belum A.`);
+
 export const ARTICLES: Article[] = (raw as { id: string; url: string; title: string; region: string; aspect: string; label: string; reason: string; host: string }[])
-  .map(r => ({ ...r, kind: "luar", source: sourceOf(r.host), aspect: r.aspect as Aspect, label: r.label as Grade }));
+  .map(r => ({ ...r, reason: publicReason(r.reason), kind: "luar", source: sourceOf(r.host), aspect: r.aspect as Aspect, label: r.label as Grade }));
 export const articleById = (id: string) => ARTICLES.find(a => a.id === id);
 
 /** Skor relevansi sederhana: kata kunci di judul (bobot 3), wilayah sama (2), alasan (1). */

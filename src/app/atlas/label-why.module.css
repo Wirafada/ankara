@@ -1,0 +1,10 @@
+.why{margin:6px 0 0 14px;font-size:13px;color:var(--muted)}
+.why[data-flush]{margin-left:0}
+.why summary{cursor:pointer;display:inline-flex;align-items:center;min-height:32px;padding:0 4px;border-radius:8px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;list-style-position:inside}
+.why summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.body{display:grid;gap:6px;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);line-height:1.45}
+.body p{margin:0}
+.body a{color:var(--ink);font-weight:600}
+.chip{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-weight:800;font-size:11px;color:#1b1e24;vertical-align:-4px}
+.effect{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.body{animation:in .15s ease-out}@keyframes in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}}
