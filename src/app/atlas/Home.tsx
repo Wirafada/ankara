@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "../ui/locale";
+import LabelWhy, { basisOf } from "./LabelWhy";
 import { ASPECTS, GRADE_COLOR, HIGHLIGHTS, ICON, STATUS_COLOR, TICKER, health, level, overall, provinces, statusOf, type Aspect } from "./data";
 import { AspectIcon, Sample, Status } from "./ui";
 import css from "./atlas.module.css";
@@ -149,7 +150,7 @@ export default function Home() {
         {latest.map((n, i) => <li key={i}><Link prefetch={false} href={"/bidang/" + n.aspect}>
           <span className={css.grade} style={{ background: GRADE_COLOR[n.grade] }}>{n.grade}</span>
           <span><h3>{n.title}</h3><small>{n.label}{n.place ? " · " + n.place : ""} · {n.meta} · {t("sample")}</small></span>
-        </Link></li>)}
+        </Link><LabelWhy grade={n.grade} basis={basisOf(n.meta)}/></li>)}
       </ul>
     </section>
   </div>;

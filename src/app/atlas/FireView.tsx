@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import LabelWhy, { basisOf } from "./LabelWhy";
 import { useT } from "../ui/locale";
 import "../../../public/aset/tema/theme.css";
 import { GRADE_COLOR, IUCN, IUCN_LEVEL, STATUS_COLOR, animalById, provinces } from "./data";
@@ -168,7 +169,7 @@ export default function FireView() {
       <div className={css.head}><div><span className={css.tag}>{t("newsTag")}</span><h2 id="berita-api">{t("relatedNews")}</h2></div></div>
       <ul className={css.news}>{FIRE.news.map(([g, title, meta, body]) => <li key={title}><Link prefetch={false} href={"/chat?q=" + encodeURIComponent(t("askAbout", { title }))}>
         <span className={css.grade} style={{ background: GRADE_COLOR[g] }}>{g}</span>
-        <span><h3>{title}</h3><p className={css.muted} style={{ margin: "4px 0" }}>{body}</p><small>{meta} · {t("sample")}</small></span></Link></li>)}</ul>
+        <span><h3>{title}</h3><p className={css.muted} style={{ margin: "4px 0" }}>{body}</p><small>{meta} · {t("sample")}</small></span></Link><LabelWhy grade={g} basis={basisOf(meta)}/></li>)}</ul>
     </section>
 
     <section className={css.section} aria-labelledby="solusi-api">

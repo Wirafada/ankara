@@ -6,6 +6,7 @@ import { ArrowRight, CircleCheck, Lightbulb, TriangleAlert } from "lucide-react"
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
 import { useT } from "../ui/locale";
+import LabelWhy, { basisOf } from "./LabelWhy";
 import { track } from "../ui/history";
 import LikeButton from "../ui/LikeButton";
 import "../../../public/aset/tema/theme.css";
@@ -79,7 +80,7 @@ export default function FieldView({ k }: { k: string }) {
         {A.news.map((n, i) => <li key={i}><Link prefetch={false} href={"/chat?q=" + encodeURIComponent(t("askAbout", { title: n.title }))}>
           <span className={css.grade} style={{ background: GRADE_COLOR[n.grade] }}>{n.grade}</span>
           <span><h3>{n.title}</h3><small>{GRADE_LABEL[n.grade]}{n.place ? " · " + n.place : ""} · {n.meta} · {t("sample")}</small></span>
-        </Link></li>)}
+        </Link><LabelWhy grade={n.grade} basis={basisOf(n.meta)}/></li>)}
       </ul>
     </section>
 

@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import LabelWhy, { basisOf } from "./LabelWhy";
 import { useT } from "../ui/locale";
 import { track } from "../ui/history";
 import LikeButton from "../ui/LikeButton";
@@ -88,7 +89,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
         {news.length > 0 && <ul className={css.news} style={{ marginTop: 12 }}>
           {news.map((n, i) => <li key={i}><Link prefetch={false} href={"/bidang/" + n.a.key}>
             <span className={css.grade} style={{ background: GRADE_COLOR[n.grade] }}>{n.grade}</span>
-            <span><h3>{n.title}</h3><small>{n.meta} · {t("sample")}</small></span></Link></li>)}
+            <span><h3>{n.title}</h3><small>{n.meta} · {t("sample")}</small></span></Link><LabelWhy grade={n.grade} basis={basisOf(n.meta)}/></li>)}
         </ul>}
       </div>
     </div>

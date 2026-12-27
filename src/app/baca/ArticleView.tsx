@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Bookmark, MessagesSquare, Share2 } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import LabelWhy from "../atlas/LabelWhy";
 import { useT } from "../ui/locale";
 import { track } from "../ui/history";
 import "../../../public/aset/tema/theme.css";
@@ -57,7 +58,7 @@ export default function ArticleView({ id }: { id: string }) {
       </div>
       <div className={r.box}>
         <span style={{ display: "flex", gap: 10, alignItems: "center" }}><span className={r.grade} style={{ background: GRADE_COLOR[a.label] }}>{a.label}</span><b>{t("read.labelIs", { label: GRADE_LABEL[a.label] })}</b></span>
-        <p>{a.reason}</p>
+        <LabelWhy grade={a.label} basis={a.source} reason={a.reason} open flush/>
         <small className={css.muted}>{t("read.labelNote")}</small>
       </div>
       <div className={r.prose}><p>{t("read.summaryNote", { source: a.source, place: place?.name ?? "Indonesia", aspect: aspect.label.toLowerCase() })}</p></div>
