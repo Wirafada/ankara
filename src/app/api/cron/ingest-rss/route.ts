@@ -4,10 +4,12 @@ import { XMLParser } from "fast-xml-parser";
 
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
 
+/** Umpan RSS resmi yang disediakan penerbitnya. Kompas tidak dipakai: kompas.com tidak menyediakan umpan RSS,
+ *  dan robots.txt serta ketentuan penggunaannya melarang pengambilan otomatis. */
 const RSS_FEEDS = [
-  { url: "https://www.antaranews.com/rss/lingkungan", domain: "antaranews.com", publisher: "Antara News", kind: "media" as const },
+  // Antara: rubrik lingkungan "Warta Bumi" (alamat lama /rss/lingkungan sudah 404). Daftar umpan: antaranews.com/rss
+  { url: "https://www.antaranews.com/rss/warta-bumi.xml", domain: "antaranews.com", publisher: "Antara News", kind: "media" as const },
   { url: "https://www.mongabay.co.id/feed/", domain: "mongabay.co.id", publisher: "Mongabay Indonesia", kind: "media" as const },
-  { url: "https://www.kompas.com/tag/lingkungan?page=rss", domain: "kompas.com", publisher: "Kompas", kind: "media" as const },
 ];
 
 const parser = new XMLParser({
