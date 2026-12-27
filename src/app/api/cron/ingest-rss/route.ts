@@ -91,7 +91,7 @@ export async function POST(req: Request) {
 
     for (const feed of RSS_FEEDS) {
       try {
-        const res = await fetch(feed.url, { signal: AbortSignal.timeout(10000) });
+        const res = await fetch(feed.url, { signal: AbortSignal.timeout(10000), headers: { "User-Agent": "ANKARA/1.0 (+https://ankara-nusantara.vercel.app)", Accept: "application/rss+xml, application/xml, text/xml" } });
         if (!res.ok) {
           failed.push(`${feed.domain}: HTTP ${res.status}`);
           continue;
@@ -112,17 +112,22 @@ export async function POST(req: Request) {
           title: item.title.slice(0, 400),
           publisher: feed.publisher,
           kind: feed.kind,
-          published_at: item.pubDate ? new Date(item.pubDate).toISOString() : new Date().toISOString(),
+          published_at: item.pubDate && !Number.isNaN(Date.parse(item.pubDate)) ? new Date(item.pubDate).toISOString() : new Date().toISOString(),
         }));
 
-        const { error, count } = await db.from("sources").upsert(inserts, { onConflict: "url", ignoreDuplicates: true, count: "exact" });
-        if (!error && count !== null) inserted += count;
+        // Buang URL ganda dalam satu umpan dan tanggal yang tidak terbaca, supaya satu baris buruk tidak menggagalkan seluruh umpan.
+        const unique = [...new Map(inserts.filter(r => r.url).map(r => [r.url, r])).values()];
+        const { error, count } = await db.from("sources").upsert(unique, { onConflict: "url", ignoreDuplicates: true, count: "exact" });
+        if (error) failed.push(`${feed.domain}: db ${error.message}`);
+        else inserted += count ?? 0;
       } catch (err) {
         failed.push(`${feed.domain}: ${err instanceof Error ? err.message : "unknown error"}`);
       }
     }
 
-    return json({ ok: true, inserted, failed: failed.length > 0 ? failed : undefined }, 200);
+    const summary = { ok: failed.length < RSS_FEEDS.length, inserted, failed: failed.length > 0 ? failed : undefined };
+    console.log("ingest-rss", JSON.stringify(summary));
+    return json(summary, 200);
   } catch (error) {
     console.error("Ingest RSS error:", error);
     return json({ error: "Internal error" }, 500);

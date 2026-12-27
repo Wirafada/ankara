@@ -1,23 +1,28 @@
 import { connection } from "next/server";
 import { getServiceRoleSupabaseClient } from "@/lib/server/supabase";
+import { nearestProvince } from "@/app/atlas/more";
 
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
 
-const REGION_BOUNDS: Record<string, { minLat: number; maxLat: number; minLng: number; maxLng: number }> = {
-  "kalimantan-tengah": { minLat: -3.5, maxLat: 0.5, minLng: 110.5, maxLng: 115.5 },
-  "jawa-barat": { minLat: -7.8, maxLat: -6.0, minLng: 106.0, maxLng: 109.0 },
-  "dki-jakarta": { minLat: -6.4, maxLat: -6.0, minLng: 106.6, maxLng: 107.0 },
-};
+/** Titik panas di wilayah negara Indonesia (endpoint country FIRMS, kode ISO3 IDN), 1 hari terakhir.
+ *  Tiap titik dikelompokkan ke provinsi terdekat (ibu kota provinsi). */
+export const maxDuration = 120;
+const COUNTRY = "IDN";
+const SOURCE = "VIIRS_NOAA20_NRT";
+const MAX_KM = 250;
 
-type FirmsRow = {
-  latitude: number;
-  longitude: number;
-  acq_date: string;
-  acq_time: string;
-  satellite: string;
-  confidence: string;
-  frp: number;
-};
+/** CSV FIRMS dibaca berdasarkan nama kolom (urutan kolom VIIRS berbeda dari MODIS). */
+function parseCsv(csv: string) {
+  const [head, ...lines] = csv.trim().split("\n");
+  const cols = (head ?? "").split(",").map(c => c.trim());
+  const at = (name: string) => cols.indexOf(name);
+  const i = { lat: at("latitude"), lng: at("longitude"), date: at("acq_date"), time: at("acq_time"), sat: at("satellite"), conf: at("confidence"), frp: at("frp") };
+  if (i.lat < 0 || i.lng < 0 || i.date < 0 || i.time < 0) return [];
+  return lines.map(l => l.split(",")).filter(v => v.length >= cols.length).map(v => ({
+    lat: Number(v[i.lat]), lng: Number(v[i.lng]), date: v[i.date], time: v[i.time].padStart(4, "0"),
+    satellite: i.sat >= 0 ? v[i.sat] : "N20", confidence: i.conf >= 0 ? v[i.conf].toLowerCase() : "nominal", frp: i.frp >= 0 ? Number(v[i.frp]) || 0 : 0,
+  })).filter(r => Number.isFinite(r.lat) && Number.isFinite(r.lng) && /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+}
 
 export async function POST(req: Request) {
   await connection();
@@ -36,48 +41,37 @@ export async function POST(req: Request) {
 
   try {
     const db = getServiceRoleSupabaseClient();
+    const { data: regions } = await db.from("regions").select("id").eq("level", "province");
+    const known = new Set((regions ?? []).map(r => r.id as string));
+
+    const url = `https://firms.modaps.eosdis.nasa.gov/api/country/csv/${firmsKey}/${SOURCE}/${COUNTRY}/1`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    if (!res.ok) return json({ error: `FIRMS HTTP ${res.status}` }, 502);
+    const rows = parseCsv(await res.text());
+
+    const perRegion: Record<string, number> = {};
+    const inserts = rows.flatMap(r => {
+      const near = nearestProvince(r.lat, r.lng);
+      if (near.km > MAX_KM || !known.has(near.slug)) return [];
+      perRegion[near.slug] = (perRegion[near.slug] ?? 0) + 1;
+      return [{
+        region_id: near.slug, lat: r.lat, lng: r.lng,
+        acq_time: `${r.date}T${r.time.slice(0, 2)}:${r.time.slice(2)}:00Z`,
+        satellite: r.satellite, confidence: r.confidence, frp: r.frp,
+      }];
+    });
+
     let inserted = 0;
-
-    for (const [regionId, bounds] of Object.entries(REGION_BOUNDS)) {
-      const url = `https://firms.modaps.eosdis.nasa.gov/api/area/csv/${firmsKey}/VIIRS_NOAA20_NRT/${bounds.minLng},${bounds.minLat},${bounds.maxLng},${bounds.maxLat}/1`;
-      
-      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
-      if (!res.ok) continue;
-
-      const csv = await res.text();
-      const lines = csv.trim().split("\n");
-      if (lines.length < 2) continue;
-
-      const rows: FirmsRow[] = lines.slice(1).map(line => {
-        const values = line.split(",");
-        return {
-          latitude: Number(values[0]),
-          longitude: Number(values[1]),
-          acq_date: values[5],
-          acq_time: values[6],
-          satellite: values[8] || "VIIRS",
-          confidence: values[9] || "nominal",
-          frp: Number(values[11]) || 0,
-        };
-      });
-
-      const inserts = rows.map(r => ({
-        region_id: regionId,
-        lat: r.latitude,
-        lng: r.longitude,
-        acq_time: `${r.acq_date}T${r.acq_time.padStart(4, "0").slice(0, 2)}:${r.acq_time.padStart(4, "0").slice(2)}:00Z`,
-        satellite: r.satellite,
-        confidence: r.confidence.toLowerCase(),
-        frp: r.frp,
-      }));
-
-      if (inserts.length > 0) {
-        const { error } = await db.from("hotspots").upsert(inserts, { onConflict: "region_id,acq_time,lat,lng", ignoreDuplicates: true });
-        if (!error) inserted += inserts.length;
-      }
+    const errors: string[] = [];
+    for (let k = 0; k < inserts.length; k += 500) {
+      const chunk = inserts.slice(k, k + 500);
+      const { error } = await db.from("hotspots").upsert(chunk, { onConflict: "region_id,acq_time,lat,lng", ignoreDuplicates: true });
+      if (error) errors.push(error.message); else inserted += chunk.length;
     }
 
-    return json({ ok: true, inserted }, 200);
+    const summary = { ok: errors.length === 0, rows: rows.length, inserted, regions: perRegion, errors: errors.length ? errors : undefined };
+    console.log("ingest-firms", JSON.stringify(summary));
+    return json(summary, 200);
   } catch (error) {
     console.error("Ingest FIRMS error:", error);
     return json({ error: "Internal error" }, 500);
