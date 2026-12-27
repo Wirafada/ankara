@@ -1395,6 +1395,11 @@
         "C": "Still shown as news, but not counted in the index until verified.",
         "D": "Shown as a warning, not counted in the index."
       }
-    }
+    },
+    "live": "live data",
+    "liveHint": "Computed automatically from {sources}. Covers {cov}% of this aspect's indicators; the rest have no data yet.",
+    "liveSome": "Live data in {n} provinces ({sources}); other provinces are still samples.",
+    "liveNone": "No live data for this aspect yet.",
+    "liveNote": "Average of {n} provinces from {sources}."
   }
 }

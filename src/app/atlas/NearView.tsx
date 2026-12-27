@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowRight, EyeOff, LocateFixed, Send } from "lucide-react";
 import Menu from "../guest/Menu";
 import { getPrefs, usePrefs } from "../ui/prefs";
+import { useLive } from "./live";
 import { useT } from "../ui/locale";
 import { track } from "../ui/history";
 import "../../../public/aset/tema/theme.css";
@@ -43,6 +44,7 @@ function popular(): string[] {
 }
 
 export default function NearView() {
+  useLive();
   const t = useT("atlas");
   const prefs = usePrefs();
   const [slug, setSlug] = useState<string | null>(null);

@@ -5,6 +5,7 @@
  * "Kebutuhan Data · Beranda, Peta & Halaman Bidang". Jangan pakai angka ini untuk kesimpulan apa pun.
  */
 import geo from "./geo.json";
+import { liveOf } from "./live-store";
 
 export type Aspect = "cuaca" | "hutan" | "air" | "satwa" | "ekonomi" | "sosial";
 export type Grade = "A" | "B" | "C" | "D";
@@ -241,7 +242,7 @@ export function pressure(slug: string, k: Aspect) {
 }
 export const level = (v: number) => Math.min(4, Math.floor(v / 20));
 /** Skor kesehatan 0–100 (makin tinggi makin sehat). */
-export const health = (slug: string, k: Aspect) => 100 - pressure(slug, k);
+export const health = (slug: string, k: Aspect) => liveOf(slug, k)?.v ?? 100 - pressure(slug, k);
 export const overall = Math.round(ASPECTS.reduce((s, a) => s + a.score, 0) / ASPECTS.length);
 export const statusOf = (score: number) => level(100 - score);
 

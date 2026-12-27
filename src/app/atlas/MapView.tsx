@@ -14,7 +14,8 @@ import "../../../public/aset/tema/theme.css";
 import {
   ASPECTS, ICON, IUCN, STATUS_COLOR, animalOf, aspect as findAspect, health, islands, level, provinces, type Aspect, type Province,
 } from "./data";
-import { AnimalArt, AspectIcon, Sample, Scene, Status } from "./ui";
+import { AnimalArt, AspectIcon, Live, Sample, Scene, Status } from "./ui";
+import { liveAspect, liveCount, liveOf, useLive } from "./live";
 import css from "./atlas.module.css";
 
 type Box = [number, number, number, number];
@@ -55,6 +56,7 @@ function useTween(target: Box) {
 }
 
 export default function MapView() {
+  useLive();
   const t = useT("atlas");
   const { mode } = usePrefs();
   const [k, setK] = useState<Aspect>("hutan");
@@ -195,7 +197,9 @@ export default function MapView() {
         </div>
         <div className={css.legend} style={{ marginTop: 10 }}>
           <b style={{ marginRight: 8 }}>{A.legend}:</b>
-          {STATUS_COLOR.map((c, i) => <span key={c}><i style={{ background: c }}/>{t(`status.${i}`)}</span>)}<Sample/>
+          {STATUS_COLOR.map((c, i) => <span key={c}><i style={{ background: c }}/>{t(`status.${i}`)}</span>)}
+          {liveCount(k) >= provinces.length ? <Live sources={liveAspect(k).src} cov={liveAspect(k).cov}/> : <Sample/>}
+          {liveCount(k) > 0 && liveCount(k) < provinces.length && <span style={{ flexBasis: "100%", fontSize: 13 }}>{t("liveSome", { n: liveCount(k), sources: liveAspect(k, 1).src.join(", ") })}</span>}
         </div>
         {zoom === 1 && <div className={`${css.tabs} ${css.wrap}`} role="group" aria-label={t("islands")} style={{ marginTop: 12 }}>
           {islands.map(i => <button key={i} type="button" className={css.pill} onClick={() => { setIsland(i); setSel(null); setZoom(2); }}>{i}</button>)}
@@ -213,7 +217,7 @@ export default function MapView() {
         {zoom === 3 && prov ? <>
           <div className={css.panel}>
             <div className={css.cardTop}><span className={css.tag}>{A.label}</span><Status level={lvl(prov.slug)}/></div>
-            <p style={{ font: "700 34px/1.2 var(--font-judul)", margin: "6px 0" }}>{health(prov.slug, k)}<span className={css.muted} style={{ fontSize: 15 }}> / 100</span> <Sample/></p>
+            <p style={{ font: "700 34px/1.2 var(--font-judul)", margin: "6px 0" }}>{health(prov.slug, k)}<span className={css.muted} style={{ fontSize: 15 }}> / 100</span> {(() => { const c = liveOf(prov.slug, k); return c ? <Live sources={c.src} cov={c.cov}/> : <Sample/>; })()}</p>
             <dl className={css.rows}>{A.rows(100 - health(prov.slug, k)).map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
             {pins.find(x => x.p.slug === prov.slug) && <p style={{ marginTop: 10 }}><b>{t("event")}:</b> {pins.find(x => x.p.slug === prov.slug)!.text}</p>}
           </div>

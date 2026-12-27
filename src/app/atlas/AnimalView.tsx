@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import Menu from "../guest/Menu";
 import { usePrefs } from "../ui/prefs";
+import { useLive } from "./live";
 import { useT } from "../ui/locale";
 import { track } from "../ui/history";
 import LikeButton from "../ui/LikeButton";
@@ -35,6 +36,7 @@ export function AnimalList() {
 }
 
 export default function AnimalView({ id }: { id: string }) {
+  useLive();
   const t = useT("atlas");
   const { mode } = usePrefs();
   const a = animalById(id)!;

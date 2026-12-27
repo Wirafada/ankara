@@ -11,7 +11,8 @@ import { track } from "../ui/history";
 import LikeButton from "../ui/LikeButton";
 import "../../../public/aset/tema/theme.css";
 import { ANIMALS, ASPECTS, GRADE_COLOR, GRADE_LABEL, STATUS_COLOR, aspect, health, level, provinces, statusOf } from "./data";
-import { AnimalArt, AspectIcon, Sample, Scene, Status } from "./ui";
+import { AnimalArt, AspectIcon, Live, Sample, Scene, Status } from "./ui";
+import { liveAspect, liveCount, useLive } from "./live";
 import css from "./atlas.module.css";
 
 export default function FieldView({ k }: { k: string }) {
@@ -20,6 +21,8 @@ export default function FieldView({ k }: { k: string }) {
   const A = aspect(k)!;
   const entry = { ref: "field:" + A.key, title: A.label, url: "/bidang/" + A.key, meta: { type: "field" } };
   useEffect(() => { void track("view", entry); }, [A.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLive();
+  const la = liveAspect(A.key), score = la.avg ?? A.score, nLive = liveCount(A.key);
   const worst = [...provinces].sort((a, b) => health(a.slug, A.key) - health(b.slug, A.key)).slice(0, 6);
   return <main data-mode={mode} className={css.page}>
     <Menu/>
@@ -32,12 +35,12 @@ export default function FieldView({ k }: { k: string }) {
       <Scene k={A.key}/>
       <span className={css.tag} style={{ color: "#fff", opacity: .85 }}>{t("fieldTag")}</span>
       <h1>{A.label}</h1>
-      <p>{A.note}</p>
+      <p>{la.avg === null ? A.note : t("liveNote", { n: la.n, sources: la.src.join(", ") })}</p>
       <div className={css.heroStats}>
-        <span>{t("score")}: {A.score}/100</span>
-        <span>{A.trend > 0 ? "▲ " + A.trend : A.trend < 0 ? "▼ " + -A.trend : "■ 0"} {t("sinceLast")}</span>
-        <span>{t(`status.${statusOf(A.score)}`)}</span>
-        <span>{t("sample")}</span>
+        <span>{t("score")}: {score}/100</span>
+        {la.avg === null && <span>{A.trend > 0 ? "▲ " + A.trend : A.trend < 0 ? "▼ " + -A.trend : "■ 0"} {t("sinceLast")}</span>}
+        <span>{t(`status.${statusOf(score)}`)}</span>
+        <span>{la.avg === null ? t("sample") : `${t("live")} · ${la.src.join(", ")} · ${Math.round(la.cov * 100)}%`}</span>
       </div>
     </header>
     <div style={{ marginTop: 10 }}><LikeButton entry={entry}/></div>
@@ -97,7 +100,8 @@ export default function FieldView({ k }: { k: string }) {
     </section>
 
     <section className={css.section} aria-labelledby="wilayah">
-      <div className={css.head}><div><span className={css.tag}>{t("rankTag")}</span><h2 id="wilayah">{t("rankTitle")}</h2></div>
+      <div className={css.head}><div><span className={css.tag}>{t("rankTag")}</span><h2 id="wilayah">{t("rankTitle")}</h2>
+        <p className={css.muted} style={{ margin: "4px 0 0" }}>{nLive >= provinces.length ? <Live sources={la.src} cov={la.cov}/> : nLive > 0 ? t("liveSome", { n: nLive, sources: liveAspect(A.key, 1).src.join(", ") }) : <Sample/>}</p></div>
         <Link prefetch={false} className={css.link} href={"/peta?aspek=" + A.key}>{t("openMap")} <ArrowRight size={16} aria-hidden="true"/></Link></div>
       <ol className={`${css.rank} ${css.panel}`}>
         {worst.map((p, i) => <li key={p.slug}><Link prefetch={false} href={"/daerah/" + p.slug}>

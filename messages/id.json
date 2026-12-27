@@ -1419,6 +1419,11 @@
         "C": "Tetap tampil sebagai kabar, tetapi tidak dihitung di indeks sampai terverifikasi.",
         "D": "Tampil sebagai peringatan, tidak dihitung di indeks."
       }
-    }
+    },
+    "live": "data langsung",
+    "liveHint": "Dihitung otomatis dari {sources}. Cakupan {cov}% indikator aspek ini; indikator lain belum punya data.",
+    "liveSome": "Data langsung di {n} provinsi ({sources}); provinsi lain masih contoh.",
+    "liveNone": "Belum ada data langsung untuk aspek ini.",
+    "liveNote": "Rata-rata {n} provinsi dari {sources}."
   }
 }
