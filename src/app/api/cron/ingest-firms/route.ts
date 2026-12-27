@@ -1,13 +1,28 @@
 import { connection } from "next/server";
 import { getServiceRoleSupabaseClient } from "@/lib/server/supabase";
 import { nearestProvince } from "@/app/atlas/more";
+import neighbors from "@/lib/server/firms-neighbors.json";
 
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
 
-/** Titik panas di wilayah negara Indonesia (endpoint country FIRMS, kode ISO3 IDN), 1 hari terakhir.
- *  Tiap titik dikelompokkan ke provinsi terdekat (ibu kota provinsi). */
+/** Titik panas 1 hari terakhir di kotak wilayah Indonesia (endpoint area FIRMS; endpoint country menjawab
+ *  "Invalid API call" untuk sumber NRT). Titik yang jatuh di negara tetangga (Malaysia, Brunei, Timor Leste,
+ *  Papua Nugini, Filipina) dibuang memakai poligon kasar Natural Earth (domain publik, lewat paket npm
+ *  which-country, MIT). Sisanya dikelompokkan ke provinsi terdekat (ibu kota provinsi). Titik di dekat garis
+ *  batas darat bisa meleset beberapa kilometer karena poligonnya disederhanakan. */
 export const maxDuration = 120;
-const COUNTRY = "IDN";
+const INDONESIA = "94.5,-11.5,141.1,6.5";
+
+function inRing(lng: number, lat: number, ring: number[][]) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const NEIGHBORS = Object.values(neighbors as Record<string, number[][][]>).flat();
+const abroad = (lng: number, lat: number) => NEIGHBORS.some(ring => inRing(lng, lat, ring));
 const SOURCE = "VIIRS_NOAA20_NRT";
 const MAX_KM = 250;
 
@@ -46,7 +61,7 @@ export async function POST(req: Request) {
     const { data: regions } = await db.from("regions").select("id").eq("level", "province");
     const known = new Set((regions ?? []).map(r => r.id as string));
 
-    const url = `https://firms.modaps.eosdis.nasa.gov/api/country/csv/${firmsKey}/${SOURCE}/${COUNTRY}/1`;
+    const url = `https://firms.modaps.eosdis.nasa.gov/api/area/csv/${firmsKey}/${SOURCE}/${INDONESIA}/1`;
     const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
     const body = await res.text();
     // Jawaban FIRMS untuk galat berupa teks pendek; kunci disamarkan sebelum dicatat.
@@ -62,7 +77,9 @@ export async function POST(req: Request) {
     }
 
     const perRegion: Record<string, number> = {};
+    let skippedAbroad = 0;
     const inserts = rows.flatMap(r => {
+      if (abroad(r.lng, r.lat)) { skippedAbroad++; return []; }
       const near = nearestProvince(r.lat, r.lng);
       if (near.km > MAX_KM || !known.has(near.slug)) return [];
       perRegion[near.slug] = (perRegion[near.slug] ?? 0) + 1;
@@ -81,7 +98,7 @@ export async function POST(req: Request) {
       if (error) errors.push(error.message); else inserted += chunk.length;
     }
 
-    const summary = { ok: errors.length === 0, rows: rows.length, inserted, regions: perRegion, errors: errors.length ? errors : undefined };
+    const summary = { ok: errors.length === 0, rows: rows.length, skippedAbroad, inserted, regions: perRegion, errors: errors.length ? errors : undefined };
     console.log("ingest-firms", JSON.stringify(summary));
     return json(summary, 200);
   } catch (error) {
