@@ -17,7 +17,7 @@ import "../../../public/aset/tema/theme.css";
 import base from "../daerah/regional.module.css";
 import r from "../atlas/read.module.css";
 import { GRADE_COLOR } from "../atlas/data";
-import { ArrowUp, Database, FileSearch, History, MessageSquarePlus, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUp, ChevronDown, Database, FileSearch, History, MessageSquarePlus, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
 import { count, lookup } from "./search";
 
 const format = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2});
@@ -167,7 +167,7 @@ export default function Ask() {
       <div className={r.ask}>
         <aside className={r.askSide} aria-label={at("ask.history")}>
           <button className={r.newChat} onClick={() => {setTurns([]);setInput("");setDeep(false);if(historyPanel.current)historyPanel.current.open=false; document.getElementById("question")?.focus();}}><MessageSquarePlus size={18} aria-hidden="true"/>{at("ask.new")}</button>
-          <details ref={historyPanel} ><summary><History size={15} aria-hidden="true"/> {at("ask.history")} ({past.length})</summary>
+          <details ref={historyPanel} className={r.histPanel}><summary><History size={16} aria-hidden="true"/><span>{at("ask.history")}</span><span className={r.histCount}>{past.length}</span><ChevronDown size={16} aria-hidden="true" className={r.histChevron}/></summary>
           {past.length ? <ul>{past.map(q => <li key={q}><button onClick={() => run(q)} title={q}>{q}</button></li>)}</ul> : <p className={base.muted} style={{ fontSize: 13.5 }}>{at("ask.noHistory")}</p>}
           <h2>{at("ask.tools")}</h2>
           <ul><li><Link prefetch={false} href="/kurasi" className={r.chip} style={{ width: "100%" }}><FileSearch size={15} aria-hidden="true"/>{k.desk}</Link></li></ul>

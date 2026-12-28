@@ -207,3 +207,14 @@
   .askMain .chip{padding:6px 10px}
   .sheet,.helper{padding:14px}
 }
+
+.histPanel>summary{display:flex;align-items:center;gap:8px;list-style:none;padding:10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);user-select:none}
+.histPanel>summary::-webkit-details-marker{display:none}
+.histPanel>summary::marker{content:""}
+.histPanel>summary svg{flex:none}
+.histPanel>summary:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.histPanel>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.histCount{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);font-size:12px;font-weight:600;text-align:center;color:var(--muted)}
+.histChevron{color:var(--muted);transition:transform .2s ease}
+.histPanel[open]>summary .histChevron{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.histChevron{transition:none}}
