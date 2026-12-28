@@ -65,3 +65,11 @@
   .fab{display:grid;z-index:45}
   .panel{display:flex;z-index:45}
 }
+
+.answer{margin:0 0 8px;white-space:pre-line}
+.sources{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sources a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line,#DDD8CC);color:var(--ink,#1B1E24);text-decoration:none}
+.sources a:hover{border-color:var(--ink,#1B1E24)}
+.sources b{display:block;font-size:14px;line-height:1.35}
+.sources small{display:block;color:var(--muted,#4A5263);font-size:12.5px}
+.grade{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700}

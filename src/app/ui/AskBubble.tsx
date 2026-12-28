@@ -8,10 +8,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Maximize2, MessageSquarePlus, X } from "lucide-react";
 import { numberLocale, useLocale, useMessages, useT } from "./locale";
 import css from "./bubble.module.css";
+import { GRADE_COLOR } from "../atlas/data";
 
 type Row = { id: number; region: string; indicator: string; period: string; value: number; unit: string; url: string };
 type Result = { kind: string; records: Row[] } | null;
-type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; failed?: boolean };
+type Src = { n: number; title: string; url: string; label: "A" | "B" | "C" | "D"; kind: string; id?: string; source?: string };
+type Reply = { engine: string; text: string | null; sources: Src[] } | null;
+type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; reply?: Reply; failed?: boolean };
 
 const SIZE = 60, EDGE = 16, key = "ankara.bubble", CHAT = "ankara.bubble.chat.v1", KEEP = 40;
 
@@ -21,7 +24,7 @@ function loadChat(): Msg[] {
     const list: unknown = JSON.parse(localStorage.getItem(CHAT) ?? "[]");
     if (!Array.isArray(list)) return [];
     return list.filter((m): m is Msg => !!m && typeof m === "object" &&
-      ((m.from === "me" && typeof m.text === "string") || (m.from === "bot" && !m.failed && (m.result === null || (typeof m.result === "object" && Array.isArray(m.result?.records)))))).slice(-KEEP);
+      ((m.from === "me" && typeof m.text === "string") || (m.from === "bot" && !m.failed && (m.result == null || (typeof m.result === "object" && Array.isArray(m.result?.records))) && (m.reply == null || (typeof m.reply === "object" && Array.isArray(m.reply.sources)))))).slice(-KEEP);
   } catch { return []; }
 }
 
@@ -81,10 +84,11 @@ export default function AskBubble() {
     void track("ask", { ref: "", title: query, url: "/chat", meta: { type: "ask", via: "bubble" } });
     setBusy(true);
     try {
-      const res = await fetch("/api/agent/ask", { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
+      const res = await fetch("/api/agent/ask", { method: "POST", signal: AbortSignal.timeout(25000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
       if (!res.ok && res.status !== 400) throw Error();
       const data = res.ok ? await res.json() : { result: null };
-      setMsgs(m => [...m, { from: "bot", result: data.result as Result }]);
+      const reply = data.reply && Array.isArray(data.reply.sources) ? data.reply as Reply : null;
+      setMsgs(m => [...m, { from: "bot", result: data.result as Result, reply }]);
     } catch {
       setMsgs(m => [...m, { from: "bot", failed: true }]);
     } finally { setBusy(false); }
@@ -143,7 +147,15 @@ export default function AskBubble() {
         {msgs.map((m, i) => m.from === "me"
           ? <p key={i} className={css.me}><span className={css.hide}>{b.you}: </span>{m.text}</p>
           : <div key={i} className={css.bot}>
-            {m.failed ? b.error : !m.result ? t("unsupported") : !m.result.records.length ? t("missing") : <>
+            {m.failed ? b.error : m.reply && !m.result?.records.length ? <>
+              <p className={css.found}>{m.reply.text ? at("ask.byModel") : at("ask.fallback")}</p>
+              {m.reply.text && <p className={css.answer}>{m.reply.text}</p>}
+              <ul className={css.sources}>{m.reply.sources.slice(0, 4).map(s => <li key={s.n}>
+                <a href={s.id ? "/baca/" + s.id : s.url} target={s.id ? undefined : "_blank"} rel="noopener noreferrer">
+                  <span className={css.grade} style={{ background: GRADE_COLOR[s.label] }}>{s.n}</span>
+                  <span><b>{s.title}</b><small>{s.kind === "data" ? at("ask.official") : s.source} · {s.label}</small></span>
+                </a></li>)}</ul>
+            </> : !m.result ? t("unsupported") : !m.result.records.length ? t("missing") : <>
               <p className={css.found}>{t("found", { count: m.result.records.length })}</p>
               <ul className={css.records}>{m.result.records.slice(0, 6).map(r => <li key={r.id}>
                 <small>{r.region} · {r.period}</small>
