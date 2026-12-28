@@ -9,6 +9,8 @@ const cases = [
   ["GET", "/api/entries?limit=999", null, [400], "limit dibatasi"],
   ["GET", "/api/entries/bukan-uuid", null, [400], "id entri divalidasi"],
   ["POST", "/api/tanya", "{}", [400, 429], "tanya tanpa pertanyaan"],
+  ["POST", "/api/agent/ask", "{\"query\":\"sulawesi\"}", [200, 429], "gelembung Tanya ANKARA menjawab"],
+  ["POST", "/api/agent/ask", "{}", [400, 429], "gelembung: pertanyaan divalidasi"],
   ["POST", "/api/tulis", "{}", [400, 429], "asisten tulis tanpa naskah"],
   ["POST", "/api/saring", "{\"region\":1}", [400], "saring divalidasi"],
   ["POST", "/api/tulisan/bukan-uuid/baca", null, [400], "hitung baca: id divalidasi"],
