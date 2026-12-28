@@ -5,7 +5,7 @@ import Link from "./NavLink";
 import { passQuestion } from "./question";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Maximize2, X } from "lucide-react";
+import { ArrowUp, Maximize2, MessageSquarePlus, X } from "lucide-react";
 import { numberLocale, useLocale, useMessages, useT } from "./locale";
 import css from "./bubble.module.css";
 
@@ -13,7 +13,17 @@ type Row = { id: number; region: string; indicator: string; period: string; valu
 type Result = { kind: string; records: Row[] } | null;
 type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; failed?: boolean };
 
-const SIZE = 60, EDGE = 16, key = "ankara.bubble";
+const SIZE = 60, EDGE = 16, key = "ankara.bubble", CHAT = "ankara.bubble.chat.v1", KEEP = 40;
+
+/** Percakapan gelembung disimpan di perangkat ini saja; pesan gagal tidak ikut disimpan. */
+function loadChat(): Msg[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(CHAT) ?? "[]");
+    if (!Array.isArray(list)) return [];
+    return list.filter((m): m is Msg => !!m && typeof m === "object" &&
+      ((m.from === "me" && typeof m.text === "string") || (m.from === "bot" && !m.failed && (m.result === null || (typeof m.result === "object" && Array.isArray(m.result?.records)))))).slice(-KEEP);
+  } catch { return []; }
+}
 
 /**
  * Tanya ANKARA mengapung: tombol yang bisa digeser dan menempel ke sisi layar, panel obrolan ringan.
@@ -23,6 +33,7 @@ export default function AskBubble() {
   const path = usePathname() ?? "/";
   const b = useMessages().bot;
   const t = useT("ask");
+  const at = useT("atlas");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ side: "left" | "right"; y: number } | null>(null);
@@ -30,6 +41,7 @@ export default function AskBubble() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const start = useRef<{ px: number; py: number; moved: boolean } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -38,8 +50,16 @@ export default function AskBubble() {
     let saved: { side: "left" | "right"; y: number } | null = null;
     try { saved = JSON.parse(localStorage.getItem(key) ?? "null"); } catch { /* bawaan */ }
     const y = saved && typeof saved.y === "number" ? saved.y : 1;
-    queueMicrotask(() => setPos({ side: saved?.side === "left" ? "left" : "right", y: Math.min(1, Math.max(0, y)) }));
+    const chat = loadChat();
+    queueMicrotask(() => { setPos({ side: saved?.side === "left" ? "left" : "right", y: Math.min(1, Math.max(0, y)) }); setMsgs(chat); setLoaded(true); });
   }, []);
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      const keep = msgs.filter(m => !(m.from === "bot" && m.failed)).slice(-KEEP);
+      if (keep.length) localStorage.setItem(CHAT, JSON.stringify(keep)); else localStorage.removeItem(CHAT);
+    } catch { /* penuh atau diblokir */ }
+  }, [msgs, loaded]);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight }); }, [msgs, busy]);
   useEffect(() => {
@@ -113,6 +133,7 @@ export default function AskBubble() {
           passQuestion(draft || [...msgs].reverse().find(m=>m.from==="me")?.text || "");
           setOpen(false);
         }} className={css.icon} aria-label={b.full} title={b.full}><Maximize2 size={18} aria-hidden="true"/></Link>
+        {msgs.length > 0 && <button type="button" className={css.icon} onClick={() => { setMsgs([]); setDraft(""); input.current?.focus(); }} disabled={busy} aria-label={at("ask.new")} title={at("ask.new")}><MessageSquarePlus size={18} aria-hidden="true"/></button>}
         <button type="button" className={css.icon} onClick={() => setOpen(false)} aria-label={b.close}><X size={20} aria-hidden="true"/></button>
       </header>
       <div className={css.list} ref={list} aria-live="polite">

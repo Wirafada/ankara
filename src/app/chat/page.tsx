@@ -57,7 +57,21 @@ function Funds({query}:{query:string}) {
 
 type Src = { n: number; title: string; url: string; label: "A" | "B" | "C" | "D"; kind: string; id?: string; source?: string };
 type Turn = { id: number; q: string; deep: boolean };
-const HKEY = "ankara.ask.v1";
+const HKEY = "ankara.ask.v1", CKEY = "ankara.ask.chat.v1", AKEY = "ankara.ask.answers.v1", KEEP = 20;
+type Saved = { engine: string; text: string | null; sources: Src[] };
+/** Jawaban disimpan di perangkat agar muat ulang halaman tidak memanggil AI lagi. */
+const answerKey = (q: string, deep: boolean) => (deep ? "1|" : "0|") + q;
+function cached(q: string, deep: boolean): Saved | undefined {
+  try { const all = JSON.parse(localStorage.getItem(AKEY) ?? "{}"); const v = all?.[answerKey(q, deep)]; return v && Array.isArray(v.sources) ? v : undefined; } catch { return undefined; }
+}
+function remember(q: string, deep: boolean, v: Saved) {
+  try {
+    const all: Record<string, Saved> = JSON.parse(localStorage.getItem(AKEY) ?? "{}") ?? {};
+    delete all[answerKey(q, deep)]; all[answerKey(q, deep)] = v;
+    const keys = Object.keys(all); for (const k of keys.slice(0, Math.max(0, keys.length - KEEP))) delete all[k];
+    localStorage.setItem(AKEY, JSON.stringify(all));
+  } catch { /* penuh atau diblokir */ }
+}
 
 /** Jawaban model: bukti dari data terukur + Ruang baca, dirangkum Gemini dengan kutipan [n·label]. */
 function Directory({q}:{q:string}){
@@ -78,15 +92,15 @@ function Model({ q, deep }: { q: string; deep: boolean }) {
   const copy = useAssistant();
   const [attempt,retry] = useState(0);
   const [stopped,stop] = useState(false);
-  const [res, set] = useState<{ engine: string; text: string | null; sources: Src[] } | null>();
+  const [res, set] = useState<Saved | null | undefined>(() => cached(q, deep));
   useEffect(() => {
-    if(stopped)return;
+    if(stopped||(attempt===0&&cached(q,deep)))return;
     const ctrl = new AbortController();
     const timer = setTimeout(()=>{ctrl.abort();set(null);},deep?33000:23000);
     fetch("/api/tanya", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ q, deep }) })
       .then(x => x.ok ? x.json() : Promise.reject()).then(data=>{
         if(!Array.isArray(data?.sources))throw Error();
-        if(!ctrl.signal.aborted)set(data);
+        if(!ctrl.signal.aborted){set(data);remember(q,deep,data);}
       }).catch(() => { if (!ctrl.signal.aborted) set(null); }).finally(()=>clearTimeout(timer));
     return () => {clearTimeout(timer);ctrl.abort();};
   }, [q, deep, attempt, stopped]);
@@ -134,16 +148,23 @@ export default function Ask() {
   const [deep, setDeep] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [past, setPast] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(()=>{
+    if(!loaded)return;
+    try{ if(turns.length)localStorage.setItem(CKEY,JSON.stringify(turns.slice(-KEEP).map(({q,deep})=>({q,deep})))); else localStorage.removeItem(CKEY); }catch{ /* penuh */ }
+  },[turns,loaded]);
   useEffect(()=>{
     if(turns.length) latest.current?.scrollIntoView({block:"start",behavior:"instant"});
   },[turns]);
   const [hour, setHour] = useState(9);
   useEffect(() => {
-    queueMicrotask(() => { setHour(new Date().getHours()); try { const list:unknown=JSON.parse(localStorage.getItem(HKEY) || "[]");if(Array.isArray(list))setPast([...new Set(list.filter(x=>typeof x==="string"&&x.trim().length>=2&&x.length<=300))].slice(0,30)); } catch { /* kosong */ } });
+    let saved:Turn[]=[];
+    try{ const list:unknown=JSON.parse(localStorage.getItem(CKEY)||"[]"); if(Array.isArray(list))saved=list.filter(x=>x&&typeof x.q==="string"&&x.q.trim().length>=2&&x.q.length<=300).slice(-KEEP).map(x=>({id:++serial.current,q:x.q,deep:x.deep===true})); }catch{ /* kosong */ }
+    queueMicrotask(() => { setTurns(saved); setLoaded(true); setHour(new Date().getHours()); try { const list:unknown=JSON.parse(localStorage.getItem(HKEY) || "[]");if(Array.isArray(list))setPast([...new Set(list.filter(x=>typeof x==="string"&&x.trim().length>=2&&x.length<=300))].slice(0,30)); } catch { /* kosong */ } });
     const draft = takeQuestion();
     if(draft){queueMicrotask(()=>setInput(draft));return;}
     const q = new URLSearchParams(location.search).get("q")?.slice(0, 300);
-    if (q) queueMicrotask(() => run(q));
+    if (q) { history.replaceState(history.state, "", location.pathname); queueMicrotask(() => run(q)); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   function run(value: string) {
     const q = value.trim();
