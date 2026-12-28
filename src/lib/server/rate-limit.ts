@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { getServiceRoleSupabaseClient } from "./supabase";
 
-/** Batas laju per jam. `ai` untuk endpoint yang memanggil Gemini (berbiaya), `write` untuk kiriman publik. */
+/** Batas laju per jam. `ask` untuk pencarian arsip lokal (murah), `ai` untuk endpoint yang memanggil Gemini (berbiaya), `write` untuk kiriman publik. */
 const LIMITS = {
   guest: { max: 10, window: 3600 },
+  ask: { max: 60, window: 3600 },
   reader: { max: 30, window: 3600 },
   ai: { max: 20, window: 3600 },
   write: { max: 8, window: 3600 },

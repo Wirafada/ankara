@@ -491,6 +491,7 @@
     "drag": "Geser untuk memindahkan",
     "thinking": "Mencari bukti…",
     "error": "Tidak bisa menghubungi ANKARA. Coba lagi sebentar.",
+    "limit": "Batas pertanyaan per jam sudah tercapai. Coba lagi sebentar lagi, atau tanyakan satu indikator dan satu wilayah dari arsip (mis. karhutla Kalteng 2024).",
     "you": "Kamu",
     "examples": [
       "Berapa IKU Jakarta tahun 2024?",

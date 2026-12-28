@@ -472,6 +472,7 @@
     "drag": "Drag to move",
     "thinking": "Searching evidence…",
     "error": "Could not reach ANKARA. Please try again shortly.",
+    "limit": "You've reached the hourly question limit. Try again a little later, or ask for one indicator and one region from the archive (e.g. karhutla Kalteng 2024).",
     "you": "You"
   },
   "settings": {

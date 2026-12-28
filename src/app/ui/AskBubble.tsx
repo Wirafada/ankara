@@ -14,7 +14,7 @@ type Row = { id: number; region: string; indicator: string; period: string; valu
 type Result = { kind: string; records: Row[] } | null;
 type Src = { n: number; title: string; url: string; label: "A" | "B" | "C" | "D"; kind: string; id?: string; source?: string };
 type Reply = { engine: string; text: string | null; sources: Src[] } | null;
-type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; reply?: Reply; failed?: boolean };
+type Msg = { from: "me"; text: string } | { from: "bot"; text?: string; result?: Result; reply?: Reply; failed?: boolean; limited?: boolean };
 
 const SIZE = 60, EDGE = 16, key = "ankara.bubble", CHAT = "ankara.bubble.chat.v1", KEEP = 40;
 
@@ -24,7 +24,7 @@ function loadChat(): Msg[] {
     const list: unknown = JSON.parse(localStorage.getItem(CHAT) ?? "[]");
     if (!Array.isArray(list)) return [];
     return list.filter((m): m is Msg => !!m && typeof m === "object" &&
-      ((m.from === "me" && typeof m.text === "string") || (m.from === "bot" && !m.failed && (m.result == null || (typeof m.result === "object" && Array.isArray(m.result?.records))) && (m.reply == null || (typeof m.reply === "object" && Array.isArray(m.reply.sources)))))).slice(-KEEP);
+      ((m.from === "me" && typeof m.text === "string") || (m.from === "bot" && !m.failed && !m.limited && (m.result == null || (typeof m.result === "object" && Array.isArray(m.result?.records))) && (m.reply == null || (typeof m.reply === "object" && Array.isArray(m.reply.sources)))))).slice(-KEEP);
   } catch { return []; }
 }
 
@@ -59,7 +59,7 @@ export default function AskBubble() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      const keep = msgs.filter(m => !(m.from === "bot" && m.failed)).slice(-KEEP);
+      const keep = msgs.filter(m => !(m.from === "bot" && (m.failed || m.limited))).slice(-KEEP);
       if (keep.length) localStorage.setItem(CHAT, JSON.stringify(keep)); else localStorage.removeItem(CHAT);
     } catch { /* penuh atau diblokir */ }
   }, [msgs, loaded]);
@@ -85,10 +85,11 @@ export default function AskBubble() {
     setBusy(true);
     try {
       const res = await fetch("/api/agent/ask", { method: "POST", signal: AbortSignal.timeout(25000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
+      if (res.status === 429) { setMsgs(m => [...m, { from: "bot", limited: true }]); return; }
       if (!res.ok && res.status !== 400) throw Error();
       const data = res.ok ? await res.json() : { result: null };
       const reply = data.reply && Array.isArray(data.reply.sources) ? data.reply as Reply : null;
-      setMsgs(m => [...m, { from: "bot", result: data.result as Result, reply }]);
+      setMsgs(m => [...m, { from: "bot", result: data.result as Result, reply, limited: data.limited === true && !data.result?.records?.length }]);
     } catch {
       setMsgs(m => [...m, { from: "bot", failed: true }]);
     } finally { setBusy(false); }
@@ -147,7 +148,7 @@ export default function AskBubble() {
         {msgs.map((m, i) => m.from === "me"
           ? <p key={i} className={css.me}><span className={css.hide}>{b.you}: </span>{m.text}</p>
           : <div key={i} className={css.bot}>
-            {m.failed ? b.error : m.reply && !m.result?.records.length ? <>
+            {m.failed ? b.error : m.limited ? b.limit : m.reply && !m.result?.records.length ? <>
               <p className={css.found}>{m.reply.text ? at("ask.byModel") : at("ask.fallback")}</p>
               {m.reply.text && <p className={css.answer}>{m.reply.text}</p>}
               <ul className={css.sources}>{m.reply.sources.slice(0, 4).map(s => <li key={s.n}>

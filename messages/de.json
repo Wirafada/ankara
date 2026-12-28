@@ -464,6 +464,7 @@
     "drag": "Zum Verschieben ziehen",
     "thinking": "Belege werden gesucht…",
     "error": "ANKARA ist nicht erreichbar. Bitte versuche es gleich noch einmal.",
+    "limit": "Das stündliche Fragenlimit ist erreicht. Versuche es gleich noch einmal oder frage nach einem Indikator und einer Region aus dem Archiv (z. B. karhutla Kalteng 2024).",
     "you": "Du"
   },
   "settings": {

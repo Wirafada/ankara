@@ -7,7 +7,7 @@ const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "
 
 export async function POST(req: Request) {
   const identifier = getClientIdentifier(req);
-  const limit = await checkRateLimit(identifier, "guest");
+  const limit = await checkRateLimit(identifier, "ai", "tanya");
 
   if (!limit.allowed) return tooMany(limit);
 
