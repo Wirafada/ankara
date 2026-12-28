@@ -37,7 +37,15 @@ export function lookup(input: string) {
     }
   }
   const extra = text.replace(/\b(berapa|berapakah|tahun|pada|di|untuk|provinsi|wilayah|nilai|luas|jumlah|data|tampilkan|saja|ha|sensus|hasil|dari|indeks)\b/g, "").trim();
-  if (extra || (!region && !species)) return null;
+  if (extra) return null;
+  if (!region && !species) {
+    // Topik saja ("karhutla"): tampilkan wilayah dengan nilai tertinggi pada periode terbaru yang tersedia.
+    const rows = data.rows.filter(row => row.indicator.startsWith(topic[2]) && row.region !== "Nasional" && (!year || row.period.slice(0, 4) === year));
+    const latest = rows.reduce((m, row) => row.period > m ? row.period : m, "");
+    const records = rows.filter(row => row.period === latest).sort((a, b) => b.value - a.value).slice(0, 10)
+      .map(row => ({ ...row, url: data.sources[row.sourceIndex] }));
+    return { kind: topic[0], records };
+  }
   const records = data.rows.filter(row =>
     row.indicator.startsWith(topic[2]) && (!region || row.region === region) &&
     (!species || row.indicator.toLowerCase().endsWith(species)) &&
