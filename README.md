@@ -106,8 +106,8 @@ Tangkapan layar: [Beranda](docs/poster/layar/01-beranda.png) · [Peta](docs/post
 | Peran | Untuk | Email | Kata sandi |
 | --- | --- | --- | --- |
 | Pengunjung | Semua halaman publik, Tanya ANKARA, dan simulasi agen + persetujuan di `/moderasi` | tanpa login | — |
-| Editor demo | `/kurasi`: menjalankan agen dan mengajukan draf | `wirafirdana+juri.editor@gmail.com` | `[TODO: diisi Wira]` |
-| Moderator demo | `/kurasi`: menyetujui atau menolak draf | `wirafirdana+juri.moderator@gmail.com` | `[TODO: diisi Wira]` |
+| Editor demo | `/kurasi`: menjalankan agen dan mengajukan draf | `wirafirdana+juri.editor@gmail.com` | `Akundemo1yangPenting` |
+| Moderator demo | `/kurasi`: menyetujui atau menolak draf | `wirafirdana+juri.moderator@gmail.com` | `AKunModer4torJuri` |
 
 Editor dan moderator sengaja dua akun berbeda: satu akun tidak bisa mengajukan sekaligus menyetujui. Halaman `/moderasi` memakai data contoh dan menyatakannya di halaman. Akun demo aktif sampai 19 Jan 2027.
 
