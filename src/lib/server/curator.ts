@@ -1,5 +1,5 @@
 import {generateText,stepCountIs,tool} from "ai";
-import {createGoogleGenerativeAI} from "@ai-sdk/google";
+import {withGemini,geminiModels} from "./gemini";
 import {z} from "zod";
 import {examine,search,check,type Task,type Report} from "../curation";
 import {getServiceRoleSupabaseClient} from "./supabase";
@@ -23,9 +23,8 @@ export async function staff(req:Request){
  return {db,actor,editor:writers.includes(actor)};
 }
 export async function run(input:Task):Promise<Report>{
- const model=process.env.ANKARA_GEMINI_MODEL,apiKey=process.env.GEMINI_API_KEY;
  const local=examine(input);
- if(!model||!apiKey)return {...local,engine:"local"};
+ if(!process.env.GEMINI_API_KEY||!geminiModels().length)return {...local,engine:"local"};
  let rows:ReturnType<typeof search>|undefined;
  let compared=false;
  let newsData:Awaited<ReturnType<typeof search_news>>|undefined;
@@ -33,10 +32,13 @@ export async function run(input:Task):Promise<Report>{
  let hotspotsData:Awaited<ReturnType<typeof get_hotspots>>|undefined;
  let airQualityData:Awaited<ReturnType<typeof get_air_quality>>|undefined;
  let credibilityData:Awaited<ReturnType<typeof classify_credibility>>|undefined;
- try{
+ // Satu batas 40 detik untuk semua model; status alat diulang dari awal di setiap model.
+ const ok=await withGemini("kurator",40000,async(model,_name,abortSignal)=>{
+  rows=undefined;compared=false;newsData=undefined;socialData=undefined;
+  hotspotsData=undefined;airQualityData=undefined;credibilityData=undefined;
   await generateText({
-   model:createGoogleGenerativeAI({apiKey})(model),prompt:t.prompt+" "+input.region+" "+input.period,
-   maxRetries:0,abortSignal:AbortSignal.timeout(20000),stopWhen:stepCountIs(7),
+   model,prompt:t.prompt+" "+input.region+" "+input.period,
+   maxRetries:0,abortSignal,stopWhen:stepCountIs(7),
    toolChoice:"required",
    prepareStep:()=>({
     activeTools:rows?
@@ -72,13 +74,8 @@ export async function run(input:Task):Promise<Report>{
       execute:async({claim,sources})=>{credibilityData=await classify_credibility(claim,sources,input.region,AbortSignal.timeout(10000));return credibilityData;}})
    }
   });
-  if(rows&&compared)return {...local,engine:"ai"};
-  console.warn("[kurator] model selesai tanpa alat wajib",{model,region:input.region,rows:Boolean(rows),compared});
- }catch(e){
-  // The model never supplies numbers, permissions or public text. Catat penyebab tanpa kunci.
-  const err=e as {name?:string;statusCode?:number;message?:string};
-  console.error("[kurator] gemini gagal",{model,region:input.region,name:err?.name,status:err?.statusCode,
-   message:String(err?.message??"").replace(apiKey,"***").slice(0,300)});
- }
+  return rows&&compared?true:null;
+ });
+ if(ok)return {...local,engine:"ai"};
  return {...local,engine:"fallback"};
 }

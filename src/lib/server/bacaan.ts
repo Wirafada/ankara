@@ -1,7 +1,7 @@
 /** Sumber bacaan di server: artikel kurasi statis + tabel `articles` (Supabase, migrasi 006)
  *  + Katalog tim data (ekspor publik portal, ANKARA_PORTAL_URL). Semua gagal-aman: bila satu sumber mati, sisanya tetap jalan. */
+import { withGemini } from "./gemini";
 import { generateText } from "ai";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { ARTICLES, sourceOf, type Article } from "@/app/baca/articles";
 import type { Aspect, Grade } from "@/app/atlas/data";
 import { provinces } from "@/app/atlas/data";
@@ -71,12 +71,10 @@ export async function allArticles(): Promise<Article[]> {
 
 /** Panggil Gemini dengan batas waktu; null bila tidak dikonfigurasi atau gagal. */
 export async function gemini(system: string, prompt: string, ms = 15000): Promise<string | null> {
-  const model = process.env.ANKARA_GEMINI_MODEL, apiKey = process.env.GEMINI_API_KEY;
-  if (!model || !apiKey) return null;
-  try {
-    const { text } = await generateText({ model: createGoogleGenerativeAI({ apiKey })(model), system, prompt, maxRetries: 0, abortSignal: AbortSignal.timeout(ms) });
+  return withGemini("gemini", ms, async (model, _name, abortSignal) => {
+    const { text } = await generateText({ model, system, prompt, maxRetries: 0, abortSignal });
     return text.trim() || null;
-  } catch { return null; }
+  });
 }
 export const jsonOf = <T,>(text: string | null): T | null => {
   if (!text) return null;

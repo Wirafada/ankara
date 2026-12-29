@@ -1,9 +1,9 @@
+import { withGemini } from "@/lib/server/gemini";
 import {connection} from "next/server";
 import {getServiceRoleSupabaseClient} from "@/lib/server/supabase";
 import {input,mediaType,regions,totals,type Entry} from "../../donasi/ledger";
 import {z} from "zod";
 import {generateText} from "ai";
-import {createGoogleGenerativeAI} from "@ai-sdk/google";
 
 const table="ankara_funds";
 const visible="id,region,category,amount,occurred,description,media,decided_at";
@@ -38,17 +38,15 @@ export async function GET(request: Request){
 
 // Only send controlled fields to Gemini. A model response cannot post money or publish content.
 async function suggest(region:string,category:number){
-  const apiKey=process.env.GEMINI_API_KEY,model=process.env.ANKARA_GEMINI_MODEL;
-  if(!apiKey||!model)return null;
-  try {
-    const result=await generateText({model:createGoogleGenerativeAI({apiKey})(model),
+  return withGemini("dana",5000,async(model,_name,abortSignal)=>{
+    const result=await generateText({model,
       prompt:"Pilih satu pemeriksaan terpenting untuk laporan di "+region+
         ". Kategori "+["penerimaan","habitat","air","edukasi","logistik"][category]+
         ". Jawab hanya 0 (referensi), 1 (biaya kegiatan) atau 2 (lokasi dan waktu).",
-      maxRetries:0,abortSignal:AbortSignal.timeout(5000)});
+      maxRetries:0,abortSignal});
     const value=result.text.trim();
     return /^[012]$/.test(value)?Number(value):null;
-  }catch{return null;}
+  });
 }
 export async function POST(request:Request){
   const token=request.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1];
