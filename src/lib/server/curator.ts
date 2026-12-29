@@ -73,6 +73,12 @@ export async function run(input:Task):Promise<Report>{
    }
   });
   if(rows&&compared)return {...local,engine:"ai"};
- }catch{/* The model never supplies numbers, permissions or public text. */}
+  console.warn("[kurator] model selesai tanpa alat wajib",{model,region:input.region,rows:Boolean(rows),compared});
+ }catch(e){
+  // The model never supplies numbers, permissions or public text. Catat penyebab tanpa kunci.
+  const err=e as {name?:string;statusCode?:number;message?:string};
+  console.error("[kurator] gemini gagal",{model,region:input.region,name:err?.name,status:err?.statusCode,
+   message:String(err?.message??"").replace(apiKey,"***").slice(0,300)});
+ }
  return {...local,engine:"fallback"};
 }
