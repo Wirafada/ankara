@@ -71,7 +71,8 @@ Salin `.env.example` menjadi `.env.local`, lalu isi:
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | Hanya di server, jangan di-commit |
 | `GEMINI_API_KEY` | API key Google AI Studio (Gemini) |
-| `ANKARA_GEMINI_MODEL` | Nama model Gemini yang dipakai |
+| `ANKARA_GEMINI_MODEL` | Nama model Gemini utama |
+| `ANKARA_GEMINI_FALLBACK_MODELS` | Opsional. Model cadangan bila model utama penuh/error, dipisah koma. Bawaan: `gemini-3.7-flash,gemini-3.5-flash-lite` |
 | `ANKARA_EDITOR_ID` | ID pengguna Supabase berperan editor (mengajukan draf). Boleh beberapa, dipisah koma |
 | `ANKARA_MODERATOR_ID` | ID pengguna berperan moderator (menyetujui). Boleh beberapa, dipisah koma; tidak boleh sama dengan editor |
 | `ANKARA_ADMIN_ID`, `ANKARA_REVIEWER_ID` | Peran pencatat dan peninjau dana |

@@ -1,6 +1,6 @@
+import { withGemini } from "@/lib/server/gemini";
 import { getServiceRoleSupabaseClient } from "./supabase";
 import { generateText } from "ai";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { CRITERIA } from "./bacaan";
 import { areas } from "../curation";
 
@@ -173,30 +173,16 @@ export async function classify_credibility(
     reasoning = "Tidak ada sumber yang dapat diverifikasi.";
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.ANKARA_GEMINI_MODEL;
-  
-  if (apiKey && model && sources.length > 0) {
-    try {
-      const prompt = `Analisis kredibilitas klaim berikut untuk ${region}:\n\nKlaim: "${claim}"\n\nSumber:\n${sources.map((s, i) => `${i + 1}. ${s.title} (${s.url})`).join("\n")}\n\n${CRITERIA}\n\nTentukan label (A/B/C/D) dan berikan alasan singkat (maks 200 kata). Format: LABEL: X\nALASAN: ...`;
-      
-      const result = await generateText({
-        model: createGoogleGenerativeAI({ apiKey })(model),
-        prompt,
-        maxRetries: 0,
-        abortSignal: signal ?? AbortSignal.timeout(10000),
-      });
-      
+  if (sources.length > 0) {
+    const prompt = `Analisis kredibilitas klaim berikut untuk ${region}:\n\nKlaim: "${claim}"\n\nSumber:\n${sources.map((s, i) => `${i + 1}. ${s.title} (${s.url})`).join("\n")}\n\n${CRITERIA}\n\nTentukan label (A/B/C/D) dan berikan alasan singkat (maks 200 kata). Format: LABEL: X\nALASAN: ...`;
+    const parsed = await withGemini("kredibilitas", 10000, async (model, _name, abortSignal) => {
+      const result = await generateText({ model, prompt, maxRetries: 0, abortSignal });
       const text = result.text.trim();
       const labelMatch = text.match(/LABEL:\s*([ABCD])/i);
       const reasonMatch = text.match(/ALASAN:\s*([\s\S]+)/i);
-      
-      if (labelMatch && reasonMatch) {
-        label = labelMatch[1].toUpperCase() as "A" | "B" | "C" | "D";
-        reasoning = reasonMatch[1].trim().slice(0, 280);
-      }
-    } catch {
-    }
+      return labelMatch && reasonMatch ? { label: labelMatch[1].toUpperCase() as "A" | "B" | "C" | "D", reasoning: reasonMatch[1].trim().slice(0, 280) } : null;
+    }, signal);
+    if (parsed) { label = parsed.label; reasoning = parsed.reasoning; }
   }
   
   return {

@@ -2,6 +2,7 @@ import {task} from "@/lib/curation";
 import {staff,run,answer,fail} from "@/lib/server/curator";
 import {z} from "zod";
 const schema=task.extend({version:z.number().int().min(0).max(1000000),note:z.string().trim().min(5).max(280)});
+export const maxDuration=60;
 export async function POST(req:Request){
  try{
   const user=await staff(req);
