@@ -11,13 +11,16 @@ export const fail=(status:number)=>answer({ok:false},status);
 export async function staff(req:Request){
  const token=req.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1];
  if(!token)return null;
- const writer=process.env.ANKARA_EDITOR_ID,moderator=process.env.ANKARA_MODERATOR_ID;
- if(!writer||!moderator||writer===moderator)throw Error();
+ // Boleh lebih dari satu ID per peran (dipisah koma), mis. akun tim + akun demo juri.
+ // Satu akun tidak boleh memegang dua peran: editor mengajukan, moderator yang menyetujui.
+ const ids=(v?:string)=>(v??"").split(",").map(x=>x.trim()).filter(Boolean);
+ const writers=ids(process.env.ANKARA_EDITOR_ID),moderators=ids(process.env.ANKARA_MODERATOR_ID);
+ if(!writers.length||!moderators.length||writers.some(w=>moderators.includes(w)))throw Error();
  const db=getServiceRoleSupabaseClient();
  const {data,error}=await db.auth.getUser(token);
  const actor=data.user?.id;
- if(error||!actor||![writer,moderator].includes(actor))return null;
- return {db,actor,editor:actor===writer};
+ if(error||!actor||(!writers.includes(actor)&&!moderators.includes(actor)))return null;
+ return {db,actor,editor:writers.includes(actor)};
 }
 export async function run(input:Task):Promise<Report>{
  const model=process.env.ANKARA_GEMINI_MODEL,apiKey=process.env.GEMINI_API_KEY;
