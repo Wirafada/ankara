@@ -75,8 +75,14 @@ export async function gemini(system: string, prompt: string, ms = 15000): Promis
   if (!model || !apiKey) return null;
   try {
     const { text } = await generateText({ model: createGoogleGenerativeAI({ apiKey })(model), system, prompt, maxRetries: 0, abortSignal: AbortSignal.timeout(ms) });
+    if (!text.trim()) console.warn("[gemini] jawaban kosong", { model });
     return text.trim() || null;
-  } catch { return null; }
+  } catch (e) {
+    // Catat penyebab tanpa membocorkan kunci: nama model, jenis error, status HTTP dan potongan pesan.
+    const err = e as { name?: string; statusCode?: number; message?: string };
+    console.error("[gemini] gagal", { model, name: err?.name, status: err?.statusCode, message: String(err?.message ?? "").replace(apiKey, "***").slice(0, 300) });
+    return null;
+  }
 }
 export const jsonOf = <T,>(text: string | null): T | null => {
   if (!text) return null;
