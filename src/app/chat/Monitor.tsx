@@ -6,6 +6,7 @@ import t from "../../../messages/kurasi.json";
 
 export default function Monitor({query,run}:{query:string;run:(q:string)=>void}){
  const [report,set]=useState<Report|null>();
+ const tasks=parseTask(query)?.period==="week"?t.weekTasks:t.tasks;
  useEffect(()=>{
   const ctl=new AbortController();
   fetch("/api/agent/ask",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -16,7 +17,7 @@ export default function Monitor({query,run}:{query:string;run:(q:string)=>void})
  },[query]);
  return <section style={{overflowWrap:"anywhere"}}>
  <h2>{t.plan}</h2>
- {t.tasks.map((s,i)=><div key={s}>{i+1}. {s}</div>)}
+ {tasks.map((s,i)=><div key={s}>{i+1}. {s}</div>)}
  {report?<><Evidence r={report}/>
  {report.window&&<button onClick={()=>run("Periksa karhutla "+report.region+" 2024")}>{t.try}</button>}
  <p>{t.store}</p></>:<p>{report===null?t.bad:t.busy}</p>}

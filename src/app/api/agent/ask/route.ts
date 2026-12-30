@@ -2,6 +2,7 @@ import {examine,task} from "@/lib/curation";
 import {answer,fail} from "@/lib/server/curator";
 import {lookup} from "@/app/chat/search";
 import {tanya} from "@/lib/server/tanya";
+import {dailyHotspots} from "@/lib/server/daily";
 import {checkRateLimit,getClientIdentifier,tooMany} from "@/lib/server/rate-limit";
 import {z} from "zod";
 
@@ -13,7 +14,11 @@ export async function POST(req:Request){
  if(!limit.allowed)return tooMany(limit);
  const body=await req.json().catch(()=>null);
  const parsed=task.safeParse(body);
- if(parsed.success)return answer({...examine(parsed.data),engine:"local"});
+ if(parsed.success){
+  const now=Date.now();
+  const daily=parsed.data.period==="week"?await dailyHotspots(parsed.data.region,now):null;
+  return answer({...examine(parsed.data,now,daily),engine:"local"});
+ }
  const q=z.object({query:z.string().trim().min(1).max(160)}).strict().safeParse(body);
  if(!q.success)return fail(400);
  const result=lookup(q.data.query);

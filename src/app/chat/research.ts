@@ -59,13 +59,18 @@ export function research(q:string, articles:Article[], deep:boolean) {
   ].map((s,i)=>({...s,n:i+1}));
 }
 
-export function supported(text:string|null, sources:ReturnType<typeof research>) {
-  if(!text?.trim() || /https?:|www\./i.test(text)) return false;
-  return text.split("\n").filter(x=>x.trim()).every(line=>{
+/** Simpan hanya baris yang setiap angkanya ada di sumber yang dikutip. Baris lain dibuang; null bila tak ada yang lolos. */
+export function supported(text:string|null, sources:ReturnType<typeof research>): string|null {
+  if(!text?.trim()) return null;
+  // Model kadang menggabungkan sitasi: [1·A, 2·A] → [1·A] [2·A].
+  const lines = text.replace(/\[(\d+·[AB](?:\s*[,;]\s*\d+·[AB])+)\]/g,(_,x:string)=>x.split(/\s*[,;]\s*/).map(y=>`[${y}]`).join(" ")).split("\n");
+  const kept = lines.map(x=>x.trim().replace(/^[*•-]\s+/,"")).filter(line=>{
+    if(!line || /https?:|www\./i.test(line)) return false;
     const refs = [...line.matchAll(/\[(\d+)·([AB])\]/g)];
     const plain = line.replace(/\[\d+·[AB]\]/g,"");
     if(!refs.length || /[\[\]]/.test(plain) || refs.some(m=>sources[+m[1]-1]?.label!==m[2])) return false;
     const numbers = refs.flatMap(m=>sources[+m[1]-1].title.match(/\d+(?:[.,]\d+)*/g)??[]);
     return (plain.match(/\d+(?:[.,]\d+)*/g)??[]).every(n=>numbers.some(x=>x.replace(",",".")===n.replace(",",".")));
   });
+  return kept.length?kept.join("\n"):null;
 }

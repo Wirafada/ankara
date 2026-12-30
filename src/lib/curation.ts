@@ -23,14 +23,20 @@ export function check(rows:ReturnType<typeof search>){
  const pct=(base:number)=>Number(((rows[4].value/base-1)*100).toFixed(2));
  return {median,annual:pct(rows[3].value),baseline:pct(median)};
 }
-export function examine(input:Task,now=Date.now()){
+/** Tujuh tanggal WIB terakhir, termasuk hari ini. */
+export const wibDays=(now=Date.now())=>Array.from({length:7},(_,i)=>new Date(now+7*3600000-(6-i)*86400000).toISOString().slice(0,10));
+/** Titik panas per hari. `null` berarti hari itu tidak terpantau, bukan nol titik. */
+export type Daily={days:{date:string;count:number|null}[];covered:number;total:number};
+export function examine(input:Task,now=Date.now(),found:Daily|null=null){
  const rows=search(input);
- const day=(n:number)=>new Date(now+7*3600000-n*86400000).toISOString().slice(0,10);
- const window=input.period==="week"?[day(6),day(0)]:null;
+ const dates=wibDays(now);
+ const window=input.period==="week"?[dates[0],dates[6]]:null;
+ const daily=window&&found?.covered?found:null;
  const comparison=window?null:check(rows);
- return {...input,window,rows,comparison,url:rows.length?evidence.sources[rows[0].sourceIndex]:null,
-    trace:["search_entries","check_period",...window?[]:["cross_check_sources"],...(comparison?["draft_entry"]:["hold"])],
-    status:window?"stale" as const:comparison?"ok" as const:"missing" as const};
+ return {...input,window,rows,comparison,daily,url:rows.length?evidence.sources[rows[0].sourceIndex]:null,
+    trace:["search_entries","check_period",...window?(daily?["get_hotspots"]:[]):["cross_check_sources"],...(comparison?["draft_entry"]:["hold"])],
+    status:window?(daily?(daily.covered===7?"daily" as const:"partial" as const):"stale" as const):comparison?"ok" as const:"missing" as const};
 }
-export type Report=ReturnType<typeof examine>&{engine:"ai"|"fallback"|"local"};
+/** Laporan lama di database belum punya `daily`. */
+export type Report=Omit<ReturnType<typeof examine>,"daily">&{daily?:Daily|null;engine:"ai"|"fallback"|"local"};
 export type Draft={region:Task["region"];version:number;status:"pending"|"approved"|"rejected";note:string;report:Report;reason?:string;actor?:string;created_at?:string};

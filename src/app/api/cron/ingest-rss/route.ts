@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { getServiceRoleSupabaseClient } from "@/lib/server/supabase";
+import { publishedAt } from "@/lib/server/rss-date";
 import { XMLParser } from "fast-xml-parser";
 
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
@@ -114,7 +115,7 @@ export async function POST(req: Request) {
           title: item.title.slice(0, 400),
           publisher: feed.publisher,
           kind: feed.kind,
-          published_at: item.pubDate && !Number.isNaN(Date.parse(item.pubDate)) ? new Date(item.pubDate).toISOString() : new Date().toISOString(),
+          published_at: publishedAt(item.pubDate, item.link),
         }));
 
         // Buang URL ganda dalam satu umpan dan tanggal yang tidak terbaca, supaya satu baris buruk tidak menggagalkan seluruh umpan.

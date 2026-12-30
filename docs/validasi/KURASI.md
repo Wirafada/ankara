@@ -1,7 +1,7 @@
 # Kurasi karhutla
 
 ## Jalur pembaca
-Buka /chat dan pilih “Pantau Kalteng 7 hari”. Tanggal dihitung menurut WIB termasuk hari ini. Arsip tahunan tidak memenuhi permintaan harian, sehingga sistem menahan klaim. Pilih “Periksa arsip 2024” untuk menghitung perubahan terhadap 2023 dan median 2020–2022. Jawa Barat juga memiliki lima pengamatan. DKI Jakarta hanya memiliki satu sehingga perbandingan ditahan. Hasil bersifat deskriptif. Pemeriksaan memakai satu seri BPS tanpa konfirmasi independen atau penarikan data langsung.
+Buka /chat dan pilih “Pantau Kalteng 7 hari”. Tanggal dihitung menurut WIB termasuk hari ini. Titik panas harian NASA FIRMS ditampilkan per hari. Hari tanpa data ditandai tidak terpantau, dan kesimpulan tren ditahan sampai tujuh hari lengkap. Bila tidak ada data harian sama sekali, sistem menahan klaim. Pilih “Periksa arsip 2024” untuk menghitung perubahan terhadap 2023 dan median 2020–2022. Jawa Barat juga memiliki lima pengamatan. DKI Jakarta hanya memiliki satu sehingga perbandingan ditahan. Hasil bersifat deskriptif. Pemeriksaan memakai satu seri BPS tanpa konfirmasi independen atau penarikan data langsung.
 
 POST /api/agent/ask menerima tugas region dan period atau pencarian query. Pengunjung memakai aturan lokal, tanpa biaya API model. Riwayat tamu tidak menyimpan teks pertanyaan. Tombol contoh untuk kurasi tersedia di Tanya ANKARA.
 
