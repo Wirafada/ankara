@@ -37,7 +37,7 @@ ANKARA (Angka Kesehatan Nusantara): web app Next.js yang mengubah berita, data t
 A Terverifikasi · B Dapat dipertanggungjawabkan · C Perlu verifikasi · D Tidak kredibel. Selalu simpan alasan + daftar sumber.
 
 ## Tools agen
-Kurator (`src/lib/server/curator.ts`): wajib `search_entries` lalu `cross_check_sources`, kemudian `search_news`, `fetch_social_posts`, `get_hotspots`, `get_air_quality`, `classify_credibility`. Draf masuk antrean moderator lewat `ankara_decide`; `send_report` wajib approval. Semua panggilan Gemini lewat `withGemini()` di `src/lib/server/gemini.ts` (model utama + cadangan).
+Kurator (`src/lib/server/curator.ts`): wajib `search_entries` lalu `cross_check_sources`, kemudian `search_news`, `fetch_social_posts`, `get_hotspots`, `get_air_quality`, `classify_credibility`. Draf masuk antrean moderator lewat `ankara_decide`; `send_report` wajib approval. Semua panggilan Gemini lewat `withGemini()` di `src/lib/server/gemini.ts` (model utama + cadangan). Pantauan 7 hari memakai titik panas harian dari `src/lib/server/daily.ts`; hari tanpa data = `null`, bukan 0.
 
 ## Sebelum membuka PR
 `npx tsc --noEmit -p .`, `npx eslint src --quiet`, `npx next build`, lalu `npx next start -p 3100` dan `NO_DB=1 BASE=http://localhost:3100 npm run -s test:api`. Rute yang dihapus atau diganti nama harus dicek pemakainya (gelembung Tanya ANKARA pernah mati karena `/api/agent/ask` terhapus).

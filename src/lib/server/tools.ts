@@ -13,15 +13,20 @@ export async function search_news(region: Region, keywords: string[], signal?: A
       .from("sources")
       .select("url, title, publisher, published_at")
       .eq("kind", "media")
-      .order("published_at", { ascending: false })
-      .limit(10)
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .limit(120)
       .abortSignal(signal ?? AbortSignal.timeout(5000));
 
     if (!error && data && data.length > 0) {
-      return data.map(s => ({
+      // Hanya judul yang menyebut wilayah atau kata kunci; judul yang menyebut wilayah didahulukan.
+      const has = (title: string | null, words: string[]) => words.some(w => (title ?? "").toLowerCase().includes(w.toLowerCase()));
+      const place = region === "Kalimantan Tengah" ? [region, "Kalteng"] : region === "Jawa Barat" ? [region, "Jabar"] : ["Jakarta"];
+      const local = data.filter(s => has(s.title, place));
+      const topic = data.filter(s => !has(s.title, place) && has(s.title, keywords));
+      return [...local, ...topic].slice(0, 10).map(s => ({
         title: s.title || "Berita lingkungan",
         url: s.url,
-        snippet: `${s.publisher || "Media"} - ${region}`,
+        snippet: `${s.publisher || "Media"} · ${has(s.title, place) ? region : "topik terkait, wilayah lain"}`,
         published: s.published_at?.slice(0, 10),
       }));
     }
@@ -78,7 +83,7 @@ export async function get_hotspots(region: Region, days: number = 7, signal?: Ab
 
     if (error || !data) return { count: 0, confidence_high: 0 };
 
-    const confidenceHigh = data.filter(h => h.confidence === "high" || h.confidence === "nominal").length;
+    const confidenceHigh = data.filter(h => ["h", "high", "n", "nominal"].includes(String(h.confidence).toLowerCase())).length;
     const latest = data[0]?.acq_time?.slice(0, 10);
 
     return { count: count ?? data.length, confidence_high: confidenceHigh, latest };

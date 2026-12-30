@@ -5,6 +5,7 @@ import { checkRateLimit, getClientIdentifier, tooMany } from "@/lib/server/rate-
 const input = z.object({ q: z.string().trim().min(2).max(300), deep: z.boolean().default(false) });
 const json = (d: unknown, s = 200) => Response.json(d, { status: s, headers: { "Cache-Control": "no-store" } });
 
+export const maxDuration = 40;
 export async function POST(req: Request) {
   const identifier = getClientIdentifier(req);
   const limit = await checkRateLimit(identifier, "ai", "tanya");

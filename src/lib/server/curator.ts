@@ -1,5 +1,6 @@
 import {generateText,stepCountIs,tool} from "ai";
-import {withGemini,geminiModels} from "./gemini";
+import {withGemini,geminiModels,QUICK} from "./gemini";
+import {dailyHotspots} from "./daily";
 import {z} from "zod";
 import {examine,search,check,type Task,type Report} from "../curation";
 import {getServiceRoleSupabaseClient} from "./supabase";
@@ -23,10 +24,13 @@ export async function staff(req:Request){
  return {db,actor,editor:writers.includes(actor)};
 }
 export async function run(input:Task):Promise<Report>{
- const local=examine(input);
+ const now=Date.now();
+ const local=examine(input,now,input.period==="week"?await dailyHotspots(input.region,now):null);
  if(!process.env.GEMINI_API_KEY||!geminiModels().length)return {...local,engine:"local"};
  let rows:ReturnType<typeof search>|undefined;
  let compared=false;
+ /** Alat yang benar-benar dipanggil model, untuk jejak yang dilihat moderator. */
+ let called:string[]=[];
  let newsData:Awaited<ReturnType<typeof search_news>>|undefined;
  let socialData:Awaited<ReturnType<typeof fetch_social_posts>>|undefined;
  let hotspotsData:Awaited<ReturnType<typeof get_hotspots>>|undefined;
@@ -34,9 +38,13 @@ export async function run(input:Task):Promise<Report>{
  let credibilityData:Awaited<ReturnType<typeof classify_credibility>>|undefined;
  // Satu batas 40 detik untuk semua model; status alat diulang dari awal di setiap model.
  const ok=await withGemini("kurator",40000,async(model,_name,abortSignal)=>{
-  rows=undefined;compared=false;newsData=undefined;socialData=undefined;
+  rows=undefined;compared=false;called=[];newsData=undefined;socialData=undefined;
   hotspotsData=undefined;airQualityData=undefined;credibilityData=undefined;
+  const wanted=()=>rows!==undefined&&compared;
+  try{
   await generateText({
+   providerOptions:QUICK,
+   onStepFinish:({toolResults})=>{called.push(...toolResults.map(x=>x.toolName));},
    model,prompt:t.prompt+" "+input.region+" "+input.period,
    maxRetries:0,abortSignal,stopWhen:stepCountIs(7),
    toolChoice:"required",
@@ -74,8 +82,13 @@ export async function run(input:Task):Promise<Report>{
       execute:async({claim,sources})=>{credibilityData=await classify_credibility(claim,sources,input.region,AbortSignal.timeout(10000));return credibilityData;}})
    }
   });
-  return rows&&compared?true:null;
+  }catch(e){
+   // Dua alat wajib sudah selesai: alat tambahan yang gagal atau kehabisan waktu tidak membatalkan pemeriksaan.
+   if(!wanted())throw e;
+   console.warn("[kurator] berhenti setelah alat wajib",{called,name:(e as Error)?.name});
+  }
+  return wanted()?true:null;
  });
- if(ok)return {...local,engine:"ai"};
+ if(ok)return {...local,trace:[...called,local.comparison?"draft_entry":"hold"],engine:"ai"};
  return {...local,engine:"fallback"};
 }

@@ -14,7 +14,9 @@ for(const q of ["IKU Jakarta 1990","karhutla di Australia","IKU Jakarta hari ini
 for(const q of ["Berita orangutan Kalteng","Karhutla Kalteng 2023","Pelepasliaran owa jawa","Apa berita karhutla terbaru di Kalimantan Tengah?"])assert.ok(find(q).length>0,q);
 assert.ok(find("IKU Papua Barat Daya 2024").every(x=>x.title.includes("Papua Barat Daya")));
 assert.ok(supported("IKU Jakarta tahun 2024 [1·A]",pair));
-for(const a of ["IKU 900 [1·A]","IKU [9·A]","IKU [1·B]","Tanpa sitasi","Fakta [1·A]\nTanpa bukti","https://example.org [1·A]"])assert.equal(supported(a,pair),false);
+for(const a of ["IKU 900 [1·A]","IKU [9·A]","IKU [1·B]","Tanpa sitasi","https://example.org [1·A]"])assert.equal(supported(a,pair),null);
+assert.equal(supported("* IKU Jakarta 72,59 poin [1·A]\nTanpa bukti\nSelisih 11,09 poin [1·A] [2·A]",pair),"IKU Jakarta 72,59 poin [1·A]");
+assert.equal(supported("Angka tahun 2024 [1·A, 2·A]",pair),"Angka tahun 2024 [1·A] [2·A]");
 assert.equal(usable("rapikan","Luas 10 ha","Luas 100 ha"),false);
 assert.equal(usable("rapikan","Luas  10 ha","Luas 10 ha"),true);
 console.log("Evidence and draft checks passed");
