@@ -15,6 +15,7 @@ POST /api/agent/ask menerima tugas region dan period atau pencarian query. Pengu
 ## Pengujian
 - npm run typecheck, npm run lint, npm run build
 - node --import tsx scripts/check-curation.ts menguji dua periode, data tak lengkap, unit, duplikat tahun, perubahan wilayah cakupan, respons model sintetis dan kegagalan model.
+- node --import tsx scripts/check-titik-panas.ts menguji ringkasan titik panas halaman Karhutla: hari WIB, titik ganda, hari tidak terpantau.
 - Pasang @electric-sql/pglite@0.6.3 sebagai dependensi uji sementara (npm install --no-save --package-lock=false @electric-sql/pglite@0.6.3). Jalankan node --import tsx scripts/check-review.mjs. Tes memakai PGlite dan transport Auth/PostgREST tiruan tanpa kredensial asli.
 - Jalankan build tanpa konfigurasi layanan di port 3188 dan python scripts/curation.py dengan Playwright Chromium. Opsional atur CHROMIUM dan ANKARA_URL. Ulangi scripts/guest.py dan scripts/karhutla.py.
 - Sebelum rilis, uji akun staging asli, rotasi sesi, konsistensi dua petugas bersamaan, pemulihan koneksi, pembatasan biaya serta laju pengajuan, dan akses melalui perangkat fisik. Uji juga skenario kuota habis. Hasil lokal tidak menjamin kesiapan produksi.

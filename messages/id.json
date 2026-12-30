@@ -1425,6 +1425,31 @@
     "liveHint": "Dihitung otomatis dari {sources}. Cakupan {cov}% indikator aspek ini; indikator lain belum punya data.",
     "liveSome": "Data langsung di {n} provinsi ({sources}); provinsi lain masih contoh.",
     "liveNone": "Belum ada data langsung untuk aspek ini.",
-    "liveNote": "Rata-rata {n} provinsi dari {sources}."
+    "liveNote": "Rata-rata {n} provinsi dari {sources}.",
+    "fireLive": {
+      "country": "Titik panas di Indonesia, 7 hari terakhir",
+      "kal": "Titik panas di Kalimantan, 7 hari terakhir",
+      "covered": "NASA FIRMS · {n} dari 7 hari terpantau",
+      "loading": "Memuat titik panas…",
+      "error": "Data titik panas belum bisa dimuat. Coba lagi beberapa saat lagi.",
+      "empty": "Belum ada hari yang terpantau dalam 7 hari terakhir.",
+      "mapTitle": "Kalimantan, 7 hari terakhir",
+      "mapLead": "Titik oranye = titik panas dari satelit VIIRS NOAA-20. Ketuk provinsi untuk profilnya.",
+      "mapAria": "Peta {n} titik panas di Kalimantan dalam 7 hari terakhir",
+      "daily": "Seluruh Indonesia per hari",
+      "points": "{n} titik",
+      "unseen": "tidak terpantau",
+      "caveat": "Titik panas adalah deteksi satelit, bukan jumlah kebakaran atau luas terbakar. Awan dan asap bisa menutupi api. Data diambil sekali sehari, jadi hari ini belum lengkap.",
+      "tableTitle": "Titik panas di 38 provinsi",
+      "tableLead": "Cari, saring, urutkan, dan buka rincian setiap provinsi: pejabat yang bertanggung jawab dan berita yang disaring AI.",
+      "caption": "Tabel titik panas per provinsi, 7 hari terakhir",
+      "trend": "Per hari",
+      "tableNote": "Provinsi ditentukan dari ibu kota provinsi terdekat, jadi titik di dekat batas provinsi bisa meleset. Garis terputus berarti hari itu tidak terpantau.",
+      "burnedTag": "Tahun ke tahun",
+      "burnedTitle": "Luas terbakar di Kalimantan Tengah",
+      "burnedAria": "Grafik batang luas terbakar di Kalimantan Tengah, 2020 sampai 2024",
+      "ha": "ha",
+      "newsError": "Berita belum bisa dimuat."
+    }
   }
 }

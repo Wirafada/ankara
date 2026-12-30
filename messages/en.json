@@ -1401,6 +1401,31 @@
     "liveHint": "Computed automatically from {sources}. Covers {cov}% of this aspect's indicators; the rest have no data yet.",
     "liveSome": "Live data in {n} provinces ({sources}); other provinces are still samples.",
     "liveNone": "No live data for this aspect yet.",
-    "liveNote": "Average of {n} provinces from {sources}."
+    "liveNote": "Average of {n} provinces from {sources}.",
+    "fireLive": {
+      "country": "Hotspots in Indonesia, last 7 days",
+      "kal": "Hotspots in Kalimantan, last 7 days",
+      "covered": "NASA FIRMS · {n} of 7 days observed",
+      "loading": "Loading hotspots…",
+      "error": "Hotspot data could not be loaded. Please try again shortly.",
+      "empty": "No observed days in the last 7 days yet.",
+      "mapTitle": "Kalimantan, last 7 days",
+      "mapLead": "Orange dots are hotspots from the VIIRS NOAA-20 satellite. Tap a province for its profile.",
+      "mapAria": "Map of {n} hotspots in Kalimantan in the last 7 days",
+      "daily": "All of Indonesia, by day",
+      "points": "{n} hotspots",
+      "unseen": "not observed",
+      "caveat": "Hotspots are satellite detections, not a count of fires or burned area. Clouds and smoke can hide fires. Data is fetched once a day, so today is incomplete.",
+      "tableTitle": "Hotspots in 38 provinces",
+      "tableLead": "Search, filter, sort, and open details for each province: responsible officials and AI-filtered news.",
+      "caption": "Hotspots by province, last 7 days",
+      "trend": "By day",
+      "tableNote": "Provinces are assigned by the nearest provincial capital, so points near a border may be off. A broken line means the day was not observed.",
+      "burnedTag": "Year by year",
+      "burnedTitle": "Burned area in Central Kalimantan",
+      "burnedAria": "Bar chart of burned area in Central Kalimantan, 2020 to 2024",
+      "ha": "ha",
+      "newsError": "News could not be loaded."
+    }
   }
 }

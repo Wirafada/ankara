@@ -6,71 +6,40 @@
 import type { Grade } from "./data";
 
 /* ───────── 10 · Isu Karhutla ───────── */
+/** Hanya angka yang sudah punya sumber. Titik panas dibaca langsung dari /api/titik-panas. */
 export const FIRE = {
   stats: [
-    { v: "±1,65 jt ha", k: "Lahan terbakar di Indonesia, 2019", src: "KLHK [cek angka]" },
-    { v: "±2,6 jt ha", k: "Lahan terbakar di Indonesia, 2015", src: "KLHK [cek angka]" },
-    { v: "[angka]", k: "Titik panas Kalimantan minggu ini", src: "NASA FIRMS / SiPongi" },
-    { v: "[angka]", k: "Warga terdampak asap tahun ini", src: "BNPB / Dinkes" },
+    { v: "1,65 juta ha", k: "Lahan terbakar di Indonesia, 2019", src: "SiPongi KLHK, lewat ANTARA", url: "https://jambi.antaranews.com/berita/526801/klhk-jumlah-titik-panas-dan-luas-karhutla-terus-menurun" },
+    { v: "2,61 juta ha", k: "Lahan terbakar di Indonesia, 2015", src: "SiPongi KLHK, lewat Mongabay", url: "https://mongabay.co.id/2019/10/22/kebakaran-hutan-dan-lahan-sampai-september-2019-hampir-900-ribu-hektar/" },
   ],
-  victims: [
-    { label: "Manusianya.", note: "Warga menghirup asap berminggu-minggu.", src: "BNPB, Kemenkes, Dinkes provinsi",
-      rows: [["Warga terpapar asap", "[angka]"], ["Kasus ISPA", "[angka]"], ["Petugas & relawan gugur", "[angka]"], ["Desa terdampak", "[angka]"]] },
-    { label: "Hutannya.", note: "Gambut terbakar bisa membara di bawah tanah.", src: "KLHK SiPongi, BRGM",
-      rows: [["Luas terbakar tahun ini", "[ha]"], ["Porsi lahan gambut", "[%]"], ["Kawasan konservasi terbakar", "[ha]"], ["Sudah dipulihkan", "[ha]"]] },
-    { label: "Satwanya.", note: "Orangutan kehilangan rumahnya.", src: "BKSDA, lembaga penyelamat satwa",
-      rows: [["Orangutan diselamatkan", "[angka]"], ["Satwa ditemukan mati", "[angka]"], ["Habitat hilang", "[ha]"], ["Spesies terdampak", "[angka]"]] },
-  ],
+  /** Luas terbakar Kalimantan Tengah (ha), sama dengan baris 184–188 di chat/evidence.json. */
+  burned: {
+    rows: [["2020", 7681], ["2021", 3653], ["2022", 1554], ["2023", 165896.44], ["2024", 11459.89]] as [string, number][],
+    src: "BPS, Statistik Lingkungan Hidup Indonesia 2025, Tabel 2.1.20",
+    url: "https://web-api.bps.go.id/download.php?f=TPmTntTLOVs25zkVh5xst3kvQkdPWENxdDdFUjZDUkNkZ00vREdkNkx6aHdtQXVxdjlZWXJ6RlZlRnJTZjdCMVVRdUlGeUs5R245UTM3bWZiRkVDUUdXTkdBNjMrb21iYVJyY1B4NFNLMnl1N2FmeG1mb2J3ZFVVaUd6UXh5L3BYUWtuSGxnNnBTRDhiRWtlME93anBEZmxreWdSTWdVc3ZsSXlDU2pYRDRYL1o1RmZUUE5oTDdPUVE0bnk2M1FSWlRtU3BXRlFtcVVld3Vob2FIRWhmWENIVFJDZ1RaQkpLSGcwQWhwSXZ2ZEUrS0NVbkcxTnBQaXhFalFDekdGSnNFbTJPOEdESkF5aW90NWFaU0JmVk13OUN1UmdMc0tQZ1laN1ZnPT0%3D#page=116",
+  },
   impacts: [
-    { k: "Kesehatan", v: "[jumlah kasus ISPA]", d: "Asap memicu ISPA, iritasi mata, dan memperberat asma. Anak dan lansia paling rentan.", src: "Kemenkes / Dinkes" },
-    { k: "Ekonomi", v: "±US$5,2 miliar", d: "Perkiraan kerugian karhutla 2019: pertanian, kehutanan, transportasi, perdagangan.", src: "Bank Dunia 2019 [cek]" },
-    { k: "Iklim", v: "[juta ton CO₂e]", d: "Gambut menyimpan karbon ribuan tahun. Saat terbakar, emisinya melonjak.", src: "KLHK / CAMS" },
-    { k: "Pendidikan", v: "[hari sekolah libur]", d: "Sekolah diliburkan atau belajar dari rumah saat ISPU berbahaya.", src: "Dinas Pendidikan" },
-    { k: "Transportasi", v: "[penerbangan batal]", d: "Jarak pandang turun, bandara dan sungai terganggu.", src: "Kemenhub / bandara" },
-  ],
-  months: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
-  hotspots: [40, 25, 60, 55, 90, 160, 420, 1250, 2100, 1600, 380, 70],
-  weather: [
-    { k: "Curah hujan 30 hari", v: "[mm] · di bawah normal", s: 2 },
-    { k: "Kelembapan siang", v: "[%]", s: 3 },
-    { k: "Angin dominan", v: "[arah] · [km/jam]", s: 1 },
-    { k: "ISPU Palangka Raya", v: "[angka] · [kategori]", s: 4 },
-  ],
+    { k: "Kesehatan", v: "> 900.000 orang", d: "Melaporkan gangguan pernapasan akibat asap karhutla 2019. Anak dan lansia paling rentan.", src: "Bank Dunia, lewat Forum Ekonomi Dunia", url: "https://weforum.org/stories/2019/12/world-bank-says-indonesia-forest-fires-cost-5-2-bln-in-economic-losses" },
+    { k: "Ekonomi", v: "US$5,2 miliar", d: "Perkiraan kerusakan dan kerugian ekonomi karhutla 2019, setara 0,5% PDB.", src: "Bank Dunia, lewat Mongabay", url: "https://news.mongabay.com/2019/12/indonesia-fires-cost-nation-5-billion-this-year-world-bank" },
+    { k: "Iklim", d: "Gambut menyimpan karbon ribuan tahun. Saat terbakar, emisinya melonjak." },
+    { k: "Pendidikan", d: "Sekolah diliburkan atau belajar dari rumah saat ISPU berbahaya." },
+    { k: "Transportasi", d: "Jarak pandang turun, bandara dan sungai terganggu." },
+  ] as { k: string; v?: string; d: string; src?: string; url?: string }[],
   animals: ["orangutan-kalimantan", "enggang-gading", "bekantan", "beruang-madu", "pesut-mahakam"],
   policy: [
     ["2014", "PP No. 71 Tahun 2014 jo. PP No. 57 Tahun 2016 tentang Perlindungan dan Pengelolaan Ekosistem Gambut", "Mengatur batas muka air gambut dan larangan membuka gambut lindung.", "JDIH Setneg / KLHK"],
     ["2016", "Badan Restorasi Gambut (Perpres No. 1 Tahun 2016), kemudian BRGM (Perpres No. 120 Tahun 2020)", "Mengoordinasikan pembasahan, penanaman kembali, dan pemberdayaan warga di lahan gambut.", "JDIH Setneg"],
     ["2019", "Inpres No. 5 Tahun 2019 tentang penghentian izin baru di hutan alam primer dan lahan gambut", "Membuat moratorium izin baru di hutan primer dan gambut menjadi permanen.", "JDIH Setneg"],
     ["2020", "Inpres No. 3 Tahun 2020 tentang Penanggulangan Kebakaran Hutan dan Lahan", "Membagi tugas pencegahan, pemadaman, dan pemulihan antarkementerian dan pemda.", "JDIH Setneg"],
-    ["Rutin", "Manggala Agni, patroli terpadu, dan teknologi modifikasi cuaca", "Brigade pemadam KLHK, patroli bersama TNI/Polri/MPA, serta hujan buatan saat kemarau.", "KLHK, BRIN/BMKG [rincian dicek]"],
-    ["Rutin", "Penegakan hukum terhadap pembakar lahan", "Gugatan perdata dan pidana terhadap korporasi dan perorangan. Nilai putusan dan eksekusinya dirangkum dari data resmi.", "Gakkum KLHK, Direktori Putusan MA [cek]"],
+    ["Rutin", "Manggala Agni, patroli terpadu, dan teknologi modifikasi cuaca", "Brigade pemadam KLHK, patroli bersama TNI/Polri/MPA, serta hujan buatan saat kemarau.", "KLHK, BRIN/BMKG"],
+    ["Rutin", "Penegakan hukum terhadap pembakar lahan", "Gugatan perdata dan pidana terhadap korporasi dan perorangan.", "Gakkum KLHK, Direktori Putusan MA"],
   ],
-  rubric: [["Regulasi", "Apakah aturannya lengkap?", 82], ["Pencegahan", "Apakah titik panas & luas terbakar turun?", 58], ["Penegakan hukum", "Apakah putusan dieksekusi?", 41], ["Transparansi data", "Apakah data terbuka dan mutakhir?", 66], ["Pemulihan", "Berapa gambut yang sudah pulih?", 49]] as [string, string, number][],
-  news: [
-    ["A", "Titik panas melonjak di gambut Kalimantan Tengah", "2 jam lalu · [Media nasional]", "Data satelit mencatat lonjakan titik panas sepekan terakhir. Agen ANKARA mencocokkan data satelit dengan dua laporan media sebelum memberi label A."],
-    ["B", "Sekolah di Palangka Raya kembali belajar dari rumah", "1 hari lalu · [Media lokal]", "Dinas pendidikan menghentikan sementara tatap muka saat ISPU masuk kategori berbahaya."],
-    ["B", "Pengadilan perintahkan perusahaan bayar ganti rugi lahan terbakar", "4 hari lalu · [Media nasional]", "Putusan perdata atas gugatan pemerintah terhadap pemegang konsesi. Status eksekusi dipantau ANKARA."],
-    ["D", "Video \"hujan abu di Jakarta karena Kalimantan\" menyesatkan", "cek fakta · [Unggahan viral]", "Video lama dari peristiwa lain diunggah ulang dengan keterangan keliru. ANKARA memberi label D dan menautkan sumber asli."],
-  ] as [Grade, string, string, string][],
   solve: [
     ["Warga", ["Jangan membuka lahan dengan cara membakar.", "Laporkan asap atau api sekecil apa pun ke posko atau lewat ANKARA.", "Bergabung dengan Masyarakat Peduli Api (MPA) desa."]],
     ["Pemerintah", ["Jaga muka air gambut lewat sekat kanal (pembasahan).", "Tegakkan dan eksekusi putusan terhadap pembakar lahan.", "Buka data titik panas dan izin konsesi secara real-time."]],
     ["Perusahaan", ["Siapkan regu dan alat pemadam di setiap konsesi.", "Pulihkan gambut yang rusak di area izinnya.", "Laporkan titik panas di konsesi secara terbuka."]],
     ["Kamu", ["Bagikan info terverifikasi, jangan hoaks.", "Ikut aksi relawan atau donasi lewat mitra resmi.", "Pilih produk dengan sertifikasi bebas deforestasi."]],
   ] as [string, string[]][],
-  actions: [
-    ["k1", "Sabtu, 27 Des 2026", "Patroli pencegahan bersama MPA", "Desa [nama], Pulang Pisau · titik kumpul posko desa", "12 dari 20 kursi"],
-    ["k2", "Minggu, 28 Des 2026", "Tanam ulang di lahan gambut bekas terbakar", "Bersama kelompok tani setempat · bibit disediakan", "35 dari 50 kursi"],
-    ["k3", "Setiap hari", "Posko kesehatan & bagi masker", "Palangka Raya · butuh relawan tenaga kesehatan", "terbuka"],
-    ["k4", "Daring", "Relawan cek fakta ANKARA", "Bantu memverifikasi laporan karhutla dari rumah", "terbuka"],
-  ],
-  timeline: [
-    ["Jul", "Kemarau mulai, muka air gambut turun di bawah −40 cm [contoh]"],
-    ["Agu", "Titik panas naik tajam di Pulang Pisau & Kapuas [contoh]"],
-    ["Sep", "Status siaga darurat provinsi; sekolah belajar dari rumah [contoh]"],
-    ["Okt", "Hujan buatan & pemadaman udara; ISPU turun bertahap [contoh]"],
-    ["Nov", "Musim hujan; evaluasi & penegakan hukum dimulai [contoh]"],
-  ],
 };
 
 /* ───────── 11 · Ekonomi ───────── */
