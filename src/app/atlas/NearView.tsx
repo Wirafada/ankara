@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowRight, EyeOff, LocateFixed, Send } from "lucide-react";
 import Menu from "../guest/Menu";
 import { getPrefs, usePrefs } from "../ui/prefs";
-import { useLive } from "./live";
+import { liveOf, useLive } from "./live";
 import { useT } from "../ui/locale";
 import { track } from "../ui/history";
 import "../../../public/aset/tema/theme.css";
@@ -44,7 +44,7 @@ function popular(): string[] {
 }
 
 export default function NearView() {
-  useLive();
+  const live = useLive();
   const t = useT("atlas");
   const prefs = usePrefs();
   const [slug, setSlug] = useState<string | null>(null);
@@ -69,10 +69,10 @@ export default function NearView() {
   const avg = P ? Math.round(ASPECTS.reduce((s, a) => s + health(P.slug, a.key), 0) / ASPECTS.length) : 0;
   const near = useMemo(() => {
     if (!P) return [];
-    return ASPECTS.flatMap(a => a.events.map(([s, text]) => ({ a, p: bySlug(s)!, text })))
+    return ASPECTS.flatMap(a => a.events.filter(([s]) => !liveOf(s, a.key)).map(([s, text]) => ({ a, p: bySlug(s)!, text })))
       .map(e => ({ ...e, d: Math.hypot(e.p.cx - P.cx, e.p.cy - P.cy) * 5.3 }))
       .sort((x, y) => x.d - y.d).slice(0, 4);
-  }, [P]);
+  }, [P, live]); // eslint-disable-line react-hooks/exhaustive-deps -- `live` berubah saat skor langsung tiba
   const ranked = provinces.map(p => ({ p, v: Math.round(ASPECTS.reduce((s, a) => s + health(p.slug, a.key), 0) / ASPECTS.length), d: (p.slug.length * 7 % 15) - 7 }));
   const board = (tab === 0 ? [...ranked].sort((a, b) => b.v - a.v) : tab === 1 ? [...ranked].sort((a, b) => a.v - b.v) : [...ranked].sort((a, b) => Math.abs(b.d) - Math.abs(a.d))).slice(0, 5);
 
@@ -138,7 +138,7 @@ export default function NearView() {
       <div className={css.cards}>{ASPECTS.map(a => { const v = health(P.slug, a.key), lv = level(100 - v); return <Link prefetch={false} key={a.key} href={"/bidang/" + a.key} className={css.card}>
         <div className={css.cardTop}><span className={css.icon} style={{ background: `linear-gradient(150deg,${a.scene[0]},${a.scene[1]})` }}><AspectIcon k={a.key} color="#fff"/></span><Status level={lv}/></div>
         <h3>{a.label}</h3><div className={css.score}><b>{v}</b><span className={css.muted}>/ 100</span></div>
-        <p className={css.muted}>{a.rows(100 - v)[0].join(": ")}</p></Link>; })}</div>
+        {!liveOf(P.slug, a.key) && <p className={css.muted}>{a.rows(100 - v)[0].join(": ")}</p>}</Link>; })}</div>
       <div className={css.two} style={{ marginTop: 14 }}>
         <div className={css.panel}><span className={css.tag}>{t("near.closest")}</span>
           <ul className={css.signs} style={{ marginTop: 8 }}>{near.map(e => <li key={e.a.key + e.p.slug}><AspectIcon k={e.a.key} size={18}/><span><b>{e.p.name}</b> · {e.text}<br/>

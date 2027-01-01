@@ -27,7 +27,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
   useEffect(() => { void track("view", entry); }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
   useLive();
   const avg = Math.round(ASPECTS.reduce((s, a) => s + health(slug, a.key), 0) / ASPECTS.length);
-  const events = ASPECTS.flatMap(a => a.events.filter(([s]) => s === slug).map(([, text]) => ({ a, text })));
+  const events = ASPECTS.flatMap(a => liveOf(slug, a.key) ? [] : a.events.filter(([s]) => s === slug).map(([, text]) => ({ a, text })));
   const news = ASPECTS.flatMap(a => a.news.filter(n => n.place === p.name).map(n => ({ ...n, a })));
   const neighbours = provinces.filter(x => x.island === p.island && x.slug !== slug);
   const [x0, y0, x1, y1] = p.box;
@@ -70,7 +70,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
             <h3>{a.label}</h3>
             <div className={css.score}><b>{v}</b><span className={css.muted}>/ 100</span>{(() => { const c = liveOf(slug, a.key); return c ? <Live sources={c.src} cov={c.cov}/> : null; })()}</div>
             <div className={css.bar}><i style={{ width: v + "%", background: STATUS_COLOR[lv] }}/></div>
-            <dl className={css.rows}>{a.rows(100 - v).map(([l, val]) => <div key={l}><dt>{l}</dt><dd>{val}</dd></div>)}</dl>
+            {!liveOf(slug, a.key) && <dl className={css.rows}>{a.rows(100 - v).map(([l, val]) => <div key={l}><dt>{l}</dt><dd>{val}</dd></div>)}</dl>}
             <Link prefetch={false} className={css.link} href={"/bidang/" + a.key}>{t("openField", { aspect: a.short })} <ArrowRight size={15} aria-hidden="true"/></Link>
           </article>;
         })}
@@ -84,7 +84,7 @@ export default function ProvinceView({ slug }: { slug: string }) {
           <i className={css.muted}>{animal.latin}</i><br/><small>{IUCN[animal.iucn]} · {animal.habitat}</small></span>
       </Link>}
       <div className={css.panel}>
-        <span className={css.tag}>{t("events")}</span>
+        <span className={css.tag}>{t("events")}</span> {events.length > 0 && <Sample/>}
         {events.length ? <ul className={css.signs} style={{ marginTop: 10 }}>
           {events.map(({ a, text }) => <li key={a.key + text}><AspectIcon k={a.key} size={18}/><span><b>{a.short}</b> · {text}</span></li>)}
         </ul> : <p className={css.muted} style={{ marginTop: 10 }}>{t("noEvents")}</p>}

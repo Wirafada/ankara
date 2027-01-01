@@ -113,7 +113,8 @@ export default function MapView() {
     setZoom(z);
   };
 
-  const pins = A.events.map(([slug, text]) => ({ p: provinces.find(x => x.slug === slug)!, text })).filter(x => x.p);
+  // Kejadian masih data contoh: jangan tampil di samping skor langsung karena isinya bisa bertentangan.
+  const pins = liveCount(k) >= provinces.length ? [] : A.events.map(([slug, text]) => ({ p: provinces.find(x => x.slug === slug)!, text })).filter(x => x.p);
   const visible = zoom === 1 ? provinces : provinces.filter(p => p.island === island);
   const ranked = [...visible].sort((a, b) => health(a.slug, k) - health(b.slug, k));
   const animal = prov ? animalOf(prov.slug) : undefined;
@@ -218,8 +219,8 @@ export default function MapView() {
           <div className={css.panel}>
             <div className={css.cardTop}><span className={css.tag}>{A.label}</span><Status level={lvl(prov.slug)}/></div>
             <p style={{ font: "700 34px/1.2 var(--font-judul)", margin: "6px 0" }}>{health(prov.slug, k)}<span className={css.muted} style={{ fontSize: 15 }}> / 100</span> {(() => { const c = liveOf(prov.slug, k); return c ? <Live sources={c.src} cov={c.cov}/> : <Sample/>; })()}</p>
-            <dl className={css.rows}>{A.rows(100 - health(prov.slug, k)).map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
-            {pins.find(x => x.p.slug === prov.slug) && <p style={{ marginTop: 10 }}><b>{t("event")}:</b> {pins.find(x => x.p.slug === prov.slug)!.text}</p>}
+            {!liveOf(prov.slug, k) && <dl className={css.rows}>{A.rows(100 - health(prov.slug, k)).map(([l, v]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>}
+            {pins.find(x => x.p.slug === prov.slug) && <p style={{ marginTop: 10 }}><b>{t("event")}:</b> {pins.find(x => x.p.slug === prov.slug)!.text} <Sample/></p>}
           </div>
           <div className={css.panel}>
             <span className={css.tag}>{t("otherAspects")}</span>
@@ -251,11 +252,11 @@ export default function MapView() {
             </ol>
           </div>
           <div className={css.panel}>
-            <span className={css.tag}>{t("events")}</span>
-            <ul className={css.signs} style={{ marginTop: 8 }}>
+            {pins.length > 0 && <><span className={css.tag}>{t("events")}</span> <Sample/>
+            <ul className={css.signs} style={{ margin: "8px 0 10px" }}>
               {pins.map(({ p, text }) => <li key={p.slug}><AspectIcon k={k} size={18}/><span><b>{p.name}</b> · {text}</span></li>)}
-            </ul>
-            <p className={css.hint} style={{ marginTop: 10 }}>{t("mapHint")}</p>
+            </ul></>}
+            <p className={css.hint}>{t("mapHint")}</p>
           </div>
         </>}
       </aside>
