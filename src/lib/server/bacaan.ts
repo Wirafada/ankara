@@ -38,7 +38,8 @@ async function fromKatalog(): Promise<Article[]> {
     if (!res.ok) return [];
     const { rows } = await res.json() as { rows: Row[] };
     return rows.flatMap(r => { const url = okUrl(r.sumber); return url && r.judul ? [{
-      id: "kt-" + (r.id ?? "").replace(/-/g, "").slice(0, 12), kind: "katalog" as const, title: r.judul, url, host: host(url), source: sourceOf(host(url)),
+      // ID Notion dipakai utuh: 12 huruf depannya sama untuk semua baris Katalog.
+      id: "kt-" + (r.id ?? "").replace(/-/g, ""), kind: "katalog" as const, title: r.judul, url, host: host(url), source: sourceOf(host(url)),
       region: toRegion(r.provinsi), aspect: toAspect(r.aspek), label: toGrade(r.label), type: r.jenis ?? null, date: r.dibuat?.slice(0, 10) ?? null,
       // Alasan label dari Katalog (kolom "Alasan label") bila portal mengirimnya.
       reason: [r.alasan?.trim(), [r.jenis, r.wilayah].filter(Boolean).join(" · ") + " · dikumpulkan Tim Data ANKARA, label sementara menunggu moderator."].filter(Boolean).join(" "),
