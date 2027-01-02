@@ -5,7 +5,7 @@
 Tim **Money Lovers** · Tech League 2026 (GDG on Campus IPB University) · cabang Software Development
 Tema: *Agentic Era: Human-AI Collaboration in the Digital Economy*
 
-🔗 **Demo:** [ankara-nusantara.vercel.app](https://ankara-nusantara.vercel.app) · 🎬 **Video:** [youtu.be/NOkp1LX-YtA](https://youtu.be/NOkp1LX-YtA) · 📄 **Proposal:** dikirim lewat dashboard lomba
+🔗 **Demo:** [ankara-nusantara.vercel.app](https://ankara-nusantara.vercel.app) · 🎬 **Video:** [youtu.be/nYLbDQJVYOk](https://youtu.be/nYLbDQJVYOk) · 📄 **Proposal:** dikirim lewat dashboard lomba
 
 ### Dokumentasi
 
