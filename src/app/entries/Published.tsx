@@ -16,7 +16,7 @@ export default function Published(){
    ctl.signal.addEventListener("abort", cancel, {once:true});
    const timer = setTimeout(cancel, 12000);
    try{
-    const res=await fetch("/api/entries",{cache:"no-store",signal:timeout.signal});
+    const res=await fetch("/api/kurasi/terbit",{cache:"no-store",signal:timeout.signal});
     if(!res.ok)throw Error();
     const data=await res.json();
     if(!ctl.signal.aborted)show(data.entries.filter((d:Draft)=>d.status==="approved"));

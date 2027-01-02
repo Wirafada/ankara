@@ -9,6 +9,7 @@ const cases = [
   ["GET", "/api/entries?limit=999", null, [400], "limit dibatasi"],
   ["GET", "/api/entries/bukan-uuid", null, [400], "id entri divalidasi"],
   ["GET", "/api/titik-panas", null, process.env.NO_DB ? [503] : [200], "titik panas: tanpa database gagal jelas, bukan angka contoh"],
+  ["GET", "/api/kurasi/terbit", null, process.env.NO_DB ? [503] : [200], "hasil kurasi terbit: tanpa database gagal jelas"],
   ["POST", "/api/tanya", "{}", [400, 429], "tanya tanpa pertanyaan"],
   ["POST", "/api/agent/ask", "{\"query\":\"sulawesi\"}", [200, 429], "gelembung Tanya ANKARA menjawab"],
   ["POST", "/api/agent/ask", "{}", [400, 429], "gelembung: pertanyaan divalidasi"],
